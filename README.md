@@ -1,5 +1,7 @@
 # 数学讲义与试卷 LaTeX + GeoGebra 分步图重构工作区（Agent Turnkey Kit）
 
+> **GitHub 标准仓库**：`https://github.com/admbb/math-agent-workspace`
+
 本工作区是一套**开箱即用、可完全复现**的数学教研排版与语义绘图工程套件，融合了 **BHCexam 试卷/讲义单源双版思想** 与 **GeoGebra + TikZ 语义化分步图解流水线**。将其完整提供给任何支持终端与 LuaLaTeX 的 AI Agent，即可把任意中国中小学数学讲义/试卷 PDF 转化为出版级「学生讲义版 PDF + 教师解析版 PDF + 可编辑 `.ggb` 工程 + 模块化 LaTeX 源码」。
 
 ---

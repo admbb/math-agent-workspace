@@ -1,5 +1,7 @@
 # AGENTS.md — 数学讲义与试卷 LaTeX + GeoGebra 分步图重构 Agent 执行指南
 
+> **GitHub 标准仓库**：`https://github.com/admbb/math-agent-workspace`
+
 > 本文件面向所有具备终端、Python 3 与 LuaLaTeX 能力的 AI Agent（Gemini / Claude Code / Codex / Cursor 等）。当用户提供一个数学讲义或试卷 PDF 并要求按本工作区规范重构时，请**严格按以下 6 步 SOP 执行**，不得跳步，未通过第 5 步视觉与日志审计不得交付。
 
 ---

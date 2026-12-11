@@ -1,0 +1,18 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+work/*/source/*.pdf
+work/*/previews/
+examples/*/source/*.pdf
+examples/*/previews/
+release_out/
+
+# Python cache
+__pycache__/
+*.pyc
+.DS_Store
