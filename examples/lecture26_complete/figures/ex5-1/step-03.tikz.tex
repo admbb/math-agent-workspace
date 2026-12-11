@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=0.34]
+  \useasboundingbox (-1.5,-1.8) rectangle (15.5,15.2);
+  \coordinate (P0) at (0.0000,0.0000);
+  \coordinate (P1) at (14.0000,0.0000);
+  \coordinate (P2) at (14.0000,14.0000);
+  \coordinate (P3) at (0.0000,14.0000);
+  \coordinate (O) at (7.0000,7.0000);
+  \coordinate (A1) at (8.5000,0.0000);
+  \coordinate (B1) at (0.0000,5.5000);
+  \coordinate (S1) at (0.0000,8.5000);
+  \coordinate (C1) at (8.5000,5.5000);
+  \coordinate (S2) at (8.5000,8.5000);
+  \coordinate (A2) at (14.0000,8.5000);
+  \coordinate (A3) at (5.5000,14.0000);
+  \coordinate (A4) at (0.0000,5.5000);
+  \coordinate (C2) at (8.5000,8.5000);
+  \coordinate (C3) at (5.5000,8.5000);
+  \coordinate (C4) at (5.5000,5.5000);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (P0) -- (A1) -- (S2) -- (S1) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L50emphasis}
+    \draw[focus] (P0) -- (A1);
+    \draw[focus] (A1) -- (S2);
+    \draw[focus] (S2) -- (S1);
+    \draw[focus] (S1) -- (P0);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L70annotation}
+    \node[mgConclusionLabel] at (4.250,4.250) {$8.5^2=72.25$};
+  \end{pgfonlayer}
+\end{tikzpicture}

@@ -1,0 +1,121 @@
+{
+  "schema": "mathgeometry-semantics/v1",
+  "labels": {
+    "A": {
+      "pos": "above left=1pt",
+      "text": "A"
+    },
+    "B": {
+      "pos": "below left=1pt",
+      "text": "B"
+    },
+    "C": {
+      "pos": "below right=1pt",
+      "text": "C"
+    },
+    "D": {
+      "pos": "above right=1pt",
+      "text": "D"
+    },
+    "E": {
+      "pos": "above=2pt",
+      "text": "E"
+    },
+    "F": {
+      "pos": "left=2pt",
+      "text": "F"
+    },
+    "G": {
+      "pos": "below=2pt",
+      "text": "G"
+    },
+    "H": {
+      "pos": "right=2pt",
+      "text": "H"
+    }
+  },
+  "object_styles": {
+    "seg_AB": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_BC": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_CD": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_DA": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_EF": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_FG": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_GH": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_HE": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_EP1": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_FP2": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_GP3": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_HP4": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "poly_EFGH": {
+      "layer": "L10region",
+      "fill": "fillA"
+    },
+    "poly_mid": {
+      "layer": "L10region",
+      "fill": "fillB"
+    }
+  },
+  "marks": {},
+  "annotations": {
+    "mid_dim": {
+      "at": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "pos": "",
+      "style": "mgAuxLabel",
+      "text": "$4\\times 2$"
+    },
+    "ans_54": {
+      "at": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "pos": "",
+      "style": "mgConclusionLabel",
+      "extra": "fill=white, inner sep=1.5pt",
+      "text": "$S=54$"
+    }
+  }
+}

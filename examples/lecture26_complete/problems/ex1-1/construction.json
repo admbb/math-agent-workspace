@@ -1,0 +1,329 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex1-1",
+  "title": "第26讲 例1-1：直角梯形与等腰直角三角形内半弦图",
+  "problem": "直角梯形 ABCD 中，AB⊥BC，AD∥BC，AD=2，BC=3，以 DC 为直角边作等腰直角△DCE，DC⊥DE，求阴影△ADE 面积。",
+  "canvas": {
+    "xmin": -0.8,
+    "xmax": 5.2,
+    "ymin": -0.7,
+    "ymax": 4.0,
+    "scale": 0.92
+  },
+  "objects": [
+    {
+      "name": "B",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "C",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        3.0,
+        0.0
+      ]
+    },
+    {
+      "name": "A",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        2.4
+      ]
+    },
+    {
+      "name": "l_BC",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "B",
+        "C"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_AD",
+      "type": "line",
+      "op": "ParallelLine",
+      "args": [
+        "A",
+        "l_BC"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "v_BA",
+      "type": "vector",
+      "op": "Vector",
+      "args": [
+        "B",
+        "A"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "P_2",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "C",
+        0.6666666666666666,
+        "B"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "D",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "P_2",
+        "v_BA"
+      ]
+    },
+    {
+      "name": "E",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C",
+        90,
+        "D"
+      ]
+    },
+    {
+      "name": "l_CF",
+      "type": "line",
+      "op": "PerpendicularLine",
+      "args": [
+        "C",
+        "l_AD"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "F",
+      "type": "point",
+      "op": "Intersect",
+      "args": [
+        "l_CF",
+        "l_AD"
+      ]
+    },
+    {
+      "name": "l_EG",
+      "type": "line",
+      "op": "PerpendicularLine",
+      "args": [
+        "E",
+        "l_AD"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "G",
+      "type": "point",
+      "op": "Intersect",
+      "args": [
+        "l_EG",
+        "l_AD"
+      ]
+    },
+    {
+      "name": "seg_AB",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_BC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_CD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_DA",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_DE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_CE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_AE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_DG",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "G"
+      ]
+    },
+    {
+      "name": "seg_CF",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "F"
+      ]
+    },
+    {
+      "name": "seg_EG",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "G"
+      ]
+    },
+    {
+      "name": "poly_ADE",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "poly_DFC",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "D",
+        "F",
+        "C"
+      ]
+    },
+    {
+      "name": "poly_DGE",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "D",
+        "G",
+        "E"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "AB_perp_BC",
+      "type": "perpendicular",
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "status": "given"
+    },
+    {
+      "id": "DC_perp_DE",
+      "type": "perpendicular",
+      "segments": [
+        [
+          "D",
+          "C"
+        ],
+        [
+          "D",
+          "E"
+        ]
+      ],
+      "status": "given"
+    },
+    {
+      "id": "DC_eq_DE",
+      "type": "equal_length",
+      "segments": [
+        [
+          "D",
+          "C"
+        ],
+        [
+          "D",
+          "E"
+        ]
+      ],
+      "status": "given"
+    },
+    {
+      "id": "DF_eq_EG",
+      "type": "equal_length",
+      "segments": [
+        [
+          "D",
+          "F"
+        ],
+        [
+          "E",
+          "G"
+        ]
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "area_ADE_1",
+      "type": "area_value",
+      "polygon": "poly_ADE",
+      "expected": 1.0,
+      "status": "conclusion"
+    }
+  ]
+}

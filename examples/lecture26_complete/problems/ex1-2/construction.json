@@ -1,0 +1,353 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex1-2",
+  "title": "第26讲 例1-2：五边形退化内弦图与面积份数",
+  "problem": "等腰梯形（面积40、两底比1:3）、直角三角形、正方形与钝角三角形拼成五边形，求整体面积。",
+  "canvas": {
+    "xmin": -0.6,
+    "xmax": 5.6,
+    "ymin": -0.6,
+    "ymax": 3.6,
+    "scale": 0.92
+  },
+  "objects": [
+    {
+      "name": "A",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "B",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        3.0,
+        0.0
+      ]
+    },
+    {
+      "name": "G",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "B",
+        90,
+        "A"
+      ]
+    },
+    {
+      "name": "C",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "B",
+        1.6666666666666667,
+        "A"
+      ]
+    },
+    {
+      "name": "D",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "B",
+        -90,
+        "C"
+      ]
+    },
+    {
+      "name": "E",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C",
+        90,
+        "B"
+      ]
+    },
+    {
+      "name": "F",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "B",
+        0.6666666666666666,
+        "A"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "v_AG",
+      "type": "vector",
+      "op": "Vector",
+      "args": [
+        "A",
+        "G"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "H",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "F",
+        "v_AG"
+      ]
+    },
+    {
+      "name": "M1",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "B",
+        0.3333333333333333,
+        "G"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "M2",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "B",
+        0.6666666666666666,
+        "G"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "O_sq",
+      "type": "point",
+      "op": "Midpoint",
+      "args": [
+        "B",
+        "D"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "seg_AC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_CD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_DH",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "H"
+      ]
+    },
+    {
+      "name": "seg_HG",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "H",
+        "G"
+      ]
+    },
+    {
+      "name": "seg_GA",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "G",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_GB",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "G",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_BE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_ED",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_HE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "H",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_HM1",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "H",
+        "M1"
+      ]
+    },
+    {
+      "name": "seg_EM2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "M2"
+      ]
+    },
+    {
+      "name": "seg_BD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_CE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "name": "poly_trap",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "G",
+        "B",
+        "E",
+        "H"
+      ]
+    },
+    {
+      "name": "poly_sq",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "poly_tri",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "B",
+        "G"
+      ]
+    },
+    {
+      "name": "poly_obt",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "H",
+        "E",
+        "D"
+      ]
+    },
+    {
+      "name": "poly_all",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "C",
+        "D",
+        "H",
+        "G"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "base_ratio_1_3",
+      "type": "length_ratio",
+      "segments": [
+        [
+          "H",
+          "E"
+        ],
+        [
+          "G",
+          "B"
+        ]
+      ],
+      "expected": [
+        1,
+        3
+      ],
+      "status": "given"
+    },
+    {
+      "id": "trap_sq_equal",
+      "type": "area_ratio",
+      "polygons": [
+        "poly_trap",
+        "poly_sq"
+      ],
+      "expected": [
+        1,
+        1
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "all_trap_ratio",
+      "type": "area_ratio",
+      "polygons": [
+        "poly_all",
+        "poly_trap"
+      ],
+      "expected": [
+        27,
+        8
+      ],
+      "status": "conclusion"
+    }
+  ]
+}

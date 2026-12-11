@@ -1,0 +1,175 @@
+{
+  "schema": "mathgeometry-steps/v1",
+  "main_step_index": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图（翻折内弦图）",
+      "subtitle": "四角向内翻折形成新长方形 EFGH 与中心 6×18",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_EF",
+        "seg_FG",
+        "seg_GH",
+        "seg_HE",
+        "seg_FI",
+        "seg_GJ",
+        "seg_HK",
+        "seg_EL"
+      ],
+      "polygons": [
+        "poly_EFGH",
+        "poly_IJKL"
+      ],
+      "marks": [],
+      "annotations": [
+        "mid_dim"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：设参定边长",
+      "subtitle": "设 BF=x、AE=y ⇒ AF=x+6，BG=y+18",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_EF",
+        "seg_FG",
+        "seg_GH",
+        "seg_HE"
+      ],
+      "polygons": [
+        "poly_AEF",
+        "poly_BFG"
+      ],
+      "marks": [
+        "rt_F"
+      ],
+      "annotations": [
+        "len_AE",
+        "len_AF",
+        "len_FB",
+        "len_BG"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：倍外半弦图相似",
+      "subtitle": "△AEF∽△BFG ⇒ y/(x+6)=x/(y+18) ⇒ 最小解 x=4, y=2",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_EF",
+        "seg_FG",
+        "seg_GH",
+        "seg_HE"
+      ],
+      "polygons": [
+        "poly_AEF",
+        "poly_BFG"
+      ],
+      "marks": [
+        "rt_F"
+      ],
+      "annotations": [
+        "len_AE",
+        "len_AF",
+        "len_FB",
+        "len_BG"
+      ],
+      "overrides": {
+        "seg_EF": {
+          "style": "focus"
+        },
+        "seg_FG": {
+          "style": "focus"
+        }
+      }
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "长方形 ABCD 最小面积 = 14 × 22 = 308",
+      "mode": "Focus",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA"
+      ],
+      "polygons": [
+        "poly_ABCD"
+      ],
+      "marks": [],
+      "annotations": [
+        "ans_308"
+      ],
+      "overrides": {
+        "seg_AB": {
+          "style": "focus"
+        },
+        "seg_BC": {
+          "style": "focus"
+        },
+        "seg_CD": {
+          "style": "focus"
+        },
+        "seg_DA": {
+          "style": "focus"
+        }
+      }
+    }
+  ]
+}

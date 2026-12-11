@@ -1,0 +1,57 @@
+{
+  "schema": "mathgeometry-semantics/v1",
+  "labels": {
+    "A": {"pos": "below left=1pt",  "text": "A"},
+    "B": {"pos": "right=2pt",       "text": "B"},
+    "C": {"pos": "below right=1pt", "text": "C"},
+    "D": {"pos": "below=2pt",       "text": "D"},
+    "E": {"pos": "left=2pt",        "text": "E"},
+    "F": {"pos": "above right=1pt", "text": "F"},
+    "G": {"pos": "above left=1pt",  "text": "G"},
+    "H": {"pos": "below=2pt",       "text": "H"}
+  },
+  "object_styles": {
+    "seg_AB":   {"layer": "L30given",        "style": "geo"},
+    "seg_BC":   {"layer": "L30given",        "style": "geo"},
+    "seg_AC":   {"layer": "L30given",        "style": "geo"},
+    "seg_CE":   {"layer": "L30given",        "style": "geo"},
+    "seg_AE":   {"layer": "L30given",        "style": "geo"},
+
+    "seg_CF":   {"layer": "L40construction", "style": "aux"},
+    "seg_FG":   {"layer": "L40construction", "style": "aux"},
+    "seg_GA":   {"layer": "L40construction", "style": "aux"},
+    "seg_AF":   {"layer": "L20reference",    "style": "auxblack"},
+    "seg_CG":   {"layer": "L20reference",    "style": "auxblack"},
+    "seg_FH":   {"layer": "L40construction", "style": "auxsolid"},
+    "seg_GP":   {"layer": "L40construction", "style": "aux"},
+    "seg_FQ":   {"layer": "L40construction", "style": "aux"},
+    "seg_EQ":   {"layer": "L40construction", "style": "aux"},
+    "seg_HP":   {"layer": "L40construction", "style": "aux"},
+
+    "poly_ABC":  {"layer": "L10region", "fill": "fillA"},
+    "poly_ADE":  {"layer": "L10region", "fill": "fillA"},
+    "poly_FDH":  {"layer": "L10region", "fill": "fillB"},
+    "poly_ACE":  {"layer": "L10region", "fill": "fillB"},
+    "poly_CFH":  {"layer": "L10region", "fill": "fillB"},
+    "poly_ACFG": {"layer": "L10region", "fill": "fillNeutral"}
+  },
+  "marks": {
+    "rt_B":     {"type": "right_angle", "points": ["A", "B", "C"]},
+    "rt_E":     {"type": "right_angle", "points": ["A", "E", "C"]},
+    "rt_H":     {"type": "right_angle", "points": ["C", "H", "F"]},
+    "par_AE":   {"type": "parallel",    "segment": ["A", "E"], "count": 1},
+    "par_FH":   {"type": "parallel",    "segment": ["F", "H"], "count": 1},
+    "eq_AE":    {"type": "equal_tick",  "segment": ["A", "E"], "count": 1},
+    "eq_CH":    {"type": "equal_tick",  "segment": ["C", "H"], "count": 1},
+    "ang_ADE":  {"type": "equal_angle", "points": ["A", "D", "E"], "count": 1},
+    "ang_FDH":  {"type": "equal_angle", "points": ["F", "D", "H"], "count": 1}
+  },
+  "annotations": {
+    "len_AE":  {"at": ["A", "E", 0.5], "pos": "left=2pt",  "style": "mgLabel",           "text": "$4$"},
+    "len_HF":  {"at": ["F", "H", 0.5], "pos": "right=2pt", "style": "mgAuxLabel",        "text": "$12$"},
+    "len_CH":  {"at": ["C", "H", 0.5], "pos": "below=2pt", "style": "mgAuxLabel",        "text": "$4$"},
+    "ratio_1": {"at": ["A", "D", 0.5], "pos": "above left=0pt", "style": "mgConclusionLabel", "text": "$1$"},
+    "ratio_3": {"at": ["D", "F", 0.5], "pos": "above left=0pt", "style": "mgAuxLabel",        "text": "$3$"},
+    "ans_ABC": {"at": ["A", "B", "C"], "pos": "",          "style": "mgConclusionLabel", "text": "$S=40$"}
+  }
+}

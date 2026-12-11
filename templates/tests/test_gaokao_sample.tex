@@ -1,0 +1,45 @@
+% test_gaokao_sample.tex — 试卷题型与选择题真实宽度自动排布回归测试
+% 支持命令行或单行切换 edition=student / edition=teacher
+\documentclass[edition=teacher, mode=gaokao]{mathexam}
+
+\title{2026年高中数学专题模拟测试卷（回归测试样卷）}
+\subtitle{BHCexam 规范升级版 · 题型封装与自动排布验证}
+\course{高中数学模拟测试}
+\notice{考试时间：120 分钟 \quad 满分：150 分 \quad 本卷用于验证自动分列选择题、填空留空与双版切换能力}
+
+\begin{document}
+\makemathtitle
+
+\questiongroup{单项选择题}{本题共 3 小题，每小题 5 分，共 15 分。}
+
+\exercisetitle{1}[短选项自动 4 列]
+已知集合 $A=\{x\mid x^2-3x+2\leqslant 0\}$，$B=\{1,2,3\}$，则 $A\cap B=$（\fillin[1.2cm]{B}）。
+\fourchoices{$\{1\}$}{$\{1,2\}$}{$\{2,3\}$}{$\{1,2,3\}$}
+
+\exercisetitle{2}[中等数学公式自动 $2\times 2$ 列]
+设函数 $f(x)=\dfrac{\ln(x+1)}{x^2+1}$，则 $f'(0)$ 与曲线在原点处的切线斜率关系满足（\fillin[1.2cm]{C}）。
+\fourchoices{$f'(0)=\dfrac{1}{2}$ 且单调递增}{$f'(0)=-\dfrac{1}{2}$ 且单调递减}{$f'(0)=1$ 且切线为 $y=x$}{$f'(0)=0$ 且存在极小值}
+
+\exercisetitle{3}[长选项自动单列并启用悬挂缩进]
+关于平面几何中构造“勾股弦图”的补形策略，下列说法中最符合严谨几何构造规范的是（\fillin[1.2cm]{D}）。
+\fourchoices{只要图形中出现任意三角形，就可以直接向外部任意延长三边构造出全等的外弦图，无需检验直角与等腰条件。}{在黑白印刷版讲义中，可以直接使用浅黄色与淡粉色填充辅助区域，只要在屏幕端显示清晰即可满足出版要求。}{在多步骤推导过程中，为了突出当前步骤，可以随意更改同一几何三角形在不同步骤中的颜色语义编码。}{当图形中存在倾斜放置的正方形或等腰直角三角形时，可过关键顶点作水平与竖直垂线构造全等直角三角形，实现斜线段向水平、竖直距离的转化。}
+
+\questiongroup{填空题}{本题共 1 小题，共 5 分。}
+
+\exercisetitle{4}
+若直角三角形两直角边长分别为 $a=3\cm$、$b=4\cm$，则以其斜边为边长的正方形面积为 \fillin[1.8cm]{$25$} $\cmsq$。
+
+\questiongroup{解答题}{本题共 1 小题，共 12 分。}
+
+\exercisetitle{5}[12 分]
+已知 $\triangle ABC$ 为等腰直角三角形，$\angle ABC=90^\circ$，$AB=BC=4$。
+\subq[5] 求斜边 $AC$ 的长度；
+\subq[7] 若以 $AC$ 为边向外作正方形 $ACDE$，求正方形 $ACDE$ 的面积。
+
+\begin{solution}[3.5cm]
+(1) 在 $\rtri ABC$ 中，由勾股定理得 $AC=\sqrt{AB^2+BC^2}=\sqrt{4^2+4^2}=4\sqrt{2}$。
+
+(2) 正方形 $ACDE$ 的面积为 $S=AC^2=(4\sqrt{2})^2=32$。
+\end{solution}
+
+\end{document}

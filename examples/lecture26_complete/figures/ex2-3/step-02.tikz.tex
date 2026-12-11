@@ -1,0 +1,44 @@
+\begin{tikzpicture}[scale=0.185]
+  \useasboundingbox (-3.5,-3.0) rectangle (27.5,28.0);
+  \coordinate (B) at (0.0000,0.0000);
+  \coordinate (C) at (15.0000,0.0000);
+  \coordinate (K) at (6.0000,0.0000);
+  \coordinate (M) at (0.0000,6.0000);
+  \coordinate (N) at (6.0000,6.0000);
+  \coordinate (P) at (0.0000,10.0000);
+  \coordinate (E) at (0.0000,19.0000);
+  \coordinate (A) at (0.0000,25.0000);
+  \coordinate (G) at (6.0000,19.0000);
+  \coordinate (F) at (6.0000,25.0000);
+  \coordinate (D) at (10.0000,25.0000);
+  \coordinate (Q) at (25.0000,15.0000);
+  \coordinate (S1) at (25.0000,0.0000);
+  \coordinate (S2) at (25.0000,25.0000);
+  \begin{pgfonlayer}{L10region}
+    \path[fillC] (F) -- (D) -- (G) -- cycle;
+    \path[fillC] (E) -- (G) -- (P) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L30given}
+    \draw[geo] (A) -- (B);
+    \draw[geo] (B) -- (C);
+    \draw[geo] (C) -- (D);
+    \draw[geo] (D) -- (A);
+    \draw[geo] (E) -- (G);
+    \draw[geo] (G) -- (F);
+    \draw[geo] (M) -- (N);
+    \draw[geo] (N) -- (K);
+    \draw[geo] (D) -- (P);
+    \draw[geo] (P) -- (C);
+  \end{pgfonlayer}
+  \mgPoint[left=2pt]{A}{A}
+  \mgPoint[above=2pt]{D}{D}
+  \mgPoint[left=2pt]{E}{E}
+  \mgPoint[above=2pt]{F}{F}
+  \mgPoint[right=1pt]{G}{G}
+  \mgPoint[left=2pt]{P}{P}
+  \begin{pgfonlayer}{L70annotation}
+    \node[mgAuxLabel, above=1pt] at ($(F)!0.5!(D)$) {$4$};
+    \node[mgAuxLabel, left=2pt] at ($(E)!0.5!(P)$) {$9$};
+    \node[mgConclusionLabel] at (3.000,22.000) {$6^2$};
+  \end{pgfonlayer}
+\end{tikzpicture}

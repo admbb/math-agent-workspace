@@ -1,0 +1,161 @@
+{
+  "schema": "mathgeometry-steps/v1",
+  "main_step_index": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "E、F 为三等分点，GH⊥DF 且 GH=2",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_BE",
+        "seg_DF",
+        "seg_GH"
+      ],
+      "polygons": [],
+      "marks": [
+        "rt_H"
+      ],
+      "annotations": [
+        "len_GH"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：构造内弦图",
+      "subtitle": "作 AI⊥DF、CJ⊥BE，形成正方形内弦图",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "I",
+        "J"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_BE",
+        "seg_DF",
+        "seg_AI",
+        "seg_CJ"
+      ],
+      "polygons": [
+        "poly_BCJ",
+        "poly_ADI"
+      ],
+      "marks": [
+        "rt_I",
+        "rt_J",
+        "par_BE",
+        "par_DF"
+      ],
+      "annotations": [],
+      "overrides": {}
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：比例求直角边",
+      "subtitle": "由三等分得 CJ=3GH=6，内弦图中心边长 2 ⇒ BJ=4",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_BE",
+        "seg_DF",
+        "seg_GH",
+        "seg_AI",
+        "seg_CJ"
+      ],
+      "polygons": [
+        "poly_BCJ"
+      ],
+      "marks": [
+        "rt_H",
+        "rt_J"
+      ],
+      "annotations": [
+        "len_GH",
+        "len_CJ",
+        "len_BJ"
+      ],
+      "overrides": {
+        "seg_CJ": {
+          "style": "focus"
+        }
+      }
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "正方形面积 = BC² = BJ²+CJ² = 4²+6² = 52",
+      "mode": "Focus",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA"
+      ],
+      "polygons": [
+        "poly_ABCD"
+      ],
+      "marks": [],
+      "annotations": [
+        "ans_ABCD"
+      ],
+      "overrides": {
+        "seg_AB": {
+          "style": "focus"
+        },
+        "seg_BC": {
+          "style": "focus"
+        },
+        "seg_CD": {
+          "style": "focus"
+        },
+        "seg_DA": {
+          "style": "focus"
+        }
+      }
+    }
+  ]
+}

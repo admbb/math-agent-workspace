@@ -1,0 +1,434 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex6-3",
+  "title": "第26讲 例6-3：凹五边形四拼双弦图",
+  "problem": "凹五边形 ABCDE，∠A=∠C=30°，∠B=60°，DE⊥DC，AB=20，CD+DE=BC=10，求其面积。",
+  "canvas": {
+    "xmin": -2.5,
+    "xmax": 22.5,
+    "ymin": -2.5,
+    "ymax": 22.5,
+    "scale": 0.22
+  },
+  "objects": [
+    {
+      "name": "A",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "B",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "name": "P",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "A",
+        -90,
+        "B"
+      ]
+    },
+    {
+      "name": "Q",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "B",
+        90,
+        "A"
+      ]
+    },
+    {
+      "name": "O",
+      "type": "point",
+      "op": "Midpoint",
+      "args": [
+        "A",
+        "P"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "M_AB",
+      "type": "point",
+      "op": "Midpoint",
+      "args": [
+        "A",
+        "B"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "C",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "M_AB",
+        -60,
+        "B"
+      ]
+    },
+    {
+      "name": "C2",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "C3",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C2",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "E",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C3",
+        90,
+        "O"
+      ]
+    },
+    {
+      "name": "l_AB",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "A",
+        "B"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_vC",
+      "type": "line",
+      "op": "PerpendicularLine",
+      "args": [
+        "C",
+        "l_AB"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_hE",
+      "type": "line",
+      "op": "ParallelLine",
+      "args": [
+        "E",
+        "l_AB"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "D",
+      "type": "point",
+      "op": "Intersect",
+      "args": [
+        "l_vC",
+        "l_hE"
+      ]
+    },
+    {
+      "name": "D2",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "D",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "D3",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "D2",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "D4",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "D3",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "seg_AB",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_BC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_CD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_DE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_EA",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_CE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_BP",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "P"
+      ]
+    },
+    {
+      "name": "seg_PQ",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "name": "seg_QA",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "Q",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_PC2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "P",
+        "C2"
+      ]
+    },
+    {
+      "name": "seg_QC3",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "Q",
+        "C3"
+      ]
+    },
+    {
+      "name": "seg_CC2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "C2"
+      ]
+    },
+    {
+      "name": "seg_C2C3",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "name": "seg_C3E",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C3",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_DD2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "D2"
+      ]
+    },
+    {
+      "name": "seg_D2D3",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D2",
+        "D3"
+      ]
+    },
+    {
+      "name": "seg_D3D4",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "name": "seg_D4D",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D4",
+        "D"
+      ]
+    },
+    {
+      "name": "poly_pent",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "poly_CDE",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "poly_mid",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "D",
+        "D2",
+        "D3",
+        "D4"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "angle_B_60",
+      "type": "angle_deg",
+      "points": [
+        "A",
+        "B",
+        "C"
+      ],
+      "expected": 60.0,
+      "status": "given"
+    },
+    {
+      "id": "AEC_collinear",
+      "type": "collinear",
+      "points": [
+        "A",
+        "E",
+        "C"
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "ACB_90",
+      "type": "perpendicular",
+      "segments": [
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "mid_100",
+      "type": "area_value",
+      "polygon": "poly_mid",
+      "expected": 100.0,
+      "status": "conclusion"
+    },
+    {
+      "id": "pent_75",
+      "type": "area_value",
+      "polygon": "poly_pent",
+      "expected": 75.0,
+      "status": "conclusion"
+    }
+  ]
+}

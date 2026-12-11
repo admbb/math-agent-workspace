@@ -1,0 +1,394 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex6-4",
+  "title": "第26讲 例6-4：双直角四边形四拼弦图",
+  "problem": "四边形 ABCD 中 AB⊥BC，AD⊥CD，AB+BC=8，CD-AD=2，求四边形 ABCD 面积。",
+  "canvas": {
+    "xmin": -1.2,
+    "xmax": 9.2,
+    "ymin": -1.6,
+    "ymax": 9.2,
+    "scale": 0.51
+  },
+  "objects": [
+    {
+      "name": "B",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "P2",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        8.0,
+        0.0
+      ],
+      "hidden": true
+    },
+    {
+      "name": "P3",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "B",
+        -90,
+        "P2"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "P4",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "P2",
+        90,
+        "B"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "O",
+      "type": "point",
+      "op": "Midpoint",
+      "args": [
+        "B",
+        "P3"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "C",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "P2",
+        0.75,
+        "B"
+      ]
+    },
+    {
+      "name": "A",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "P4",
+        0.25,
+        "B"
+      ]
+    },
+    {
+      "name": "c_A",
+      "type": "conic",
+      "op": "CircleRadius",
+      "args": [
+        "A",
+        3.358898943540674
+      ],
+      "hidden": true
+    },
+    {
+      "name": "c_C",
+      "type": "conic",
+      "op": "CircleRadius",
+      "args": [
+        "C",
+        5.358898943540674
+      ],
+      "hidden": true
+    },
+    {
+      "name": "D",
+      "type": "point",
+      "op": "IntersectCircles",
+      "args": [
+        "c_A",
+        "c_C",
+        0
+      ]
+    },
+    {
+      "name": "M2",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "M3",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "M2",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "D2",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "D",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "D3",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "D2",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "D4",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "D3",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "seg_AB",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_BC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_CD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_DA",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_AC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_CP2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "P2"
+      ]
+    },
+    {
+      "name": "seg_P2P3",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "name": "seg_P3P4",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "P3",
+        "P4"
+      ]
+    },
+    {
+      "name": "seg_P4A",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "P4",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_CD2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "D2"
+      ]
+    },
+    {
+      "name": "seg_D2M2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D2",
+        "M2"
+      ]
+    },
+    {
+      "name": "seg_M2D3",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "M2",
+        "D3"
+      ]
+    },
+    {
+      "name": "seg_D3M3",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D3",
+        "M3"
+      ]
+    },
+    {
+      "name": "seg_M3D4",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "M3",
+        "D4"
+      ]
+    },
+    {
+      "name": "seg_D4A",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D4",
+        "A"
+      ]
+    },
+    {
+      "name": "poly_ABCD",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "poly_ABC",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "poly_ACD",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "poly_mid",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "D",
+        "D2",
+        "D3",
+        "D4"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "AB_perp_BC",
+      "type": "perpendicular",
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "status": "given"
+    },
+    {
+      "id": "AD_perp_CD",
+      "type": "perpendicular",
+      "segments": [
+        [
+          "A",
+          "D"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "status": "given"
+    },
+    {
+      "id": "mid_area_4",
+      "type": "area_value",
+      "polygon": "poly_mid",
+      "expected": 4.0,
+      "status": "conclusion"
+    },
+    {
+      "id": "area_ABCD_15",
+      "type": "area_value",
+      "polygon": "poly_ABCD",
+      "expected": 15.0,
+      "status": "conclusion"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+\begin{tikzpicture}[scale=0.56]
+  \useasboundingbox (-1.2,-1.2) rectangle (8.6,8.6);
+  \coordinate (B) at (0.0000,0.0000);
+  \coordinate (C) at (7.2111,0.0000);
+  \coordinate (A) at (0.0000,7.2111);
+  \coordinate (D) at (7.2111,7.2111);
+  \coordinate (E) at (4.8074,7.2111);
+  \coordinate (F) at (2.4037,0.0000);
+  \coordinate (G) at (3.2690,4.9035);
+  \coordinate (H) at (4.9331,3.7941);
+  \coordinate (I) at (4.9923,3.8829);
+  \coordinate (J) at (2.2188,3.3282);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (B) -- (C) -- (J) -- cycle;
+    \path[fillB] (A) -- (D) -- (I) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L30given}
+    \draw[geo] (A) -- (B);
+    \draw[geo] (B) -- (C);
+    \draw[geo] (C) -- (D);
+    \draw[geo] (D) -- (A);
+    \draw[geo] (B) -- (E);
+    \draw[geo] (D) -- (F);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L40construction}
+    \draw[aux] (A) -- (I);
+    \draw[auxsolid] (C) -- (J);
+  \end{pgfonlayer}
+  \mgRightAngle{A}{I}{D}
+  \mgRightAngle{C}{J}{B}
+  \mgParallelMark[1]{B}{E}
+  \mgParallelMark[1]{D}{F}
+  \mgPoint[above left=1pt]{A}{A}
+  \mgPoint[below left=1pt]{B}{B}
+  \mgPoint[below right=1pt]{C}{C}
+  \mgPoint[above right=1pt]{D}{D}
+  \mgPoint[above=2pt]{E}{E}
+  \mgPoint[below=2pt]{F}{F}
+  \mgPoint[right=2pt]{I}{I}
+  \mgPoint[left=2pt]{J}{J}
+\end{tikzpicture}

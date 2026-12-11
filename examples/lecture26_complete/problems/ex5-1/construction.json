@@ -1,0 +1,444 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex5-1",
+  "title": "第26讲 例5-1：四拼长方形弦图回避二次方程",
+  "problem": "正方形剪去宽 3 厘米长方形后，剩下长方形面积为 46.75，求原正方形面积。",
+  "canvas": {
+    "xmin": -1.5,
+    "xmax": 15.5,
+    "ymin": -1.8,
+    "ymax": 15.2,
+    "scale": 0.34
+  },
+  "objects": [
+    {
+      "name": "P0",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        0.0
+      ],
+      "hidden": true
+    },
+    {
+      "name": "P1",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        14.0,
+        0.0
+      ],
+      "hidden": true
+    },
+    {
+      "name": "P2",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "P0",
+        -90,
+        "P1"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "P3",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "P1",
+        90,
+        "P0"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "O",
+      "type": "point",
+      "op": "Midpoint",
+      "args": [
+        "P0",
+        "P2"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "A1",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "P1",
+        0.6071428571428571,
+        "P0"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "B1",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "P3",
+        0.39285714285714285,
+        "P0"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "S1",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "P3",
+        0.6071428571428571,
+        "P0"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "v_B1",
+      "type": "vector",
+      "op": "Vector",
+      "args": [
+        "P0",
+        "B1"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "v_S1",
+      "type": "vector",
+      "op": "Vector",
+      "args": [
+        "P0",
+        "S1"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "C1",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "A1",
+        "v_B1"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "S2",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "A1",
+        "v_S1"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "A2",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "A1",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "A3",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "A2",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "A4",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "A3",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "C2",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C1",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "C3",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C2",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "C4",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C3",
+        90,
+        "O"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "seg_sq1",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "P0",
+        "A1"
+      ]
+    },
+    {
+      "name": "seg_sq2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A1",
+        "S2"
+      ]
+    },
+    {
+      "name": "seg_sq3",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "S2",
+        "S1"
+      ]
+    },
+    {
+      "name": "seg_sq4",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "S1",
+        "P0"
+      ]
+    },
+    {
+      "name": "seg_cut",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B1",
+        "C1"
+      ]
+    },
+    {
+      "name": "seg_out1",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "P0",
+        "P1"
+      ]
+    },
+    {
+      "name": "seg_out2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "name": "seg_out3",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "name": "seg_out4",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "P3",
+        "P0"
+      ]
+    },
+    {
+      "name": "seg_in1",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A1",
+        "C1"
+      ]
+    },
+    {
+      "name": "seg_in2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A2",
+        "C2"
+      ]
+    },
+    {
+      "name": "seg_in3",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A3",
+        "C3"
+      ]
+    },
+    {
+      "name": "seg_in4",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A4",
+        "C4"
+      ]
+    },
+    {
+      "name": "seg_m1",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "name": "seg_m2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "name": "seg_m3",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C3",
+        "C4"
+      ]
+    },
+    {
+      "name": "seg_m4",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C4",
+        "C1"
+      ]
+    },
+    {
+      "name": "poly_rem",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "P0",
+        "A1",
+        "C1",
+        "B1"
+      ]
+    },
+    {
+      "name": "poly_strip",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "B1",
+        "C1",
+        "S2",
+        "S1"
+      ]
+    },
+    {
+      "name": "poly_orig",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "P0",
+        "A1",
+        "S2",
+        "S1"
+      ]
+    },
+    {
+      "name": "poly_big",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "name": "poly_mid",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "rem_area",
+      "type": "area_value",
+      "polygon": "poly_rem",
+      "expected": 46.75,
+      "status": "given"
+    },
+    {
+      "id": "mid_area_9",
+      "type": "area_value",
+      "polygon": "poly_mid",
+      "expected": 9.0,
+      "status": "conclusion"
+    },
+    {
+      "id": "big_area_196",
+      "type": "area_value",
+      "polygon": "poly_big",
+      "expected": 196.0,
+      "status": "conclusion"
+    },
+    {
+      "id": "orig_area",
+      "type": "area_value",
+      "polygon": "poly_orig",
+      "expected": 72.25,
+      "status": "conclusion"
+    }
+  ]
+}

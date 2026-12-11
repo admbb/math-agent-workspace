@@ -1,0 +1,50 @@
+\begin{tikzpicture}[scale=0.21]
+  \useasboundingbox (-3.2,-2.8) rectangle (25.0,17.0);
+  \coordinate (B) at (0.0000,0.0000);
+  \coordinate (C) at (22.0000,0.0000);
+  \coordinate (A) at (0.0000,14.0000);
+  \coordinate (D) at (22.0000,14.0000);
+  \coordinate (E) at (2.0000,14.0000);
+  \coordinate (F) at (0.0000,4.0000);
+  \coordinate (G) at (20.0000,0.0000);
+  \coordinate (H) at (22.0000,10.0000);
+  \coordinate (I) at (3.8462,13.2308);
+  \coordinate (J) at (1.5385,7.6923);
+  \coordinate (K) at (18.1538,0.7692);
+  \coordinate (L) at (20.4615,6.3077);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (E) -- (F) -- (G) -- (H) -- cycle;
+    \path[fillB] (I) -- (J) -- (K) -- (L) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L30given}
+    \draw[geo] (A) -- (B);
+    \draw[geo] (B) -- (C);
+    \draw[geo] (C) -- (D);
+    \draw[geo] (D) -- (A);
+    \draw[geo] (E) -- (F);
+    \draw[geo] (F) -- (G);
+    \draw[geo] (G) -- (H);
+    \draw[geo] (H) -- (E);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L40construction}
+    \draw[auxsolid] (F) -- (I);
+    \draw[auxsolid] (G) -- (J);
+    \draw[auxsolid] (H) -- (K);
+    \draw[auxsolid] (E) -- (L);
+  \end{pgfonlayer}
+  \mgPoint[above left=1pt]{A}{A}
+  \mgPoint[below left=1pt]{B}{B}
+  \mgPoint[below right=1pt]{C}{C}
+  \mgPoint[above right=1pt]{D}{D}
+  \mgPoint[above=2pt]{E}{E}
+  \mgPoint[left=2pt]{F}{F}
+  \mgPoint[below=2pt]{G}{G}
+  \mgPoint[right=2pt]{H}{H}
+  \mgPoint[above right=-1pt]{I}{I}
+  \mgPoint[left=0pt]{J}{J}
+  \mgPoint[below left=-1pt]{K}{K}
+  \mgPoint[right=0pt]{L}{L}
+  \begin{pgfonlayer}{L70annotation}
+    \node[mgAuxLabel] at (11.000,7.000) {$6\times 18$};
+  \end{pgfonlayer}
+\end{tikzpicture}

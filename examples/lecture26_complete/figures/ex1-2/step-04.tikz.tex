@@ -1,0 +1,33 @@
+\begin{tikzpicture}[scale=0.92]
+  \useasboundingbox (-0.6,-0.6) rectangle (5.6,3.6);
+  \coordinate (A) at (0.0000,0.0000);
+  \coordinate (B) at (3.0000,0.0000);
+  \coordinate (G) at (0.0000,3.0000);
+  \coordinate (C) at (5.0000,0.0000);
+  \coordinate (D) at (5.0000,2.0000);
+  \coordinate (E) at (3.0000,2.0000);
+  \coordinate (F) at (2.0000,0.0000);
+  \coordinate (H) at (2.0000,3.0000);
+  \coordinate (M1) at (1.0000,2.0000);
+  \coordinate (M2) at (2.0000,1.0000);
+  \coordinate (O_sq) at (4.0000,1.0000);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (A) -- (C) -- (D) -- (H) -- (G) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L30given}
+    \draw[geo] (G) -- (B);
+    \draw[geo] (B) -- (E);
+    \draw[geo] (E) -- (D);
+    \draw[geo] (H) -- (E);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L50emphasis}
+    \draw[focus] (A) -- (C);
+    \draw[focus] (C) -- (D);
+    \draw[focus] (D) -- (H);
+    \draw[focus] (H) -- (G);
+    \draw[focus] (G) -- (A);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L70annotation}
+    \node[mgConclusionLabel, fill=white, inner sep=2pt] at (2.400,1.300) {$S=135$};
+  \end{pgfonlayer}
+\end{tikzpicture}

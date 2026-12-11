@@ -1,0 +1,358 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex6-2",
+  "title": "第26讲 例6-2：120°等腰三角形旋转构正三角形弦图",
+  "problem": "顶角120°等腰△ABC，D在BC上，正△ADE，S△ABD=12、S△ADC=15，求 S△ADE。",
+  "canvas": {
+    "xmin": -1.2,
+    "xmax": 10.2,
+    "ymin": -1.2,
+    "ymax": 8.8,
+    "scale": 0.5
+  },
+  "objects": [
+    {
+      "name": "B",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "C",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        9.0,
+        0.0
+      ]
+    },
+    {
+      "name": "H",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C",
+        60,
+        "B"
+      ]
+    },
+    {
+      "name": "M_BC",
+      "type": "point",
+      "op": "Midpoint",
+      "args": [
+        "B",
+        "C"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "A",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "H",
+        0.3333333333333333,
+        "M_BC"
+      ]
+    },
+    {
+      "name": "D",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "C",
+        0.4444444444444444,
+        "B"
+      ]
+    },
+    {
+      "name": "E",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "D",
+        60,
+        "A"
+      ]
+    },
+    {
+      "name": "F",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "D",
+        120,
+        "A"
+      ]
+    },
+    {
+      "name": "G",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "F",
+        120,
+        "A"
+      ]
+    },
+    {
+      "name": "seg_AB",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_BC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_CA",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_AD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_DE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_EA",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_CH",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "H"
+      ]
+    },
+    {
+      "name": "seg_HB",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "H",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_AH",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "H"
+      ]
+    },
+    {
+      "name": "seg_AF",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "F"
+      ]
+    },
+    {
+      "name": "seg_AG",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "name": "seg_DF",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "F"
+      ]
+    },
+    {
+      "name": "seg_FG",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "F",
+        "G"
+      ]
+    },
+    {
+      "name": "seg_GD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "G",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_EF",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "name": "poly_ADE",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "poly_ABC",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "poly_BCH",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "B",
+        "C",
+        "H"
+      ]
+    },
+    {
+      "name": "poly_DFG",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "D",
+        "F",
+        "G"
+      ]
+    },
+    {
+      "name": "poly_BDG",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "B",
+        "D",
+        "G"
+      ]
+    },
+    {
+      "name": "poly_CFD",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "C",
+        "F",
+        "D"
+      ]
+    },
+    {
+      "name": "poly_HGF",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "H",
+        "G",
+        "F"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "angle_BAC_120",
+      "type": "angle_deg",
+      "points": [
+        "B",
+        "A",
+        "C"
+      ],
+      "expected": 120.0,
+      "status": "given"
+    },
+    {
+      "id": "angle_DAE_60",
+      "type": "angle_deg",
+      "points": [
+        "D",
+        "A",
+        "E"
+      ],
+      "expected": 60.0,
+      "status": "given"
+    },
+    {
+      "id": "DFG_eq_3ADE",
+      "type": "area_ratio",
+      "polygons": [
+        "poly_DFG",
+        "poly_ADE"
+      ],
+      "expected": [
+        3,
+        1
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "DFG_BCH_ratio",
+      "type": "area_ratio",
+      "polygons": [
+        "poly_DFG",
+        "poly_BCH"
+      ],
+      "expected": [
+        21,
+        81
+      ],
+      "status": "conclusion"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "schema": "mathgeometry-semantics/v1",
+  "labels": {
+    "A": {
+      "pos": "above right=-1pt",
+      "text": "A"
+    },
+    "B": {
+      "pos": "below left=1pt",
+      "text": "B"
+    },
+    "C": {
+      "pos": "below right=1pt",
+      "text": "C"
+    },
+    "D": {
+      "pos": "below=2pt",
+      "text": "D"
+    },
+    "E": {
+      "pos": "below right=0pt",
+      "text": "E"
+    },
+    "F": {
+      "pos": "right=2pt",
+      "text": "F"
+    },
+    "G": {
+      "pos": "left=2pt",
+      "text": "G"
+    },
+    "H": {
+      "pos": "above=2pt",
+      "text": "H"
+    }
+  },
+  "object_styles": {
+    "seg_AB": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_BC": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_CA": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_AD": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_DE": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_EA": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_CH": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_HB": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_AH": {
+      "layer": "L20reference",
+      "style": "auxblack"
+    },
+    "seg_AF": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_AG": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_DF": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_FG": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_GD": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_EF": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "poly_ADE": {
+      "layer": "L10region",
+      "fill": "fillA"
+    },
+    "poly_ABC": {
+      "layer": "L10region",
+      "fill": "fillB"
+    },
+    "poly_BCH": {
+      "layer": "L10region",
+      "fill": "fillNeutral"
+    },
+    "poly_DFG": {
+      "layer": "L10region",
+      "fill": "fillA"
+    },
+    "poly_BDG": {
+      "layer": "L10region",
+      "fill": "fillB"
+    },
+    "poly_CFD": {
+      "layer": "L10region",
+      "fill": "fillB"
+    },
+    "poly_HGF": {
+      "layer": "L10region",
+      "fill": "fillB"
+    }
+  },
+  "marks": {},
+  "annotations": {
+    "r_bd": {
+      "at": [
+        "B",
+        "D",
+        0.5
+      ],
+      "pos": "below=1pt",
+      "style": "mgLabel",
+      "text": "$4$"
+    },
+    "r_dc": {
+      "at": [
+        "D",
+        "C",
+        0.5
+      ],
+      "pos": "below=1pt",
+      "style": "mgLabel",
+      "text": "$5$"
+    },
+    "a_bdg": {
+      "at": [
+        "B",
+        "D",
+        "G"
+      ],
+      "pos": "",
+      "style": "mgAuxLabel",
+      "text": "$20$"
+    },
+    "a_cfd": {
+      "at": [
+        "C",
+        "F",
+        "D"
+      ],
+      "pos": "",
+      "style": "mgAuxLabel",
+      "text": "$20$"
+    },
+    "a_hgf": {
+      "at": [
+        "H",
+        "G",
+        "F"
+      ],
+      "pos": "",
+      "style": "mgAuxLabel",
+      "text": "$20$"
+    },
+    "a_dfg": {
+      "at": [
+        "D",
+        "F",
+        "G"
+      ],
+      "pos": "",
+      "style": "mgConclusionLabel",
+      "text": "$21$"
+    },
+    "ans_7": {
+      "at": [
+        "A",
+        "D",
+        "E"
+      ],
+      "pos": "",
+      "style": "mgConclusionLabel",
+      "text": "$7$"
+    }
+  }
+}

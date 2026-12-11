@@ -1,0 +1,180 @@
+{
+  "schema": "mathgeometry-steps/v1",
+  "main_step_index": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "凹五边形 ABCDE，AB=20，BC=CD+DE=10",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DE",
+        "seg_EA"
+      ],
+      "polygons": [
+        "poly_pent"
+      ],
+      "marks": [
+        "rt_D"
+      ],
+      "annotations": [
+        "len_AB",
+        "len_BC"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：连结 CE 判共线",
+      "subtitle": "∠ACB=90° 且 A、E、C 三点共线",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DE",
+        "seg_EA",
+        "seg_CE"
+      ],
+      "polygons": [
+        "poly_pent",
+        "poly_CDE"
+      ],
+      "marks": [
+        "rt_D",
+        "rt_C"
+      ],
+      "annotations": [
+        "len_AB",
+        "len_BC"
+      ],
+      "overrides": {
+        "seg_CE": {
+          "style": "focus"
+        }
+      }
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：四拼大正方形双弦图",
+      "subtitle": "外大正方形 20×20，中间正方形边长 CD+DE=10",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_EA",
+        "seg_BP",
+        "seg_PQ",
+        "seg_QA",
+        "seg_PC2",
+        "seg_QC3",
+        "seg_CE",
+        "seg_CC2",
+        "seg_C2C3",
+        "seg_C3E",
+        "seg_DD2",
+        "seg_D2D3",
+        "seg_D3D4",
+        "seg_D4D"
+      ],
+      "polygons": [
+        "poly_pent",
+        "poly_mid"
+      ],
+      "marks": [
+        "rt_D"
+      ],
+      "annotations": [
+        "mid_100"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "凹五边形面积 = (20² - 10²) ÷ 4 = 75",
+      "mode": "Focus",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DE",
+        "seg_EA",
+        "seg_BP",
+        "seg_PQ",
+        "seg_QA",
+        "seg_DD2",
+        "seg_D2D3",
+        "seg_D3D4",
+        "seg_D4D"
+      ],
+      "polygons": [
+        "poly_pent",
+        "poly_mid"
+      ],
+      "marks": [
+        "rt_D"
+      ],
+      "annotations": [
+        "ans_75"
+      ],
+      "overrides": {
+        "seg_AB": {
+          "style": "focus"
+        },
+        "seg_BC": {
+          "style": "focus"
+        },
+        "seg_CD": {
+          "style": "focus"
+        },
+        "seg_DE": {
+          "style": "focus"
+        },
+        "seg_EA": {
+          "style": "focus"
+        },
+        "seg_BP": {
+          "style": "inactive"
+        },
+        "seg_PQ": {
+          "style": "inactive"
+        },
+        "seg_QA": {
+          "style": "inactive"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "schema": "mathgeometry-steps/v1",
+  "main_step_index": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "等腰直角△AOB，AC=3，BC=11，求正方形 OCDE 面积",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "O",
+        "C",
+        "D",
+        "E"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_AO",
+        "seg_BO",
+        "seg_OC",
+        "seg_CD",
+        "seg_DE",
+        "seg_EO"
+      ],
+      "polygons": [
+        "poly_OCDE"
+      ],
+      "marks": [
+        "rt_O"
+      ],
+      "annotations": [
+        "len_AC",
+        "len_BC"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：绕 O 旋转三次",
+      "subtitle": "旋转得外正方形 ABFG 与内斜正方形 CEHI",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "O",
+        "C",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_AO",
+        "seg_BO",
+        "seg_BF",
+        "seg_FG",
+        "seg_GA",
+        "seg_OF",
+        "seg_OG",
+        "seg_CE",
+        "seg_EH",
+        "seg_HI",
+        "seg_IC"
+      ],
+      "polygons": [
+        "poly_AOB"
+      ],
+      "marks": [
+        "rt_B"
+      ],
+      "annotations": [
+        "len_AC",
+        "len_BE"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：外半弦图求对角线",
+      "subtitle": "△ACI≅△BEC ⇒ BE=AC=3，CE²=11²+3²=130",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "O",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BF",
+        "seg_FG",
+        "seg_GA",
+        "seg_OC",
+        "seg_CD",
+        "seg_DE",
+        "seg_EO",
+        "seg_CE",
+        "seg_EH",
+        "seg_HI",
+        "seg_IC"
+      ],
+      "polygons": [
+        "poly_OCDE",
+        "poly_BCE",
+        "poly_ACI"
+      ],
+      "marks": [
+        "rt_B",
+        "eq_AC",
+        "eq_BE"
+      ],
+      "annotations": [
+        "len_BC",
+        "len_BE"
+      ],
+      "overrides": {
+        "seg_CE": {
+          "style": "focus"
+        }
+      }
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "S(OCDE) = CE² ÷ 2 = (11²+3²) ÷ 2 = 65",
+      "mode": "Focus",
+      "points": [
+        "A",
+        "B",
+        "O",
+        "C",
+        "D",
+        "E"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_AO",
+        "seg_BO",
+        "seg_OC",
+        "seg_CD",
+        "seg_DE",
+        "seg_EO",
+        "seg_CE"
+      ],
+      "polygons": [
+        "poly_OCDE"
+      ],
+      "marks": [
+        "rt_B"
+      ],
+      "annotations": [
+        "ans_65"
+      ],
+      "overrides": {
+        "seg_OC": {
+          "style": "focus"
+        },
+        "seg_CD": {
+          "style": "focus"
+        },
+        "seg_DE": {
+          "style": "focus"
+        },
+        "seg_EO": {
+          "style": "focus"
+        }
+      }
+    }
+  ]
+}

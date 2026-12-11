@@ -1,0 +1,180 @@
+{
+  "schema": "mathgeometry-steps/v1",
+  "main_step_index": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "小正方形边长 9，等腰直角△HDE 面积 100",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_CE",
+        "seg_EF",
+        "seg_FG",
+        "seg_HD",
+        "seg_DE",
+        "seg_HE"
+      ],
+      "polygons": [
+        "poly_HDE"
+      ],
+      "marks": [
+        "rt_D"
+      ],
+      "annotations": [
+        "len_CE"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：补角外半弦图",
+      "subtitle": "延长 AD、EF 交于 I，形成矩形 ABEI",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H",
+        "I"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_CE",
+        "seg_EF",
+        "seg_FG",
+        "seg_HD",
+        "seg_DE",
+        "seg_HE",
+        "seg_DI",
+        "seg_FI"
+      ],
+      "polygons": [
+        "poly_HDE"
+      ],
+      "marks": [
+        "rt_A",
+        "rt_D",
+        "rt_I"
+      ],
+      "annotations": [
+        "len_CE"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：全等转化",
+      "subtitle": "△AHD≅△DIE ⇒ AH=DI=9，且 DH²=200",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H",
+        "I"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_CE",
+        "seg_EF",
+        "seg_FG",
+        "seg_HD",
+        "seg_DE",
+        "seg_HE",
+        "seg_DI",
+        "seg_FI"
+      ],
+      "polygons": [
+        "poly_AHD",
+        "poly_DIE"
+      ],
+      "marks": [
+        "rt_A",
+        "rt_I",
+        "eq_AH",
+        "eq_DI"
+      ],
+      "annotations": [
+        "len_AH",
+        "len_DI"
+      ],
+      "overrides": {
+        "seg_HD": {
+          "style": "focus"
+        }
+      }
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：勾股求面积",
+      "subtitle": "正方形 ABCD 面积 = AD² = DH²-AH² = 200-81 = 119",
+      "mode": "Focus",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "H"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_HD"
+      ],
+      "polygons": [
+        "poly_ABCD",
+        "poly_AHD"
+      ],
+      "marks": [
+        "rt_A"
+      ],
+      "annotations": [
+        "len_AH",
+        "ans_ABCD"
+      ],
+      "overrides": {
+        "seg_AB": {
+          "style": "focus"
+        },
+        "seg_BC": {
+          "style": "focus"
+        },
+        "seg_CD": {
+          "style": "focus"
+        },
+        "seg_DA": {
+          "style": "focus"
+        }
+      }
+    }
+  ]
+}

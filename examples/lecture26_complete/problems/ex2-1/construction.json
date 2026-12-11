@@ -1,0 +1,264 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex2-1",
+  "title": "第26讲 例2-1：外半弦图与相似三角形求解",
+  "problem": "直角△ABC中，AB=12，AC=24，D、E分别在AC、BC上，△BDE为等腰直角三角形，求其面积。",
+  "canvas": {
+    "xmin": -4.0,
+    "xmax": 15.0,
+    "ymin": -3.0,
+    "ymax": 26.5,
+    "scale": 0.185
+  },
+  "objects": [
+    {
+      "name": "A",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "B",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        12.0,
+        0.0
+      ]
+    },
+    {
+      "name": "C",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        24.0
+      ]
+    },
+    {
+      "name": "D",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "C",
+        0.16666666666666666,
+        "A"
+      ]
+    },
+    {
+      "name": "E",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "B",
+        90,
+        "D"
+      ]
+    },
+    {
+      "name": "l_AC",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "A",
+        "C"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_EF",
+      "type": "line",
+      "op": "PerpendicularLine",
+      "args": [
+        "E",
+        "l_AC"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "F",
+      "type": "point",
+      "op": "Intersect",
+      "args": [
+        "l_EF",
+        "l_AC"
+      ]
+    },
+    {
+      "name": "seg_AB",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_BC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_CA",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_BD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_DE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_EF",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "name": "poly_BDE",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "B",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "poly_ABD",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    {
+      "name": "poly_DFE",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "D",
+        "F",
+        "E"
+      ]
+    },
+    {
+      "name": "poly_CFE",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "C",
+        "F",
+        "E"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "AB_perp_AC",
+      "type": "perpendicular",
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "status": "given"
+    },
+    {
+      "id": "E_on_BC",
+      "type": "collinear",
+      "points": [
+        "B",
+        "E",
+        "C"
+      ],
+      "status": "given"
+    },
+    {
+      "id": "BD_perp_DE",
+      "type": "perpendicular",
+      "segments": [
+        [
+          "B",
+          "D"
+        ],
+        [
+          "D",
+          "E"
+        ]
+      ],
+      "status": "given"
+    },
+    {
+      "id": "BD_eq_DE",
+      "type": "equal_length",
+      "segments": [
+        [
+          "B",
+          "D"
+        ],
+        [
+          "D",
+          "E"
+        ]
+      ],
+      "status": "given"
+    },
+    {
+      "id": "AD_eq_EF",
+      "type": "equal_length",
+      "segments": [
+        [
+          "A",
+          "D"
+        ],
+        [
+          "E",
+          "F"
+        ]
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "area_BDE_80",
+      "type": "area_value",
+      "polygon": "poly_BDE",
+      "expected": 80.0,
+      "status": "conclusion"
+    }
+  ]
+}

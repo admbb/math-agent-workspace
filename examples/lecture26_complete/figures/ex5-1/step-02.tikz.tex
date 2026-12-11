@@ -1,0 +1,45 @@
+\begin{tikzpicture}[scale=0.34]
+  \useasboundingbox (-1.5,-1.8) rectangle (15.5,15.2);
+  \coordinate (P0) at (0.0000,0.0000);
+  \coordinate (P1) at (14.0000,0.0000);
+  \coordinate (P2) at (14.0000,14.0000);
+  \coordinate (P3) at (0.0000,14.0000);
+  \coordinate (O) at (7.0000,7.0000);
+  \coordinate (A1) at (8.5000,0.0000);
+  \coordinate (B1) at (0.0000,5.5000);
+  \coordinate (S1) at (0.0000,8.5000);
+  \coordinate (C1) at (8.5000,5.5000);
+  \coordinate (S2) at (8.5000,8.5000);
+  \coordinate (A2) at (14.0000,8.5000);
+  \coordinate (A3) at (5.5000,14.0000);
+  \coordinate (A4) at (0.0000,5.5000);
+  \coordinate (C2) at (8.5000,8.5000);
+  \coordinate (C3) at (5.5000,8.5000);
+  \coordinate (C4) at (5.5000,5.5000);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (P0) -- (P1) -- (P2) -- (P3) -- cycle;
+    \path[fillB] (C1) -- (C2) -- (C3) -- (C4) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L40construction}
+    \draw[auxsolid] (P0) -- (P1);
+    \draw[auxsolid] (P1) -- (P2);
+    \draw[auxsolid] (P2) -- (P3);
+    \draw[auxsolid] (P3) -- (P0);
+    \draw[aux] (A1) -- (C1);
+    \draw[aux] (A2) -- (C2);
+    \draw[aux] (A3) -- (C3);
+    \draw[aux] (A4) -- (C4);
+    \draw[auxsolid] (C1) -- (C2);
+    \draw[auxsolid] (C2) -- (C3);
+    \draw[auxsolid] (C3) -- (C4);
+    \draw[auxsolid] (C4) -- (C1);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L70annotation}
+    \node[mgLabel] at (4.250,2.750) {$46.75$};
+    \node[mgLabel] at (11.250,4.250) {$46.75$};
+    \node[mgLabel] at (9.750,11.250) {$46.75$};
+    \node[mgLabel] at (2.750,9.750) {$46.75$};
+    \node[mgAuxLabel] at (7.000,7.000) {$9$};
+    \node[mgConclusionLabel] at (7.000,-0.700) {长$+$宽$=14$};
+  \end{pgfonlayer}
+\end{tikzpicture}

@@ -1,0 +1,170 @@
+{
+  "schema": "mathgeometry-semantics/v1",
+  "labels": {},
+  "object_styles": {
+    "seg_sq1": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq2": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq3": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq4": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_cut": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_out1": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_out2": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_out3": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_out4": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_in1": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_in2": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_in3": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_in4": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_m1": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_m2": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_m3": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_m4": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "poly_rem": {
+      "layer": "L10region",
+      "fill": "fillA"
+    },
+    "poly_strip": {
+      "layer": "L10region",
+      "fill": "fillB"
+    },
+    "poly_orig": {
+      "layer": "L10region",
+      "fill": "fillA"
+    },
+    "poly_big": {
+      "layer": "L10region",
+      "fill": "fillA"
+    },
+    "poly_mid": {
+      "layer": "L10region",
+      "fill": "fillB"
+    }
+  },
+  "marks": {},
+  "annotations": {
+    "w_3": {
+      "at": [
+        "C1",
+        "S2",
+        0.5
+      ],
+      "pos": "right=2pt",
+      "style": "mgAuxLabel",
+      "text": "$3$"
+    },
+    "a_r1": {
+      "at": [
+        4.25,
+        2.75
+      ],
+      "pos": "",
+      "style": "mgLabel",
+      "text": "$46.75$"
+    },
+    "a_r2": {
+      "at": [
+        11.25,
+        4.25
+      ],
+      "pos": "",
+      "style": "mgLabel",
+      "text": "$46.75$"
+    },
+    "a_r3": {
+      "at": [
+        9.75,
+        11.25
+      ],
+      "pos": "",
+      "style": "mgLabel",
+      "text": "$46.75$"
+    },
+    "a_r4": {
+      "at": [
+        2.75,
+        9.75
+      ],
+      "pos": "",
+      "style": "mgLabel",
+      "text": "$46.75$"
+    },
+    "a_mid": {
+      "at": [
+        7.0,
+        7.0
+      ],
+      "pos": "",
+      "style": "mgAuxLabel",
+      "text": "$9$"
+    },
+    "s_sum": {
+      "at": [
+        7.0,
+        -0.7
+      ],
+      "pos": "",
+      "style": "mgConclusionLabel",
+      "text": "长$+$宽$=14$"
+    },
+    "ans_orig": {
+      "at": [
+        4.25,
+        4.25
+      ],
+      "pos": "",
+      "style": "mgConclusionLabel",
+      "text": "$8.5^2=72.25$"
+    }
+  }
+}

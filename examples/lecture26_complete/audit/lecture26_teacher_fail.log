@@ -1,0 +1,321 @@
+=== lecture26_teacher pass 1 (rc=1) ===
+This is LuaHBTeX, Version 1.15.0 (TeX Live 2022/Debian) 
+ restricted system commands enabled.
+(./teacher.tex
+LaTeX2e <2022-11-01> patch level 1
+ L3 programming layer <2023-01-16>
+(/working_dir/c_b9bf949f94cba1cb/artifacts/file_generation/ttl=63d/intermediate
+/math-typeset/classes/mathexam.cls
+Document Class: mathexam 2026/12/10 v1.0 Unified Chinese Math Exam & Lecture Cl
+ass
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2022/07/02 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo))
+(/working_dir/c_b9bf949f94cba1cb/artifacts/file_generation/ttl=63d/intermediate
+/math-typeset/styles/mathfonts.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/unicode-math/unicode-math.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-luatex.def))
+(/usr/share/texlive/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fix-cm.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/ts1enc.def))
+(/usr/share/texlive/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/luababel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/luababel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/nil.ldf))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/zh/babel-chinese.tex))
+(/working_dir/c_b9bf949f94cba1cb/artifacts/file_generation/ttl=63d/intermediate
+/math-typeset/styles/mathgeometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/luatex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered
+.code.tex)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-luatex.def
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.de
+f)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.
+tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonomet
+ric.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerari
+thmetics.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
+s.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
+.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
+.sty)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarytopaths.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarycalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarypatterns.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibrarypatterns.cod
+e.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.markings.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.cod
+e.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
+decorations.markings.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.pathreplacing.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
+decorations.pathreplacing.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryintersections.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryintersection
+s.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex
+))))
+(/working_dir/c_b9bf949f94cba1cb/artifacts/file_generation/ttl=63d/intermediate
+/math-typeset/styles/mathlayout.sty
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty))
+(/working_dir/c_b9bf949f94cba1cb/artifacts/file_generation/ttl=63d/intermediate
+/math-typeset/styles/mathquestions.sty))
+
+LaTeX Warning: Unused global option(s):
+    [edition,mode].
+
+No file lecture26_teacher.aux.
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: luatex
+(./content.tex
+
+LaTeX Warning: Reference `mathlayout:LastPage' on page 1 undefined on input lin
+e 149.
+
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+Underfull \hbox (badness 2111) in paragraph at lines 157--157
+[]\TU/NotoSansCJKSC(0)/b/n/10 【例 1-1】[][]\TU/NotoSerifCJKSC(0)/m/n/8 （
+内 半 弦 图）[] \TU/NotoSerifCJKSC(0)/m/n/10 已 知， 如 图， 直 
+角 梯 形 $\TU/LatinModernMath(1)/m/n/10 𝐴𝐵𝐶𝐷$\TU/NotoSerifCJKSC(
+0)/m/n/10 ，$\TU/LatinModernMath(1)/m/n/10 𝐴𝐵 ⟂
+(../figures/ex1-1/step-01.tikz.tex) (../figures/ex1-1/step-02.tikz.tex)
+(../figures/ex1-1/step-03.tikz.tex) (../figures/ex1-1/step-04.tikz.tex)
+(../figures/ex1-2/step-01.tikz.tex) (../figures/ex1-2/step-02.tikz.tex)
+(../figures/ex1-2/step-03.tikz.tex) (../figures/ex1-2/step-04.tikz.tex)
+
+LaTeX Warning: Reference `mathlayout:LastPage' on page 2 undefined on input lin
+e 210.
+
+[2]
+Underfull \hbox (badness 5147) in paragraph at lines 225--225
+[]\TU/NotoSansCJKSC(0)/b/n/10 【例 2-1】[][]\TU/NotoSerifCJKSC(0)/m/n/8 （
+外 半 弦 图 与 相 似）[] \TU/NotoSerifCJKSC(0)/m/n/10 如 图， 直 
+角 $[]\TU/LatinModernMath(1)/m/n/10 𝐴𝐵𝐶$ \TU/NotoSerifCJKSC(0)/m/n/10
+ 中，$\TU/LatinModernMath(1)/m/n/10 𝐴𝐵 =
+(../figures/ex2-1/step-01.tikz.tex) (../figures/ex2-1/step-02.tikz.tex)
+(../figures/ex2-1/step-03.tikz.tex) (../figures/ex2-1/step-04.tikz.tex)
+
+LaTeX Warning: Reference `mathlayout:LastPage' on page 3 undefined on input lin
+e 250.
+
+[3] (../figures/ex2-2/step-01.tikz.tex) (../figures/ex2-2/step-02.tikz.tex)
+(../figures/ex2-2/step-03.tikz.tex) (../figures/ex2-2/step-04.tikz.tex)
+(../figures/ex2-3/step-01.tikz.tex) (../figures/ex2-3/step-02.tikz.tex)
+(../figures/ex2-3/step-03.tikz.tex) (../figures/ex2-3/step-04.tikz.tex)
+
+LaTeX Warning: Reference `mathlayout:LastPage' on page 4 undefined on input lin
+e 307.
+
+[4]
+Underfull \hbox (badness 10000) in paragraph at lines 322--322
+[]\TU/NotoSansCJKSC(0)/b/n/10 【例 3-1】[][]\TU/NotoSerifCJKSC(0)/m/n/8 （
+正 方 形 内 弦 图 与 平 行 沙 漏）[] \TU/NotoSerifCJKSC(0)/m/n/10 
+如 图， 等 腰 直 角
+(../figures/ex3-1/step-01.tikz.tex) (../figures/ex3-1/step-02.tikz.tex)
+(../figures/ex3-1/step-03.tikz.tex) (../figures/ex3-1/step-04.tikz.tex)
+(../figures/ex3-1/step-05.tikz.tex)
+
+LaTeX Warning: Reference `mathlayout:LastPage' on page 5 undefined on input lin
+e 341.
+
+[5] (../figures/ex3-2/step-01.tikz.tex)
+
+LaTeX Warning: Reference `mathlayout:LastPage' on page 6 undefined on input lin
+e 374.
+
+[6] (../figures/ex3-2/step-02.tikz.tex) (../figures/ex3-2/step-03.tikz.tex)
+(../figures/ex3-2/step-04.tikz.tex) (../figures/ex4-1/step-01.tikz.tex)
+(../figures/ex4-1/step-02.tikz.tex) (../figures/ex4-1/step-03.tikz.tex)
+(../figures/ex4-1/step-04.tikz.tex)
+
+LaTeX Warning: Reference `mathlayout:LastPage' on page 7 undefined on input lin
+e 413.
+
+[7] (../figures/ex4-2/step-01.tikz.tex) (../figures/ex4-2/step-02.tikz.tex)
+(../figures/ex4-2/step-03.tikz.tex) (../figures/ex4-2/step-04.tikz.tex)
+(../figures/ex5-1/step-01.tikz.tex)
+
+LaTeX Warning: Reference `mathlayout:LastPage' on page 8 undefined on input lin
+e 473.
+
+[8] (../figures/ex5-1/step-02.tikz.tex) (../figures/ex5-1/step-03.tikz.tex)
+(../figures/ex5-2/step-01.tikz.tex) (../figures/ex5-2/step-02.tikz.tex)
+(../figures/ex5-2/step-03.tikz.tex) (../figures/ex5-2/step-04.tikz.tex)
+
+LaTeX Warning: Reference `mathlayout:LastPage' on page 9 undefined on input lin
+e 522.
+
+[9]
+Underfull \hbox (badness 10000) in paragraph at lines 530--530
+[]\TU/NotoSansCJKSC(0)/b/n/10 【例 6-1】[][]\TU/NotoSerifCJKSC(0)/m/n/8 （
+旋 转 构 造 正 方 形 外 弦 图）[] \TU/NotoSerifCJKSC(0)/m/n/10 如 
+图， 已 知 等 腰 直 角
+(../figures/ex6-1/step-01.tikz.tex) (../figures/ex6-1/step-02.tikz.tex)
+(../figures/ex6-1/step-03.tikz.tex) (../figures/ex6-1/step-04.tikz.tex)
+(../figures/ex6-2/step-01.tikz.tex)
+
+LaTeX Warning: Reference `mathlayout:LastPage' on page 10 undefined on input li
+ne 563.
+
+[10] (../figures/ex6-2/step-02.tikz.tex) (../figures/ex6-2/step-03.tikz.tex)
+(../figures/ex6-2/step-04.tikz.tex) (../figures/ex6-3/step-01.tikz.tex)
+(../figures/ex6-3/step-02.tikz.tex) (../figures/ex6-3/step-03.tikz.tex)
+(../figures/ex6-3/step-04.tikz.tex)
+
+LaTeX Warning: Reference `mathlayout:LastPage' on page 11 undefined on input li
+ne 608.
+
+[11] (../figures/ex6-4/step-01.tikz.tex) (../figures/ex6-4/step-02.tikz.tex)
+(../figures/ex6-4/step-03.tikz.tex) (../figures/ex6-4/step-04.tikz.tex)
+
+LaTeX Warning: Reference `mathlayout:LastPage' on page 12 undefined on input li
+ne 651.
+
+[12]
+
+! LaTeX Error: Command \bfseries invalid in math mode.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.744 }{第 3(2) 题图}
+                      
+ 17985 words of node memory still in use:
+   145 hlist, 16 vlist, 10 rule, 22 local_par, 5 dir, 70 math, 680 glue, 53 ker
+n, 49 penalty, 5 noad, 5 math_char, 504 glyph, 1679 attribute, 64 glue_spec, 84
+1 attribute_list, 6 temp, 3 if_stack, 468 pdf_literal, 49 pdf_colorstack nodes
+   avail lists: 2:10561,3:3806,4:321,5:201,6:29,7:4552,8:44,9:1761,10:31,11:8
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on lecture26_teacher.log.

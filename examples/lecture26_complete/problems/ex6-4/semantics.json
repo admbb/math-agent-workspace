@@ -1,0 +1,146 @@
+{
+  "schema": "mathgeometry-semantics/v1",
+  "labels": {
+    "A": {
+      "pos": "left=2pt",
+      "text": "A"
+    },
+    "B": {
+      "pos": "below left=1pt",
+      "text": "B"
+    },
+    "C": {
+      "pos": "below=2pt",
+      "text": "C"
+    },
+    "D": {
+      "pos": "above=2pt",
+      "text": "D"
+    }
+  },
+  "object_styles": {
+    "seg_AB": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_BC": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_CD": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_DA": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_AC": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_CP2": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_P2P3": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_P3P4": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_P4A": {
+      "layer": "L40construction",
+      "style": "auxsolid"
+    },
+    "seg_CD2": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_D2M2": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_M2D3": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_D3M3": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_M3D4": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_D4A": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "poly_ABCD": {
+      "layer": "L10region",
+      "fill": "fillA"
+    },
+    "poly_ABC": {
+      "layer": "L10region",
+      "fill": "fillA"
+    },
+    "poly_ACD": {
+      "layer": "L10region",
+      "fill": "fillB"
+    },
+    "poly_mid": {
+      "layer": "L10region",
+      "fill": "fillB"
+    }
+  },
+  "marks": {
+    "rt_B": {
+      "type": "right_angle",
+      "points": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "rt_D": {
+      "type": "right_angle",
+      "points": [
+        "A",
+        "D",
+        "C"
+      ]
+    }
+  },
+  "annotations": {
+    "mid_4": {
+      "at": [
+        4.0,
+        4.0
+      ],
+      "pos": "",
+      "style": "mgAuxLabel",
+      "text": "$2^2$"
+    },
+    "side_8": {
+      "at": [
+        4.0,
+        -1.1
+      ],
+      "pos": "",
+      "style": "mgConclusionLabel",
+      "text": "大正方形边长 $=8$"
+    },
+    "ans_15": {
+      "at": [
+        2.2,
+        1.8
+      ],
+      "pos": "",
+      "style": "mgConclusionLabel",
+      "text": "$S=15$"
+    }
+  }
+}

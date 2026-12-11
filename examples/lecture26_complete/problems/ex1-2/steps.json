@@ -1,0 +1,145 @@
+{
+  "schema": "mathgeometry-steps/v1",
+  "main_step_index": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "等腰梯形面积 40，两底之比 1:3",
+      "mode": "Color",
+      "points": [],
+      "segments": [
+        "seg_AC",
+        "seg_CD",
+        "seg_DH",
+        "seg_HG",
+        "seg_GA",
+        "seg_GB",
+        "seg_BE",
+        "seg_ED",
+        "seg_HE"
+      ],
+      "polygons": [
+        "poly_trap"
+      ],
+      "marks": [
+        "rt_A"
+      ],
+      "annotations": [],
+      "overrides": {}
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：分割构造",
+      "subtitle": "正方形作退化内弦图（对角线），梯形按高分割",
+      "mode": "Color",
+      "points": [],
+      "segments": [
+        "seg_AC",
+        "seg_CD",
+        "seg_DH",
+        "seg_HG",
+        "seg_GA",
+        "seg_GB",
+        "seg_BE",
+        "seg_ED",
+        "seg_HE",
+        "seg_HM1",
+        "seg_EM2",
+        "seg_BD",
+        "seg_CE"
+      ],
+      "polygons": [
+        "poly_trap",
+        "poly_sq"
+      ],
+      "marks": [
+        "rt_O"
+      ],
+      "annotations": [],
+      "overrides": {}
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：份数统计",
+      "subtitle": "以小等腰直角三角形为 1 份，梯形占 4 份，整体 13.5 份",
+      "mode": "Color",
+      "points": [],
+      "segments": [
+        "seg_AC",
+        "seg_CD",
+        "seg_DH",
+        "seg_HG",
+        "seg_GA",
+        "seg_GB",
+        "seg_BE",
+        "seg_ED",
+        "seg_HE",
+        "seg_HM1",
+        "seg_EM2",
+        "seg_BD",
+        "seg_CE"
+      ],
+      "polygons": [
+        "poly_trap",
+        "poly_sq",
+        "poly_obt"
+      ],
+      "marks": [],
+      "annotations": [
+        "p_tri",
+        "p_t1",
+        "p_t2",
+        "p_t3",
+        "p_obt",
+        "p_s1",
+        "p_s2",
+        "p_s3",
+        "p_s4"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "整体五边形面积 = 40 ÷ 4 × 13.5 = 135 平方厘米",
+      "mode": "Focus",
+      "points": [],
+      "segments": [
+        "seg_AC",
+        "seg_CD",
+        "seg_DH",
+        "seg_HG",
+        "seg_GA",
+        "seg_GB",
+        "seg_BE",
+        "seg_ED",
+        "seg_HE"
+      ],
+      "polygons": [
+        "poly_all"
+      ],
+      "marks": [],
+      "annotations": [
+        "ans_all"
+      ],
+      "overrides": {
+        "seg_AC": {
+          "style": "focus"
+        },
+        "seg_CD": {
+          "style": "focus"
+        },
+        "seg_DH": {
+          "style": "focus"
+        },
+        "seg_HG": {
+          "style": "focus"
+        },
+        "seg_GA": {
+          "style": "focus"
+        }
+      }
+    }
+  ]
+}

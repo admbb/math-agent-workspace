@@ -1,0 +1,32 @@
+{
+  "student": {
+    "ok": true,
+    "rc": 0,
+    "pdf": "/working_dir/c_b9bf949f94cba1cb/artifacts/file_generation/ttl=63d/intermediate/math-agent-workspace/examples/lecture26_complete/pdf/lecture26_student.pdf",
+    "pages": 9,
+    "overfull_hbox_count": 0,
+    "overfull_hbox_samples": [],
+    "overfull_vbox_count": 0,
+    "undefined_refs": 0,
+    "missing_chars": 0,
+    "unused_options": 0,
+    "fonts_count": 5,
+    "all_fonts_embedded": true,
+    "max_rgb_chroma": 149.0
+  },
+  "teacher": {
+    "ok": true,
+    "rc": 0,
+    "pdf": "/working_dir/c_b9bf949f94cba1cb/artifacts/file_generation/ttl=63d/intermediate/math-agent-workspace/examples/lecture26_complete/pdf/lecture26_teacher.pdf",
+    "pages": 14,
+    "overfull_hbox_count": 0,
+    "overfull_hbox_samples": [],
+    "overfull_vbox_count": 0,
+    "undefined_refs": 0,
+    "missing_chars": 0,
+    "unused_options": 0,
+    "fonts_count": 7,
+    "all_fonts_embedded": true,
+    "max_rgb_chroma": 149.0
+  }
+}

@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=0.23]
+  \useasboundingbox (-2.5,-2.5) rectangle (22.5,13.5);
+  \coordinate (B) at (0.0000,0.0000);
+  \coordinate (C) at (10.9087,0.0000);
+  \coordinate (A) at (0.0000,10.9087);
+  \coordinate (D) at (10.9087,10.9087);
+  \coordinate (E) at (19.9087,0.0000);
+  \coordinate (G) at (10.9087,9.0000);
+  \coordinate (F) at (19.9087,9.0000);
+  \coordinate (H) at (0.0000,1.9087);
+  \coordinate (I) at (19.9087,10.9087);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (A) -- (B) -- (C) -- (D) -- cycle;
+    \path[fillB] (A) -- (H) -- (D) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L30given}
+    \draw[geo] (H) -- (D);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L50emphasis}
+    \draw[focus] (A) -- (B);
+    \draw[focus] (B) -- (C);
+    \draw[focus] (C) -- (D);
+    \draw[focus] (D) -- (A);
+  \end{pgfonlayer}
+  \mgRightAngle{H}{A}{D}
+  \mgPoint[above left=1pt]{A}{A}
+  \mgPoint[below left=1pt]{B}{B}
+  \mgPoint[below=2pt]{C}{C}
+  \mgPoint[above=2pt]{D}{D}
+  \mgPoint[left=2pt]{H}{H}
+  \begin{pgfonlayer}{L70annotation}
+    \node[mgAuxLabel, left=2pt] at ($(A)!0.5!(H)$) {$9$};
+    \node[mgConclusionLabel] at (5.454,5.454) {$S=119$};
+  \end{pgfonlayer}
+\end{tikzpicture}

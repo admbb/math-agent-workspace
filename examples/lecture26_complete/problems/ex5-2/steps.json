@@ -1,0 +1,283 @@
+{
+  "schema": "mathgeometry-steps/v1",
+  "main_step_index": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "81×60 长方形内斜摆六个等大正方形，求 S△ABE",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "segments": [
+        "seg_R1",
+        "seg_R2",
+        "seg_R3",
+        "seg_R4",
+        "seg_sq_1",
+        "seg_sq_2",
+        "seg_sq_3",
+        "seg_sq_4",
+        "seg_sq_5",
+        "seg_sq_6",
+        "seg_sq_7",
+        "seg_sq_8",
+        "seg_sq_9",
+        "seg_sq_10",
+        "seg_sq_11",
+        "seg_sq_12",
+        "seg_sq_13",
+        "seg_sq_14",
+        "seg_sq_15",
+        "seg_sq_16",
+        "seg_sq_17",
+        "seg_sq_18",
+        "seg_sq_19",
+        "seg_AB",
+        "seg_AC",
+        "seg_BD"
+      ],
+      "polygons": [
+        "poly_ABE"
+      ],
+      "marks": [],
+      "annotations": [],
+      "overrides": {}
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：改斜归正求边长",
+      "subtitle": "4a=60, 3a+4b=81 ⇒ a=15, b=9，单格面积 306",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "segments": [
+        "seg_R1",
+        "seg_R2",
+        "seg_R3",
+        "seg_R4",
+        "seg_sq_1",
+        "seg_sq_2",
+        "seg_sq_3",
+        "seg_sq_4",
+        "seg_sq_5",
+        "seg_sq_6",
+        "seg_sq_7",
+        "seg_sq_8",
+        "seg_sq_9",
+        "seg_sq_10",
+        "seg_sq_11",
+        "seg_sq_12",
+        "seg_sq_13",
+        "seg_sq_14",
+        "seg_sq_15",
+        "seg_sq_16",
+        "seg_sq_17",
+        "seg_sq_18",
+        "seg_sq_19"
+      ],
+      "polygons": [
+        "poly_sq0"
+      ],
+      "marks": [],
+      "annotations": [
+        "sq_val"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：毕克公式算份数",
+      "subtitle": "以小正方形为格点：△ABD=2.5 格，△BCD=2 格",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "segments": [
+        "seg_R1",
+        "seg_R2",
+        "seg_R3",
+        "seg_R4",
+        "seg_sq_1",
+        "seg_sq_2",
+        "seg_sq_3",
+        "seg_sq_4",
+        "seg_sq_5",
+        "seg_sq_6",
+        "seg_sq_7",
+        "seg_sq_8",
+        "seg_sq_9",
+        "seg_sq_10",
+        "seg_sq_11",
+        "seg_sq_12",
+        "seg_sq_13",
+        "seg_sq_14",
+        "seg_sq_15",
+        "seg_sq_16",
+        "seg_sq_17",
+        "seg_sq_18",
+        "seg_sq_19",
+        "seg_AB",
+        "seg_BD",
+        "seg_BC",
+        "seg_AD",
+        "seg_CD"
+      ],
+      "polygons": [
+        "poly_ABD",
+        "poly_BCD"
+      ],
+      "dots": [
+        "L_1_1",
+        "L_1_2",
+        "L_1_3"
+      ],
+      "marks": [],
+      "annotations": [
+        "pick_abd",
+        "pick_bcd"
+      ],
+      "overrides": {
+        "seg_sq_1": {
+          "style": "inactive"
+        },
+        "seg_sq_2": {
+          "style": "inactive"
+        },
+        "seg_sq_3": {
+          "style": "inactive"
+        },
+        "seg_sq_4": {
+          "style": "inactive"
+        },
+        "seg_sq_5": {
+          "style": "inactive"
+        },
+        "seg_sq_6": {
+          "style": "inactive"
+        },
+        "seg_sq_7": {
+          "style": "inactive"
+        },
+        "seg_sq_8": {
+          "style": "inactive"
+        },
+        "seg_sq_9": {
+          "style": "inactive"
+        },
+        "seg_sq_10": {
+          "style": "inactive"
+        },
+        "seg_sq_11": {
+          "style": "inactive"
+        },
+        "seg_sq_12": {
+          "style": "inactive"
+        },
+        "seg_sq_13": {
+          "style": "inactive"
+        },
+        "seg_sq_14": {
+          "style": "inactive"
+        },
+        "seg_sq_15": {
+          "style": "inactive"
+        },
+        "seg_sq_16": {
+          "style": "inactive"
+        },
+        "seg_sq_17": {
+          "style": "inactive"
+        },
+        "seg_sq_18": {
+          "style": "inactive"
+        },
+        "seg_sq_19": {
+          "style": "inactive"
+        },
+        "seg_R1": {
+          "style": "inactive"
+        },
+        "seg_R2": {
+          "style": "inactive"
+        },
+        "seg_R3": {
+          "style": "inactive"
+        },
+        "seg_R4": {
+          "style": "inactive"
+        }
+      }
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：风筝模型定比例",
+      "subtitle": "AE:EC = 2.5:2 = 5:4 ⇒ S△ABE = 306×35/18 = 595",
+      "mode": "Focus",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "segments": [
+        "seg_R1",
+        "seg_R2",
+        "seg_R3",
+        "seg_R4",
+        "seg_AB",
+        "seg_AC",
+        "seg_BD",
+        "seg_BC",
+        "seg_AD",
+        "seg_CD"
+      ],
+      "polygons": [
+        "poly_ABE",
+        "poly_BCE"
+      ],
+      "marks": [],
+      "annotations": [
+        "r_ae",
+        "r_ec",
+        "ans_595"
+      ],
+      "overrides": {
+        "seg_R1": {
+          "style": "inactive"
+        },
+        "seg_R2": {
+          "style": "inactive"
+        },
+        "seg_R3": {
+          "style": "inactive"
+        },
+        "seg_R4": {
+          "style": "inactive"
+        },
+        "seg_AB": {
+          "style": "focus"
+        },
+        "seg_AC": {
+          "style": "focus"
+        },
+        "seg_BD": {
+          "style": "focus"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,954 @@
+% content.tex — 第 26 讲《补形法之构造弦图》单源正文（驱动学生讲义版与教师解析版）
+\course{第 26 讲\ 补形法之构造弦图}
+\title{第 26 讲\quad 补形法之构造弦图}
+\makemathtitle
+
+% ==================== 内容综述 ====================
+\lecturesection{内容综述}
+
+\textwithfig[0.66]{%
+\hspace{2em}当一个正方形倾斜而放，可以进行“改斜归正”，这就是构造弦图。如图 26-1，$A$、$B$ 之间的线段距离叫作 $AB$ 的最短距离。过 $A$ 作竖直线段 $AC$ 和水平线段 $BC$，那么线段 $BC$ 的长叫作 $A$、$B$ 之间的水平距离，线段 $AC$ 的长叫作 $A$、$B$ 之间的竖直距离。两点之间的最短距离可以用水平线段和竖直线段的长来综合表达，它们三者的长度满足的条件是勾股定理。如图 26-2，弦图可以分为内弦图、外弦图、双弦图、半弦图、倍外半弦图等。当题目中有等腰直角三角形或正方形，又不易于解答时，也可以试试弦图法。
+}{%
+\begin{tikzpicture}[scale=0.82]
+  \coordinate (C) at (0,0);
+  \coordinate (B) at (2.1,0);
+  \coordinate (A) at (0,2.2);
+  \draw[aux] (A) -- (C) -- (B);
+  \draw[geo] (A) -- (B);
+  \mgRightAngle{A}{C}{B}
+  \node[mgLabel, above=1pt] at (A) {$A$};
+  \node[mgLabel, below right=-1pt] at (B) {$B$};
+  \node[mgLabel, below left=-1pt] at (C) {$C$};
+  \node[mgAuxLabel, left=3pt, align=center, font=\footnotesize] at ($(A)!0.5!(C)$) {竖\\直\\距\\离};
+  \node[mgAuxLabel, below=3pt, font=\footnotesize] at ($(C)!0.5!(B)$) {水平距离};
+  \node[mgLabel, above right=1pt, sloped, font=\footnotesize] at ($(A)!0.48!(B)$) {最短距离};
+\end{tikzpicture}%
+}{图 26-1\ 倾斜线段与水平、竖直距离}
+
+\begin{stepgallery}
+\begin{tabular}{ccc}
+% 内弦图
+\begin{tikzpicture}[scale=0.98]
+  \coordinate (A) at (0.6, 1.8);
+  \coordinate (B) at (0, 0.6);
+  \coordinate (C) at (1.2, 0);
+  \coordinate (D) at (1.8, 1.2);
+  \begin{pgfonlayer}{L10region}
+    \path[fillB] (0.6,0.6) rectangle (1.2,1.2);
+  \end{pgfonlayer}
+  \draw[geo] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[aux] (A) -- (0.6, 0.6) (B) -- (1.2, 0.6) (C) -- (1.2, 1.2) (D) -- (0.6, 1.2);
+  \node[mgLabel, left=1pt] at (0.6, 1.25) {$a$};
+  \node[mgLabel, above=0pt] at (0.35, 0.6) {$b$};
+  \node[mgLabel, left=2pt] at (0.28, 1.25) {$c$};
+\end{tikzpicture}
+&
+% 外弦图
+\begin{tikzpicture}[scale=0.98]
+  \coordinate (A) at (0.6, 1.8);
+  \coordinate (B) at (0, 0.6);
+  \coordinate (C) at (1.2, 0);
+  \coordinate (D) at (1.8, 1.2);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (A) -- (B) -- (C) -- (D) -- cycle;
+  \end{pgfonlayer}
+  \draw[aux] (0,0) rectangle (1.8, 1.8);
+  \draw[geo] (A) -- (B) -- (C) -- (D) -- cycle;
+  \node[mgLabel, left=1pt] at (0, 1.2) {$a$};
+  \node[mgLabel, above=1pt] at (0.3, 1.8) {$b$};
+  \node[mgLabel, right=1pt] at (0.22, 1.2) {$c$};
+\end{tikzpicture}
+&
+% 双弦图
+\begin{tikzpicture}[scale=0.98]
+  \coordinate (A) at (0.6, 1.8);
+  \coordinate (B) at (0, 0.6);
+  \coordinate (C) at (1.2, 0);
+  \coordinate (D) at (1.8, 1.2);
+  \begin{pgfonlayer}{L10region}
+    \path[fillB] (0.6,0.6) rectangle (1.2,1.2);
+  \end{pgfonlayer}
+  \draw[aux] (0,0) rectangle (1.8, 1.8);
+  \draw[geo] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[aux] (A) -- (0.6, 0.6) (B) -- (1.2, 0.6) (C) -- (1.2, 1.2) (D) -- (0.6, 1.2);
+  \node[mgLabel, left=1pt] at (0, 1.2) {$a$};
+  \node[mgLabel, above=1pt] at (0.3, 1.8) {$b$};
+  \node[mgLabel, left=0pt] at (0.3, 1.22) {$c$};
+  \node[mgLabel, left=0pt] at (0.62, 1.15) {$a$};
+  \node[mgLabel, above=-1pt] at (0.35, 0.6) {$b$};
+\end{tikzpicture}
+\\[3pt]
+{\footnotesize 内弦图} & {\footnotesize 外弦图} & {\footnotesize 双弦图}
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{cc}
+% 外半弦图
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (1.4,0);
+  \coordinate (Q) at (2.05,0);
+  \coordinate (A) at (0,0.65);
+  \coordinate (B) at (2.05,1.4);
+  \coordinate (T) at (0.65,2.05);
+  \begin{pgfonlayer}{L10region}
+    \path[fillB] (O) -- (P) -- (A) -- cycle;
+    \path[fillB] (P) -- (Q) -- (B) -- cycle;
+  \end{pgfonlayer}
+  \draw[geo] (O) -- (Q) (O) -- (A) -- (P) -- (B) -- (Q) (A) -- (T) -- (B);
+  \mgRightAngle{A}{O}{P}
+  \mgRightAngle{P}{Q}{B}
+  \node[mgLabel, left=1pt] at (0, 0.32) {$b$};
+  \node[mgLabel, below=1pt] at (0.7, 0) {$a$};
+  \node[mgLabel, above=1pt] at (0.78, 0.32) {$c$};
+  \node[mgLabel, below=1pt] at (1.72, 0) {$b$};
+  \node[mgLabel, right=1pt] at (2.05, 0.7) {$a$};
+  \node[mgLabel, left=1pt] at (1.75, 0.78) {$c$};
+\end{tikzpicture}
+\hspace{1.2cm}
+&
+% 倍外半弦图
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (1.3,0);
+  \coordinate (Q) at (2.05,0);
+  \coordinate (A) at (0,0.5);
+  \coordinate (B) at (2.05,1.95);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (O) -- (P) -- (A) -- cycle;
+    \path[fillA] (P) -- (Q) -- (B) -- cycle;
+  \end{pgfonlayer}
+  \draw[geo] (O) -- (Q) (O) -- (A) -- (P) -- (B) -- (Q) (A) -- (B);
+  \mgRightAngle{A}{O}{P}
+  \mgRightAngle{P}{Q}{B}
+  \node[mgLabel, left=1pt] at (0, 0.25) {$b$};
+  \node[mgLabel, below=1pt] at (0.65, 0) {$a$};
+  \node[mgLabel, above=1pt] at (0.72, 0.25) {$c$};
+  \node[mgLabel, below=1pt] at (1.68, 0) {$kb$};
+  \node[mgLabel, right=1pt] at (2.05, 0.98) {$ka$};
+  \node[mgLabel, left=1pt] at (1.68, 1.05) {$kc$};
+\end{tikzpicture}
+\\[3pt]
+{\footnotesize 外半弦图}\hspace{1.2cm} & {\footnotesize 倍外半弦图}
+\end{tabular}
+\figcap{图 26-2\ 常见弦图基本模型}
+\end{stepgallery}
+
+在“格点与勾股”中，已经有格点中弦图构造的方法，这里只想对弦图有关的计算题目加以强化。通过弦图构造图形，它是添加辅助线的重要方法，难度较大，需要灵活运用。
+
+% ==================== 教法指导（仅教师版显示） ====================
+\begin{teacherguide}
+一条倾斜的线段，可以作出倾斜三角形，倾斜线段与竖直线段、水平线段构成直角三角形。在图形的面积分割或计算中，常常使用构造“勾股弦图”的方法来解题，使得原来复杂的题目变得异常简单。在教学中要反复让学生体会倾斜的表达式，遇到何种类型的题目要首先想到这种方法。
+
+教学的重点是内弦图的构造，难点是倍半弦图的构造。教学课时建议 $2\sim 3$ 课时。
+\end{teacherguide}
+
+% ==================== 例题精讲 ====================
+\clearpage
+\lecturesection{例题精讲}
+
+% ---------- 例 1-1 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 1-1}[内半弦图]%
+已知，如图，直角梯形 $ABCD$，$AB \perp BC$，$AD \parallel BC$，$AD=2$，$BC=3$，以 $DC$ 为直角边作等腰直角 $\triangle DCE$，$DC \perp DE$，连结 $AE$，那么阴影部分的面积为 \fillin{$1$}。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex1-1/step-01.tikz.tex}%
+}{例 1-1 原题图}
+
+\begin{analysis}
+从等腰直角 $\triangle DCE$ 出发，可以作其内半弦图，将未知的斜边 $DE$ 的竖直高度转化为已知的水平差 $BC-AD=1$。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{ccc}
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex1-1/step-02.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex1-1/step-03.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Focus}{../figures/ex1-1/step-04.tikz.tex} \\[3pt]
+\stepcap{步骤 1：辅助构造}{作 $CF\perp AD$、$EG\perp AD$} &
+\stepcap{步骤 2：全等转化}{$\triangle DFC\cong\triangle EGD \Rightarrow EG=1$} &
+\stepcap{步骤 3：得出结论}{$S_{\triangle ADE}=\frac{1}{2}\times 2\times 1=1$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[2.6cm]
+作等腰直角 $\triangle DCE$ 的内半弦图：延长 $AD$，过 $C$ 作 $CF \perp AD$ 于点 $F$，过 $E$ 作 $EG \perp AD$ 于点 $G$。由 $DF = BC - AD = 3 - 2 = 1$ 及弦图全等（$\triangle DFC \cong \triangle EGD$），得 $EG = DF = 1$。因此
+\[
+  S_{\triangle ADE} = \dfrac{1}{2} \times AD \times EG = \dfrac{1}{2} \times 2 \times 1 = 1.
+\]
+\end{solution}
+
+\begin{remark}
+本题也可构造内外半弦图或外半弦图求解，思路完全一致；由于梯形的高未定，说明高任意变化时阴影面积恒为 $1$。
+\end{remark}
+
+% ---------- 例 1-2 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 1-2}[退化内弦图]%
+如图，用一个等腰梯形，一个直角三角形，一个正方形和一个钝角三角形可以拼成一个五边形。已知等腰梯形的面积为 $40\cmsq$，且两底之比为 $1:3$。那么整体五边形的面积为 \fillin{$135$}$\cmsq$。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex1-2/step-01.tikz.tex}%
+}{例 1-2 原题图}
+
+\begin{analysis}
+先不考虑等腰梯形的实际面积，对各部分标记面积份数；给正方形作内弦图时，两直角边相等，中间小正方形“退化”为一点。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{ccc}
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex1-2/step-02.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex1-2/step-03.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Focus}{../figures/ex1-2/step-04.tikz.tex} \\[3pt]
+\stepcap{步骤 1：退化弦图分割}{正方形作对角线，梯形按高分割} &
+\stepcap{步骤 2：份数统计}{梯形占 $4$ 份，整体共 $13.5$ 份} &
+\stepcap{步骤 3：比例求解}{$40\div 4\times 13.5 = 135$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[2.6cm]
+对正方形作退化内弦图（连结两条对角线），并将等腰梯形按高分割。以单个小等腰直角三角形为 $1$ 份，等腰梯形占 $1+2+1=4$ 份，直角三角形占 $4.5$ 份，钝角三角形占 $1$ 份，正方形占 $4$ 份，总计 $13.5$ 份。故整体五边形的面积为
+\[
+  S = 40 \div 4 \times 13.5 = 135\cmsq.
+\]
+\end{solution}
+
+% ---------- 例 2-1 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 2-1}[外半弦图与相似]%
+如图，直角 $\triangle ABC$ 中，$AB=12\cm$，$AC=24\cm$，$D$、$E$ 分别在 $AC$、$BC$ 上，且 $\triangle BDE$ 是等腰直角三角形（$\angle BDE=90^\circ$）。那么等腰直角 $\triangle BDE$ 的面积是 \fillin{$80$}$\cmsq$。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex2-1/step-01.tikz.tex}%
+}{例 2-1 原题图}
+
+\begin{analysis}
+过 $E$ 作 $EF \perp AC$ 于点 $F$，构造外半弦图得 $\triangle ABD \cong \triangle DFE$，再利用 $\triangle CFE \sim \triangle CAB$ 列方程求 $AD$。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{ccc}
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex2-1/step-02.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex2-1/step-03.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Focus}{../figures/ex2-1/step-04.tikz.tex} \\[3pt]
+\stepcap{步骤 1：外半弦图全等}{$\triangle ABD\cong\triangle DFE$} &
+\stepcap{步骤 2：相似求 $x$}{$\triangle CFE\sim\triangle CAB \Rightarrow x=4$} &
+\stepcap{步骤 3：得出结论}{$S_{\triangle BDE}=\frac{4^2+12^2}{2}=80$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[2.8cm]
+过 $E$ 作 $EF \perp AC$ 于 $F$，设 $AD=x\cm$。由外半弦图全等 $\triangle ABD \cong \triangle DFE$，得 $EF=x$，$DF=AB=12$，故 $CF = 24 - 12 - x = 12 - x$。由 $\triangle CFE \sim \triangle CAB$，直角边之比为 $1:2$：
+\begin{align*}
+  \dfrac{12 - x}{x} &= \dfrac{24}{12} = 2 \implies 12 - x = 2x \implies x = 4, \\
+  S_{\triangle BDE} &= \dfrac{BD^2}{2} = \dfrac{AD^2 + AB^2}{2} = \dfrac{4^2 + 12^2}{2} = 80\cmsq.
+\end{align*}
+\end{solution}
+
+% ---------- 例 2-2 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 2-2}[双正方形补角外半弦图]%
+如图，正方形 $ABCD$ 与正方形 $CEFG$ 水平排放在一起，小正方形的边长为 $9\cm$，$\angle HDE = 90^\circ$，且等腰直角 $\triangle HDE$ 的面积为 $100\cmsq$，那么正方形 $ABCD$ 的面积为 \fillin{$119$}$\cmsq$。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex2-2/step-01.tikz.tex}%
+}{例 2-2 原题图}
+
+\begin{analysis}
+延长 $AD$、$EF$ 交于点 $I$，补出矩形 $ABEI$，即可对等腰直角 $\triangle HDE$ 构造外半弦图。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{ccc}
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex2-2/step-02.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex2-2/step-03.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Focus}{../figures/ex2-2/step-04.tikz.tex} \\[3pt]
+\stepcap{步骤 1：补角造外半弦图}{延长 $AD$、$EF$ 交于 $I$} &
+\stepcap{步骤 2：全等定线段}{$\triangle AHD\cong\triangle DIE \Rightarrow AH=9$} &
+\stepcap{步骤 3：勾股求面积}{$AD^2 = 200 - 9^2 = 119$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[2.6cm]
+延长 $AD$、$EF$ 交于点 $I$，则 $\triangle AHD \cong \triangle DIE$，从而 $AH = DI = GF = 9\cm$。由 $S_{\triangle HDE} = \dfrac{1}{2}DH^2 = 100$ 得 $DH^2 = 200$，因此
+\[
+  S_{\text{正方形}ABCD} = AD^2 = DH^2 - AH^2 = 200 - 9^2 = 119\cmsq.
+\]
+\end{solution}
+
+% ---------- 例 2-3 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 2-3}[缩倍与标准外半弦图]%
+如图，在直角梯形 $ABCD$ 中，正方形 $AEGF$ 与正方形 $BMNK$ 的大小相同，且 $EP=KC=9$，$DF=PM=4$。那么阴影 $\triangle DPC$ 的面积为 \fillin{$162.5$}。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex2-3/step-01.tikz.tex}%
+}{例 2-3 原题图}
+
+\begin{analysis}
+先由 $\triangle FDG \sim \triangle EGP$ 求出两正方形边长；再观察 $\triangle ADP$ 与 $\triangle BPC$ 构成标准外半弦图，从而判定 $\triangle DPC$ 为等腰直角三角形。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{ccc}
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex2-3/step-02.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex2-3/step-03.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Focus}{../figures/ex2-3/step-04.tikz.tex} \\[3pt]
+\stepcap{步骤 1：相似求边长}{$\triangle FDG\sim\triangle EGP \Rightarrow a=6$} &
+\stepcap{步骤 2：全等定直角}{$\triangle ADP\cong\triangle BPC \Rightarrow \angle DPC=90^\circ$} &
+\stepcap{步骤 3：补外弦图求面积}{$S_{\triangle DPC}=\frac{10^2+15^2}{2}=162.5$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[2.8cm]
+由正方形 $AEGF$ 得 $\triangle FDG \sim \triangle EGP$，故 $\dfrac{4}{FG} = \dfrac{EG}{9}$，正方形边长 $a = \sqrt{4\times 9} = 6$。于是 $AD = 6+4 = 10$，$AP = 6+9 = 15$，$BP = 6+4 = 10$，$BC = 6+9 = 15$。从而 $\triangle ADP \cong \triangle BPC$，阴影 $\triangle DPC$ 为等腰直角三角形，面积为
+\[
+  S_{\triangle DPC} = \dfrac{DP^2}{2} = \dfrac{10^2 + 15^2}{2} = 162.5.
+\]
+\end{solution}
+
+% ---------- 例 3-1 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 3-1}[正方形内弦图与平行沙漏]%
+如图，等腰直角 $\triangle ABC$，$\angle ABC=90^\circ$，$D$ 为 $AB$ 中点，过 $A$ 作 $AE \perp CD$ 于 $E$，若 $AE=4\cm$，则 $\triangle ABC$ 的面积为 \fillin{$40$}$\cmsq$。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex3-1/step-01.tikz.tex}%
+}{例 3-1 原题图}
+
+\begin{analysis}
+把等腰直角 $\triangle ABC$ 绕直角顶点 $B$ 旋转三次，补成以 $AC$ 为边的正方形 $ACFG$，再过 $F$ 作 $FH \perp CD$ 构造内弦图，利用 $AD:DF=1:3$ 结合平行沙漏即可求解。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{cc}
+\mgstepfig[0.36\linewidth]{Color}{../figures/ex3-1/step-02.tikz.tex} &
+\mgstepfig[0.36\linewidth]{Color}{../figures/ex3-1/step-03.tikz.tex} \\[3pt]
+\stepcap{步骤 1：旋转补正方形造内弦图}{以 $B$ 为中心旋转补成 $ACFG$，作 $FH\perp CD$} &
+\stepcap{步骤 2：平行沙漏求 $HF$}{$\triangle ADE\sim\triangle FDH \Rightarrow HF=3AE=12$} \\[8pt]
+\mgstepfig[0.36\linewidth]{Color}{../figures/ex3-1/step-04.tikz.tex} &
+\mgstepfig[0.36\linewidth]{Focus}{../figures/ex3-1/step-05.tikz.tex} \\[3pt]
+\stepcap{步骤 3：内弦图全等求边平方}{$\triangle ACE\cong\triangle CFH \Rightarrow CH=4$，$FC^2=160$} &
+\stepcap{步骤 4：得出结论}{$S_{\triangle ABC} = 160\div 4 = 40$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[3.0cm]
+将等腰直角 $\triangle ABC$ 绕点 $B$ 依次旋转 $90^\circ$ 补成正方形 $ACFG$，过 $F$ 作 $FH \perp CD$ 于 $H$。由 $D$ 为 $AB$ 中点且 $AB = BF$，得 $AD : DF = 1 : 3$。又 $AE \parallel FH$，故 $\triangle ADE \sim \triangle FDH$，得 $HF = 3AE = 12\cm$。由内弦图全等 $\triangle ACE \cong \triangle CFH$ 得 $CH = AE = 4\cm$，因此
+\begin{align*}
+  S_{\text{正方形}ACFG} &= FC^2 = CH^2 + HF^2 = 4^2 + 12^2 = 160\cmsq, \\
+  S_{\triangle ABC} &= \dfrac{1}{4} S_{\text{正方形}ACFG} = 40\cmsq.
+\end{align*}
+\end{solution}
+
+% ---------- 例 3-2 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 3-2}[三等分点内弦图]%
+如图，$E$、$F$ 分别是正方形 $ABCD$ 对边上的三等分点，且 $E$ 靠近 $D$，$F$ 靠近 $B$。连结 $BE$、$DF$，$G$ 在 $BE$ 上，过 $G$ 作 $DF$ 的垂线 $GH$。若 $GH=2\cm$，则正方形 $ABCD$ 的面积为 \fillin{$52$}$\cmsq$。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex3-2/step-01.tikz.tex}%
+}{例 3-2 原题图}
+
+\begin{analysis}
+在正方形内部过 $A$、$C$ 分别作 $DF$、$BE$ 的垂线构造内弦图，利用三等分比例直接得出直角三角形的两条直角边。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{ccc}
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex3-2/step-02.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex3-2/step-03.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Focus}{../figures/ex3-2/step-04.tikz.tex} \\[3pt]
+\stepcap{步骤 1：构造内弦图}{作 $AI\perp DF$，$CJ\perp BE$} &
+\stepcap{步骤 2：比例求直角边}{$CJ=3GH=6$，$BJ=4$} &
+\stepcap{步骤 3：勾股求面积}{$BC^2=4^2+6^2=52$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[2.6cm]
+过 $A$ 作 $AI \perp DF$ 于 $I$，过 $C$ 作 $CJ \perp BE$ 于 $J$。由 $AE:ED = CF:BF = 2:1$ 且 $BE \parallel DF$，得 $CJ = 3GH = 6\cm$；内弦图中心小正方形边长为 $GH = 2\cm$，故 $BJ = CJ - 2 = 4\cm$。从而
+\[
+  S_{\text{正方形}ABCD} = BC^2 = BJ^2 + CJ^2 = 4^2 + 6^2 = 52\cmsq.
+\]
+\end{solution}
+
+% ---------- 例 4-1 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 4-1}[非对称内弦图面积差]%
+如图，正方形 $ABCD$ 的边长为 $10$。$E$、$G$ 之间的水平距离为 $4$，$F$、$H$ 的竖直距离为 $2$。那么四边形 $EFGH$ 的面积为 \fillin{$54$}。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex4-1/step-01.tikz.tex}%
+}{例 4-1 原题图}
+
+\begin{analysis}
+过 $E$、$F$、$G$、$H$ 作水平与竖直线构成非对称内弦图，将阴影与空白的面积差直接锁定在中心长方形上。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{ccc}
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex4-1/step-02.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex4-1/step-03.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Focus}{../figures/ex4-1/step-04.tikz.tex} \\[3pt]
+\stepcap{步骤 1：作非对称内弦图}{过四点作水平与竖直线} &
+\stepcap{步骤 2：全等配对求差}{阴影比空白多中心 $4\times 2=8$} &
+\stepcap{步骤 3：和差求解}{$(100+8)\div 2 = 54$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[2.6cm]
+在正方形内作四边形 $EFGH$ 的内弦图，四周四个角上的阴影与空白直角三角形两两全等，阴影面积比空白面积多出中心长方形 $4\times 2 = 8$，且两者面积之和为 $10^2 = 100$，因此
+\[
+  S_{\text{四边形}EFGH} = \dfrac{10^2 + 4\times 2}{2} = 54.
+\]
+\end{solution}
+
+% ---------- 例 4-2 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 4-2}[翻折与倍外半弦图]%
+如图，把长方形 $ABCD$ 纸片的四个角向内折叠，顶点 $A$、$B$、$C$、$D$ 分别与 $I$、$J$、$K$、$L$ 重合，形成新长方形 $EFGH$。$AF$ 与 $BG$ 都是整数厘米，且 $AF > BF$，$IJ=6\cm$，$JK=18\cm$。那么长方形 $ABCD$ 的面积最小为 \fillin{$308$}$\cmsq$。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex4-2/step-01.tikz.tex}%
+}{例 4-2 原题图}
+
+\begin{analysis}
+设 $BF=x$、$AE=y$，由翻折等长与中心长方形 $6\times 18$ 得 $AF=x+6$、$BG=y+18$，再利用倍外半弦图 $\triangle AEF \sim \triangle BFG$ 列不定方程求最小整数解。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{ccc}
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex4-2/step-02.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex4-2/step-03.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Focus}{../figures/ex4-2/step-04.tikz.tex} \\[3pt]
+\stepcap{步骤 1：翻折定边长}{设 $BF=x$、$AE=y$} &
+\stepcap{步骤 2：倍外半弦图相似}{$\triangle AEF\sim\triangle BFG$ 列方程} &
+\stepcap{步骤 3：得出最小面积}{$14\times 22 = 308$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[3.4cm]
+由翻折对称得 $AF - BF = IJ = 6$，$BG - CG = JK = 18$。设 $BF=x$、$AE=CG=y$（$x>y$），则 $AF=x+6$、$BG=y+18$。由 $\triangle AEF \sim \triangle BFG$ 得：
+\begin{align*}
+  \dfrac{y}{x+6} &= \dfrac{x}{y+18} \implies y^2 + 18y = x^2 + 6x, \\
+  (y+9)^2 - (x+3)^2 &= 72 \implies (y+x+12)(y-x+6) = 72 = 2^3 \times 3^2.
+\end{align*}
+因为 $y+x+12$ 与 $y-x+6$ 同奇偶且 $x>y$，分解得 $(x,y)=(4,2)$ 或 $(14,10)$。最小面积为
+\[
+  S_{\min} = (4 + 4 + 6) \times (2 + 2 + 18) = 14 \times 22 = 308\cmsq.
+\]
+\end{solution}
+
+% ---------- 例 5-1 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 5-1}[四拼长方形弦图]%
+如图，从一个正方形上剪下一个宽为 $3\cm$ 的长方形，剩下部分的面积为 $46\dfrac{3}{4}\cmsq$。那么原正方形的面积为 \fillin{$72.25$}$\cmsq$。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex5-1/step-01.tikz.tex}%
+}{例 5-1 原题图}
+
+\begin{analysis}
+剩余长方形的长比宽多 $3\cm$，用四个全等的剩余长方形旋转拼接构造弦图，直接规避一元二次方程。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{cc}
+\mgstepfig[0.36\linewidth]{Color}{../figures/ex5-1/step-02.tikz.tex} &
+\mgstepfig[0.36\linewidth]{Focus}{../figures/ex5-1/step-03.tikz.tex} \\[3pt]
+\stepcap{步骤 1：四拼构造弦图}{整体面积 $46.75\times 4+9=196=14^2$} &
+\stepcap{步骤 2：和差求原正方形}{边长 $(14+3)\div 2=8.5 \Rightarrow S=72.25$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[2.6cm]
+用四个剩余长方形拼成弦图，中心小正方形面积为 $3^2=9\cmsq$，大正方形面积为 $46\dfrac{3}{4}\times 4 + 9 = 196 = 14^2\cmsq$。因此剩余长方形长与宽之和为 $14\cm$、差为 $3\cm$，原正方形边长为 $(14+3)\div 2 = 8.5\cm$，面积为 $8.5^2 = 72.25\cmsq$。
+\end{solution}
+
+% ---------- 例 5-2 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 5-2}[斜摆六正方形与毕克、风筝综合]%
+如图，在长为 $81\cm$、宽为 $60\cm$ 的长方形中摆放着六个大小相同的正方形，小正方形与大长方形的边界有四个接触点。连结 $AC$、$BD$ 相交于点 $E$，那么 $\triangle ABE$ 的面积为 \fillin{$595$}$\cmsq$。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex5-2/step-01.tikz.tex}%
+}{例 5-2 原题图}
+
+\begin{analysis}
+先用“改斜归正”弦图求单个小正方形面积，再把六个正方形看作正方形格点用毕克公式求 $\triangle ABD$、$\triangle BCD$、$\triangle ABC$ 的格数，最后用风筝模型定比例。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{ccc}
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex5-2/step-02.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex5-2/step-03.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Focus}{../figures/ex5-2/step-04.tikz.tex} \\[3pt]
+\stepcap{步骤 1：改斜归正求边长}{$a=15, b=9 \Rightarrow S_{\text{格}}=306$} &
+\stepcap{步骤 2：格点毕克公式}{$\triangle ABD=2.5$，$\triangle BCD=2$} &
+\stepcap{步骤 3：风筝模型求阴影}{$AE:EC=5:4 \Rightarrow S=595$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[3.2cm]
+设小正方形边长的较长、较短水平/竖直投影分别为 $a$、$b$，则
+\[
+  \begin{cases}
+    4a = 60, \\
+    3a + 4b = 81
+  \end{cases}
+  \implies
+  \begin{cases}
+    a = 15, \\
+    b = 9,
+  \end{cases}
+  \qquad S_{\text{小正方形}} = 15^2 + 9^2 = 306\cmsq.
+\]
+将六个小正方形视为格点网，由毕克公式得 $S_{\triangle ABC} = 3 + \dfrac{3}{2} - 1 = 3.5$ 格，$S_{\triangle BCD} = 2$ 格，$S_{\triangle ABD} = 2 + \dfrac{3}{2} - 1 = 2.5$ 格。由风筝模型 $AE:EC = 2.5:2 = 5:4$，故
+\[
+  S_{\triangle ABE} = 306 \times 3.5 \times \dfrac{5}{5+4} = 306 \times \dfrac{35}{18} = 595\cmsq.
+\]
+\end{solution}
+
+% ---------- 例 6-1 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 6-1}[旋转构造正方形外弦图]%
+如图，已知等腰直角 $\triangle AOB$，$\angle AOB=90^\circ$，$C$ 是 $AB$ 上一点，$AC=3\cm$，$BC=11\cm$。以 $OC$ 为边作正方形 $OCDE$。那么正方形 $OCDE$ 的面积为 \fillin{$65$}$\cmsq$。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex6-1/step-01.tikz.tex}%
+}{例 6-1 原题图}
+
+\begin{analysis}
+将等腰直角 $\triangle AOB$ 绕直角顶点 $O$ 连续旋转三次，形成外正方形 $ABFG$ 与内斜正方形 $CEHI$，直接出现外半弦图。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{ccc}
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex6-1/step-02.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex6-1/step-03.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Focus}{../figures/ex6-1/step-04.tikz.tex} \\[3pt]
+\stepcap{步骤 1：绕 $O$ 旋转三次}{得外正方形 $ABFG$ 与 $CEHI$} &
+\stepcap{步骤 2：外半弦图定直角边}{$BE=AC=3$，$BC=11$} &
+\stepcap{步骤 3：对角线求面积}{$S_{OCDE}=\frac{11^2+3^2}{2}=65$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[2.6cm]
+连结 $CE$，将 $\triangle AOB$ 绕点 $O$ 依次旋转 $90^\circ$ 得正方形 $ABFG$ 与正方形 $CEHI$。由外半弦图全等 $\triangle ACI \cong \triangle BEC$ 得 $BE = AC = 3\cm$，故
+\[
+  S_{\text{正方形}OCDE} = \dfrac{CE^2}{2} = \dfrac{BC^2 + BE^2}{2} = \dfrac{11^2 + 3^2}{2} = 65\cmsq.
+\]
+\end{solution}
+
+% ---------- 例 6-2 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 6-2}[120°旋转构正三角形弦图]%
+如图，已知 $\triangle ABC$ 是顶角为 $120^\circ$ 的等腰三角形，$\triangle ADE$ 是等边三角形，$D$ 是 $BC$ 边上的点。$\triangle ABD$ 的面积是 $12$，$\triangle ADC$ 的面积是 $15$。那么 $\triangle ADE$ 的面积是 \fillin{$7$}。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex6-2/step-01.tikz.tex}%
+}{例 6-2 原题图}
+
+\begin{analysis}
+将 $\triangle ABC$ 绕顶点 $A$ 连续旋转 $120^\circ$ 两次，拼成大正三角形 $BCH$，用鸟头模型求中间正 $\triangle DFG$ 的面积，再借助菱形 $ADEF$ 对角线确立 $3$ 倍关系。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{ccc}
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex6-2/step-02.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex6-2/step-03.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Focus}{../figures/ex6-2/step-04.tikz.tex} \\[3pt]
+\stepcap{步骤 1：旋转构大正三角形}{$S_{\triangle BCH} = 27\times 3 = 81$} &
+\stepcap{步骤 2：鸟头模型求中三角}{三角各 $20 \Rightarrow S_{\triangle DFG}=21$} &
+\stepcap{步骤 3：菱形对角线定 3 倍}{$S_{\triangle ADE} = 21\div 3 = 7$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[2.8cm]
+将 $\triangle ABC$ 绕 $A$ 旋转 $120^\circ$ 两次得大正 $\triangle BCH$，面积为 $(12+15)\times 3 = 81$。由 $BD:DC = 12:15 = 4:5$ 及鸟头模型，三个角三角形面积均为 $81 \times \dfrac{4\times 5}{9\times 9} = 20$，故 $S_{\triangle DFG} = 81 - 20\times 3 = 21$。连结 $EF$，菱形 $ADEF$ 由两个正 $\triangle ADE$ 拼成，对角线 $DF$ 平分菱形，故 $S_{\triangle ADE} = S_{\triangle ADF} = \dfrac{1}{3}S_{\triangle DFG} = 7$。
+\end{solution}
+
+% ---------- 例 6-3 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 6-3}[凹五边形四拼双弦图]%
+如图，已知凹五边形 $ABCDE$，$\angle A = \angle C = 30^\circ$，$\angle B = 60^\circ$，$DE \perp DC$，$AB = 20$，$CD + DE = BC = 10$。那么，这个凹五边形 $ABCDE$ 的面积为 \fillin{$75$}。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex6-3/step-01.tikz.tex}%
+}{例 6-3 原题图}
+
+\begin{analysis}
+连结 $CE$ 判定 $\angle ACB=90^\circ$ 且 $A$、$E$、$C$ 共线，再用四个凹五边形旋转拼接成边长为 $20$ 的大正方形，中间恰好围出边长为 $CD+DE=10$ 的正方形。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{ccc}
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex6-3/step-02.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex6-3/step-03.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Focus}{../figures/ex6-3/step-04.tikz.tex} \\[3pt]
+\stepcap{步骤 1：连结 $CE$ 判共线}{$\angle ACB=90^\circ$，$A,E,C$ 共线} &
+\stepcap{步骤 2：四拼双弦图}{外 $20\times 20$，中 $10\times 10$} &
+\stepcap{步骤 3：得出结论}{$(20^2-10^2)\div 4 = 75$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[2.6cm]
+连结 $CE$，由 $\angle A=30^\circ$、$\angle B=60^\circ$ 及 $AB=20$、$BC=10$ 得 $\angle ACB=90^\circ$ 且 $A$、$E$、$C$ 共线。四个凹五边形拼成边长为 $20$ 的大正方形，内部围出边长为 $CD+DE=10$ 的中正方形，故
+\[
+  S_{\text{五边形}ABCDE} = \dfrac{20^2 - 10^2}{4} = 75.
+\]
+\end{solution}
+
+% ---------- 例 6-4 ----------
+\textwithfig[0.64]{%
+\exampletitle{例 6-4}[双直角四边形四拼弦图]%
+如图，在四边形 $ABCD$ 中，$AB \perp BC$，$AD \perp CD$，$AB+BC=8\cm$，$CD-AD=2\cm$。那么四边形 $ABCD$ 的面积为 \fillin{$15$}$\cmsq$。
+}{%
+\mgstepfig[0.95\linewidth]{Color}{../figures/ex6-4/step-01.tikz.tex}%
+}{例 6-4 原题图}
+
+\begin{analysis}
+既可连结 $AC$ 借助共斜边“设而不求”，也可抓住“直角+两边之和为 $8$”“直角+两边之差为 $2$”，直接用四个四边形拼成外 $8\times 8$、内 $2\times 2$ 的弦图。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{ccc}
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex6-4/step-02.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Color}{../figures/ex6-4/step-03.tikz.tex} &
+\mgstepfig[0.30\linewidth]{Focus}{../figures/ex6-4/step-04.tikz.tex} \\[3pt]
+\stepcap{步骤 1：解一设而不求}{连 $AC$ 共斜边列勾股方程} &
+\stepcap{步骤 2：解二四拼弦图}{外边长 $8$，内边长 $2$} &
+\stepcap{步骤 3：得出结论}{$(8^2-2^2)\div 4 = 15$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[2.8cm]
+\textbf{解法一（设而不求）：}连结 $AC$，设 $BC=x$、$CD=y$，则 $AB=8-x$、$AD=y-2$。由勾股定理：
+\[
+  x^2 + (8-x)^2 = y^2 + (y-2)^2 \implies x(8-x) + y(y-2) = 30 \implies S = \dfrac{30}{2} = 15\cmsq.
+\]
+\textbf{解法二（四拼弦图）：}用四个四边形 $ABCD$ 拼成外边长 $AB+BC=8$、内边长 $CD-AD=2$ 的弦图，得
+\[
+  S_{\text{四边形}ABCD} = \dfrac{8^2 - 2^2}{4} = 15\cmsq.
+\]
+\end{solution}
+
+% ==================== 习题精选 ====================
+\lecturesection{习题精选}
+
+% 习题 1
+\textwithfig[0.68]{%
+\exercisetitle{1}如图，在一个正方形内部作出五条长度都是 $52\cm$ 的线段组成的折线。那么正方形的面积为 \fillin{} $\cmsq$。
+}{%
+\begin{tikzpicture}[scale=0.45]
+  \draw[geo] (0,0) rectangle (5,5);
+  \draw[geo] (0,0) -- (1,5) -- (2,0) -- (3,5) -- (4,0) -- (5,5);
+\end{tikzpicture}%
+}{第 1 题图}
+
+% 习题 2(1)
+\textwithfig[0.68]{%
+\exercisetitle{2}(1) 如图，五个相同的小正方形放置在大正方形中，恰好有四个角与正方形接触。已知阴影部分面积为 $273\,\mathrm{m}^2$。那么每个小正方形的面积为 \fillin{} $\mathrm{m}^2$。
+}{%
+\begin{tikzpicture}[scale=0.31]
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (0,0) rectangle (8,8);
+  \end{pgfonlayer}
+  \draw[geo] (0,0) rectangle (8,8);
+  \newcommand{\drawWhiteSq}[2]{%
+    \fill[white] ({2*(#1)+(#2)-1},{2*(#2)-(#1)+4}) --
+                 ({2*(#1+1)+(#2)-1},{2*(#2)-(#1+1)+4}) --
+                 ({2*(#1+1)+(#2+1)-1},{2*(#2+1)-(#1+1)+4}) --
+                 ({2*(#1)+(#2+1)-1},{2*(#2+1)-(#1)+4}) -- cycle;
+    \draw[geo] ({2*(#1)+(#2)-1},{2*(#2)-(#1)+4}) --
+               ({2*(#1+1)+(#2)-1},{2*(#2)-(#1+1)+4}) --
+               ({2*(#1+1)+(#2+1)-1},{2*(#2+1)-(#1+1)+4}) --
+               ({2*(#1)+(#2+1)-1},{2*(#2+1)-(#1)+4}) -- cycle;%
+  }
+  \drawWhiteSq{0}{1}\drawWhiteSq{1}{1}\drawWhiteSq{2}{1}\drawWhiteSq{2}{0}\drawWhiteSq{3}{0}
+\end{tikzpicture}%
+}{第 2(1) 题图}
+
+% 习题 2(2)
+\textwithfig[0.68]{%
+\hspace{1.4em}(2) 如图，在长方形中放有 $5$ 个相同的小正方形，长方形的长为 $16$，那么每个小正方形的面积为 \fillin{}，长方形的面积为 \fillin{}。
+}{%
+\begin{tikzpicture}[scale=0.32]
+  \draw[geo] (0,0) rectangle (8,7);
+  \newcommand{\drawSqTwo}[2]{%
+    \draw[geo] ({2*(#1)+(#2)-1},{2*(#2)-(#1)+3}) --
+               ({2*(#1+1)+(#2)-1},{2*(#2)-(#1+1)+3}) --
+               ({2*(#1+1)+(#2+1)-1},{2*(#2+1)-(#1+1)+3}) --
+               ({2*(#1)+(#2+1)-1},{2*(#2+1)-(#1)+3}) -- cycle;%
+  }
+  \drawSqTwo{0}{1}\drawSqTwo{1}{1}\drawSqTwo{2}{0}\drawSqTwo{2}{1}\drawSqTwo{2}{2}
+\end{tikzpicture}%
+}{第 2(2) 题图}
+
+% 习题 3(1)
+\textwithfig[0.68]{%
+\exercisetitle{3}(1) 如图，直角 $\triangle ABC$ 和等腰直角 $\triangle ADC$ 斜边重合放在一起。直角边 $AB=3\cm$，$BC=5\cm$。那么阴影 $\triangle BCD$ 的面积为 \fillin{} $\cmsq$。
+}{%
+\begin{tikzpicture}[scale=0.48]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (5,0);
+  \coordinate (A) at (0,3);
+  \coordinate (D) at (4,4);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (B) -- (C) -- (D) -- cycle;
+  \end{pgfonlayer}
+  \draw[geo] (A) -- (B) -- (C) -- (D) -- cycle (A) -- (C) (B) -- (D);
+  \mgRightAngle{A}{B}{C}
+  \node[mgLabel, left] at (A) {$A$};
+  \node[mgLabel, below left=-1pt] at (B) {$B$};
+  \node[mgLabel, below right=-1pt] at (C) {$C$};
+  \node[mgLabel, above right=-1pt] at (D) {$D$};
+\end{tikzpicture}%
+}{第 3(1) 题图}
+
+% 习题 3(2)
+\textwithfig[0.68]{%
+\hspace{1.4em}(2) 如图，四边形 $ABCD$ 中，连结 $AC$，得到等腰直角 $\triangle ABC$，$\angle CAB=90^\circ$，$\angle ADC=45^\circ$。若 $\triangle BCD$ 的面积为 $18\cmsq$，那么 $DC = \fillin{}$ $\cm$。
+}{%
+\begin{tikzpicture}[scale=0.42]
+  \coordinate (D) at (0,0);
+  \coordinate (C) at (6,0);
+  \coordinate (A) at (3.5,3.5);
+  \coordinate (B) at (7,6);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (B) -- (C) -- (D) -- cycle;
+  \end{pgfonlayer}
+  \draw[geo] (A) -- (B) -- (C) -- (D) -- cycle (A) -- (C) (B) -- (D);
+  \node[mgLabel, above] at (A) {$A$};
+  \node[mgLabel, above right=-1pt] at (B) {$B$};
+  \node[mgLabel, below right=-1pt] at (C) {$C$};
+  \node[mgLabel, below left=-1pt] at (D) {$D$};
+\end{tikzpicture}%
+}{第 3(2) 题图}
+
+% 习题 4(1)
+\textwithfig[0.68]{%
+\exercisetitle{4}(1) 如图，$\triangle ABC$ 是直角三角形，$\angle ABC=90^\circ$，且 $AB=6\cm$，$BC=12\cm$。$D$ 在 $AC$ 上，$E$ 在 $BC$ 上，且 $\triangle BDE$ 是等腰直角三角形，$BE$ 为斜边。连结 $AE$，那么 $\triangle ADE$ 的面积为 \fillin{} $\cmsq$。
+}{%
+\begin{tikzpicture}[scale=0.26]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (12,0);
+  \coordinate (A) at (0,6);
+  \coordinate (D) at (4,4);
+  \coordinate (E) at (8,0);
+  \draw[geo] (A) -- (B) -- (C) -- cycle (B) -- (D) -- (E) (A) -- (E);
+  \mgRightAngle{A}{B}{C}
+  \node[mgLabel, above left=-1pt] at (A) {$A$};
+  \node[mgLabel, below left=-1pt] at (B) {$B$};
+  \node[mgLabel, below right=-1pt] at (C) {$C$};
+  \node[mgLabel, above right=-1pt] at (D) {$D$};
+  \node[mgLabel, below] at (E) {$E$};
+\end{tikzpicture}%
+}{第 4(1) 题图}
+
+% 习题 4(2)
+\textwithfig[0.68]{%
+\hspace{1.4em}(2) 如图，点 $E$ 是直角梯形 $ABCD$ 直角腰 $AB$ 上一点，连结 $ED$、$EC$ 形成等腰直角 $\triangle CDE$，且斜边 $CE=26$，$BE=10$。那么 $\triangle ADE$ 的面积为 \fillin{}。
+}{%
+\begin{tikzpicture}[scale=0.115]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (24,0);
+  \coordinate (E) at (0,10);
+  \coordinate (D) at (17,17);
+  \coordinate (A) at (0,17);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (A) -- (D) -- (E) -- cycle;
+  \end{pgfonlayer}
+  \draw[geo] (A) -- (B) -- (C) -- (D) -- cycle (E) -- (D) (E) -- (C);
+  \mgRightAngle{A}{B}{C}
+  \mgRightAngle{E}{D}{C}
+  \node[mgLabel, above left=-1pt] at (A) {$A$};
+  \node[mgLabel, below left=-1pt] at (B) {$B$};
+  \node[mgLabel, below right=-1pt] at (C) {$C$};
+  \node[mgLabel, above right=-1pt] at (D) {$D$};
+  \node[mgLabel, left] at (E) {$E$};
+\end{tikzpicture}%
+}{第 4(2) 题图}
+
+% 习题 5(1)
+\textwithfig[0.68]{%
+\exercisetitle{5}(1) 如图，在直角 $\triangle ABC$ 中，$\angle BAC=90^\circ$，点 $D$、$E$、$F$ 分别在 $BC$、$AB$、$AC$ 上，以这三点为顶点作正方形 $DEFG$。又知 $AB=12$，$AC=9$，$CD=2BD$。那么正方形 $DEFG$ 的面积为 \fillin{}。
+}{%
+\begin{tikzpicture}[scale=0.22]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (15,0);
+  \coordinate (A) at (9.6,7.2);
+  \coordinate (D) at (5,0);
+  \coordinate (E) at (7.2,5.4);
+  \coordinate (F) at (12.6,3.2);
+  \coordinate (G) at (10.4,-2.2);
+  \draw[geo] (A) -- (B) -- (C) -- cycle (D) -- (E) -- (F) -- (G) -- cycle;
+  \node[mgLabel, above] at (A) {$A$};
+  \node[mgLabel, below left=-1pt] at (B) {$B$};
+  \node[mgLabel, below right=-1pt] at (C) {$C$};
+  \node[mgLabel, below left=-1pt] at (D) {$D$};
+  \node[mgLabel, above left=-1pt] at (E) {$E$};
+  \node[mgLabel, above right=-1pt] at (F) {$F$};
+  \node[mgLabel, below] at (G) {$G$};
+\end{tikzpicture}%
+}{第 5(1) 题图}
+
+% 习题 5(2)
+\textwithfig[0.68]{%
+\hspace{1.4em}(2) 如图，已知正方形 $ABCD$，等腰直角 $\triangle BEF$ 的斜边 $BF$ 交 $AD$ 于点 $G$，点 $E$ 在 $CD$ 上。若 $AG=5$，$GD=15$，则 $\triangle BEF$ 的面积为 \fillin{}。
+}{%
+\begin{tikzpicture}[scale=0.095]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (20,0);
+  \coordinate (D) at (20,20);
+  \coordinate (A) at (0,20);
+  \coordinate (G) at (5,20);
+  \coordinate (E) at (20,12);
+  \coordinate (F) at (8,32);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (B) -- (E) -- (F) -- cycle;
+  \end{pgfonlayer}
+  \draw[geo] (A) -- (B) -- (C) -- (D) -- cycle (B) -- (E) -- (F) -- cycle;
+  \node[mgLabel, left] at (A) {$A$};
+  \node[mgLabel, below left=-1pt] at (B) {$B$};
+  \node[mgLabel, below right=-1pt] at (C) {$C$};
+  \node[mgLabel, right] at (D) {$D$};
+  \node[mgLabel, right] at (E) {$E$};
+  \node[mgLabel, above] at (F) {$F$};
+  \node[mgLabel, above left=-1pt] at (G) {$G$};
+\end{tikzpicture}%
+}{第 5(2) 题图}
+
+% 习题 5(3)
+\textwithfig[0.68]{%
+\hspace{1.4em}(3) 如图，把长方形 $ABCD$ 的一角 $\triangle CDF$ 折叠，恰好 $D$ 与 $AB$ 上的一点 $E$ 重合，$BE=2AE$。如果长方形 $ABCD$ 的面积为 $90\cmsq$，那么阴影部分的面积为 \fillin{} $\cmsq$。
+}{%
+\begin{tikzpicture}[scale=0.82]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (2.236,0);
+  \coordinate (D) at (2.236,3);
+  \coordinate (A) at (0,3);
+  \coordinate (E) at (0,2);
+  \coordinate (F) at (0.8944,3);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (A) -- (E) -- (C) -- (F) -- cycle;
+  \end{pgfonlayer}
+  \draw[geo] (A) -- (B) -- (C) -- (D) -- cycle (C) -- (E) -- (F) -- cycle;
+  \node[mgLabel, above left=-1pt] at (A) {$A$};
+  \node[mgLabel, below left=-1pt] at (B) {$B$};
+  \node[mgLabel, below right=-1pt] at (C) {$C$};
+  \node[mgLabel, above right=-1pt] at (D) {$D$};
+  \node[mgLabel, left] at (E) {$E$};
+  \node[mgLabel, above] at (F) {$F$};
+\end{tikzpicture}%
+}{第 5(3) 题图}
+
+% 习题 6
+\textwithfig[0.68]{%
+\exercisetitle{6}如图，$\angle BAC = \angle ADC = 90^\circ$，$AB=AC$，$BE=DE$，$CD=10$，$AE=7$。那么整个图形的面积为 \fillin{}。
+}{%
+\begin{tikzpicture}[scale=0.23]
+  \coordinate (A) at (0,0);
+  \coordinate (C) at (0,12);
+  \coordinate (B) at (12,0);
+  \coordinate (D) at (5.53,3.67);
+  \coordinate (E) at (8.76,1.83);
+  \draw[geo] (A) -- (C) -- (D) -- (B) -- cycle (A) -- (D) (A) -- (E);
+  \mgRightAngle{A}{D}{C}
+  \node[mgLabel, below left=-1pt] at (A) {$A$};
+  \node[mgLabel, below right=-1pt] at (B) {$B$};
+  \node[mgLabel, above] at (C) {$C$};
+  \node[mgLabel, above right=-1pt] at (D) {$D$};
+  \node[mgLabel, above right=-1pt] at (E) {$E$};
+\end{tikzpicture}%
+}{第 6 题图}
+
+% 习题 7
+\textwithfig[0.68]{%
+\exercisetitle{7}如图，已知菱形 $ABCD$ 的边长为 $10\cm$，$\triangle CDE$ 是等腰直角三角形。那么阴影四边形 $ABEF$ 的面积为 \fillin{} $\cmsq$。
+}{%
+\begin{tikzpicture}[scale=0.21]
+  \coordinate (A) at (-9,0);
+  \coordinate (C) at (9,0);
+  \coordinate (D) at (0,4.36);
+  \coordinate (B) at (0,-4.36);
+  \coordinate (E) at (2.32,-2.32);
+  \coordinate (F) at (1.51,0);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (A) -- (B) -- (E) -- (F) -- cycle;
+  \end{pgfonlayer}
+  \draw[geo] (A) -- (B) -- (C) -- (D) -- cycle (A) -- (C) (D) -- (E) -- (C);
+  \mgRightAngle{D}{E}{C}
+  \node[mgLabel, left] at (A) {$A$};
+  \node[mgLabel, below] at (B) {$B$};
+  \node[mgLabel, right] at (C) {$C$};
+  \node[mgLabel, above] at (D) {$D$};
+  \node[mgLabel, below right=-1pt] at (E) {$E$};
+  \node[mgLabel, above right=-1pt] at (F) {$F$};
+\end{tikzpicture}%
+}{第 7 题图}
+
+% 习题 8(1)
+\textwithfig[0.68]{%
+\exercisetitle{8}(1) 如图，$P$ 是正方形 $ABCD$ 内一点，并且 $\angle APB=90^\circ$，$AC$、$BD$ 交于点 $O$。已知 $BP=12$，$AP=6$。那么 $\triangle OBP$ 的面积为 \fillin{}。
+}{%
+\begin{tikzpicture}[scale=0.20]
+  \coordinate (D) at (0,0);
+  \coordinate (A) at (13.42,0);
+  \coordinate (B) at (13.42,13.42);
+  \coordinate (C) at (0,13.42);
+  \coordinate (O) at (6.71,6.71);
+  \coordinate (P) at (8.05,2.68);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (O) -- (B) -- (P) -- cycle;
+  \end{pgfonlayer}
+  \draw[geo] (A) -- (B) -- (C) -- (D) -- cycle (A) -- (C) (B) -- (D) (A) -- (P) -- (B) (O) -- (P);
+  \mgRightAngle{A}{P}{B}
+  \node[mgLabel, below right=-1pt] at (A) {$A$};
+  \node[mgLabel, above right=-1pt] at (B) {$B$};
+  \node[mgLabel, above left=-1pt] at (C) {$C$};
+  \node[mgLabel, below left=-1pt] at (D) {$D$};
+  \node[mgLabel, above=1pt] at (O) {$O$};
+  \node[mgLabel, left] at (P) {$P$};
+\end{tikzpicture}%
+}{第 8(1) 题图}
+
+% 习题 8(2)
+\textwithfig[0.68]{%
+\hspace{1.4em}(2) 如图，在 $\triangle ABC$ 中，$\angle ABC=90^\circ$，$D$、$E$ 分别在 $BC$、$AB$ 上，$AE=BD=5$，$BE=6$，$CD=11$。连结 $AD$、$CE$ 交于点 $O$。则 $\angle AOC = \fillin{}$ 度。
+}{%
+\begin{tikzpicture}[scale=0.195]
+  \coordinate (A) at (0,0);
+  \coordinate (C) at (19.42,0);
+  \coordinate (B) at (6.23,9.06);
+  \coordinate (E) at (2.83,4.12);
+  \coordinate (D) at (10.35,6.23);
+  \draw[geo] (A) -- (B) -- (C) -- cycle;
+  \draw[geo, name path=AD] (A) -- (D);
+  \draw[geo, name path=CE] (C) -- (E);
+  \path[name intersections={of=AD and CE, by=O}];
+  \mgRightAngle{A}{B}{C}
+  \node[mgLabel, below left=-1pt] at (A) {$A$};
+  \node[mgLabel, above] at (B) {$B$};
+  \node[mgLabel, below right=-1pt] at (C) {$C$};
+  \node[mgLabel, above right=-1pt] at (D) {$D$};
+  \node[mgLabel, above left=-1pt] at (E) {$E$};
+  \node[mgLabel, above=1pt] at (O) {$O$};
+\end{tikzpicture}%
+}{第 8(2) 题图}

@@ -1,0 +1,66 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex3-1",
+  "title": "第26讲 例3-1：等腰直角三角形构造正方形内弦图",
+  "problem": "等腰直角三角形 ABC，∠ABC=90°，D 为 AB 中点，过 A 作 AE⊥CD 于 E，若 AE=4 厘米，求 △ABC 的面积。",
+  "canvas": {
+    "xmin": -1.6,
+    "xmax": 11.6,
+    "ymin": -1.4,
+    "ymax": 11.4,
+    "scale": 0.45
+  },
+  "objects": [
+    {"name": "A",   "type": "point",   "op": "FreePoint",         "args": [0.0, 0.0]},
+    {"name": "C",   "type": "point",   "op": "FreePoint",         "args": [10.0, 0.0]},
+    {"name": "M_AC","type": "point",   "op": "Midpoint",          "args": ["A", "C"], "hidden": true},
+    {"name": "B",   "type": "point",   "op": "Rotate",            "args": ["C", 90, "M_AC"]},
+    {"name": "D",   "type": "point",   "op": "Midpoint",          "args": ["A", "B"]},
+    {"name": "l_CD","type": "line",    "op": "Line",              "args": ["C", "D"], "hidden": true},
+    {"name": "l_AE","type": "line",    "op": "PerpendicularLine", "args": ["A", "l_CD"], "hidden": true},
+    {"name": "E",   "type": "point",   "op": "Intersect",         "args": ["l_AE", "l_CD"]},
+
+    {"name": "F",   "type": "point",   "op": "Rotate",            "args": ["C", 90, "B"]},
+    {"name": "G",   "type": "point",   "op": "Rotate",            "args": ["F", 90, "B"]},
+    {"name": "l_FH","type": "line",    "op": "PerpendicularLine", "args": ["F", "l_CD"], "hidden": true},
+    {"name": "H",   "type": "point",   "op": "Intersect",         "args": ["l_FH", "l_CD"]},
+    {"name": "P",   "type": "point",   "op": "Rotate",            "args": ["H", 90, "B"], "hidden": true},
+    {"name": "Q",   "type": "point",   "op": "Rotate",            "args": ["P", 90, "B"], "hidden": true},
+
+    {"name": "seg_AB", "type": "segment", "op": "Segment", "args": ["A", "B"]},
+    {"name": "seg_BC", "type": "segment", "op": "Segment", "args": ["B", "C"]},
+    {"name": "seg_AC", "type": "segment", "op": "Segment", "args": ["A", "C"]},
+    {"name": "seg_CE", "type": "segment", "op": "Segment", "args": ["C", "E"]},
+    {"name": "seg_AE", "type": "segment", "op": "Segment", "args": ["A", "E"]},
+
+    {"name": "seg_CF", "type": "segment", "op": "Segment", "args": ["C", "F"]},
+    {"name": "seg_FG", "type": "segment", "op": "Segment", "args": ["F", "G"]},
+    {"name": "seg_GA", "type": "segment", "op": "Segment", "args": ["G", "A"]},
+    {"name": "seg_AF", "type": "segment", "op": "Segment", "args": ["A", "F"]},
+    {"name": "seg_CG", "type": "segment", "op": "Segment", "args": ["C", "G"]},
+    {"name": "seg_FH", "type": "segment", "op": "Segment", "args": ["F", "H"]},
+    {"name": "seg_GP", "type": "segment", "op": "Segment", "args": ["G", "P"]},
+    {"name": "seg_FQ", "type": "segment", "op": "Segment", "args": ["F", "Q"]},
+    {"name": "seg_EQ", "type": "segment", "op": "Segment", "args": ["E", "Q"]},
+    {"name": "seg_HP", "type": "segment", "op": "Segment", "args": ["H", "P"]},
+
+    {"name": "poly_ABC",  "type": "polygon", "op": "Polygon", "args": ["A", "B", "C"]},
+    {"name": "poly_ADE",  "type": "polygon", "op": "Polygon", "args": ["A", "D", "E"]},
+    {"name": "poly_FDH",  "type": "polygon", "op": "Polygon", "args": ["F", "D", "H"]},
+    {"name": "poly_ACE",  "type": "polygon", "op": "Polygon", "args": ["A", "C", "E"]},
+    {"name": "poly_CFH",  "type": "polygon", "op": "Polygon", "args": ["C", "F", "H"]},
+    {"name": "poly_ACFG", "type": "polygon", "op": "Polygon", "args": ["A", "C", "F", "G"]}
+  ],
+  "relations": [
+    {"id": "angle_ABC_90",   "type": "perpendicular", "segments": [["A","B"], ["B","C"]], "status": "given"},
+    {"id": "isosceles_ABC",  "type": "equal_length",  "segments": [["A","B"], ["B","C"]], "status": "given"},
+    {"id": "D_midpoint_AB",  "type": "midpoint",      "point": "D", "segment": ["A","B"], "status": "given"},
+    {"id": "AE_perp_CD",     "type": "perpendicular", "segments": [["A","E"], ["C","D"]], "status": "given"},
+    {"id": "FH_perp_CD",     "type": "perpendicular", "segments": [["F","H"], ["C","D"]], "status": "construction"},
+    {"id": "AE_parallel_FH", "type": "parallel",      "segments": [["A","E"], ["F","H"]], "status": "conclusion"},
+    {"id": "AD_DF_ratio_1_3","type": "length_ratio",  "segments": [["A","D"], ["D","F"]], "expected": [1, 3], "status": "conclusion"},
+    {"id": "HF_eq_3AE",      "type": "length_ratio",  "segments": [["A","E"], ["F","H"]], "expected": [1, 3], "status": "conclusion"},
+    {"id": "CH_eq_AE",       "type": "equal_length",  "segments": [["C","H"], ["A","E"]], "status": "conclusion"},
+    {"id": "area_ACFG_4ABC", "type": "area_ratio",    "polygons": ["poly_ABC", "poly_ACFG"], "expected": [1, 4], "status": "conclusion"}
+  ]
+}

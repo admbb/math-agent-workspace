@@ -1,0 +1,224 @@
+{
+  "schema": "mathgeometry-semantics/v1",
+  "labels": {
+    "A": {
+      "pos": "above=1pt",
+      "text": "A"
+    },
+    "B": {
+      "pos": "left=2pt",
+      "text": "B"
+    },
+    "C": {
+      "pos": "below=1pt",
+      "text": "C"
+    },
+    "D": {
+      "pos": "right=2pt",
+      "text": "D"
+    },
+    "E": {
+      "pos": "right=2pt",
+      "text": "E"
+    }
+  },
+  "object_styles": {
+    "seg_R1": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_R2": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_R3": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_R4": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_1": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_2": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_3": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_4": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_5": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_6": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_7": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_8": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_9": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_10": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_11": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_12": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_13": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_14": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_15": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_16": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_17": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_18": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_sq_19": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_AB": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_AC": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_BD": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_BC": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_AD": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_CD": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "poly_ABE": {
+      "layer": "L10region",
+      "fill": "fillA"
+    },
+    "poly_BCE": {
+      "layer": "L10region",
+      "fill": "fillB"
+    },
+    "poly_ABD": {
+      "layer": "L10region",
+      "fill": "fillA"
+    },
+    "poly_BCD": {
+      "layer": "L10region",
+      "fill": "fillB"
+    },
+    "poly_sq0": {
+      "layer": "L10region",
+      "fill": "fillC"
+    }
+  },
+  "marks": {},
+  "annotations": {
+    "sq_val": {
+      "at": [
+        12.0,
+        12.0
+      ],
+      "pos": "",
+      "style": "mgAuxLabel",
+      "text": "$306$"
+    },
+    "pick_abd": {
+      "at": [
+        32.0,
+        34.0
+      ],
+      "pos": "",
+      "style": "mgConclusionLabel",
+      "text": "$2.5$"
+    },
+    "pick_bcd": {
+      "at": [
+        38.0,
+        18.0
+      ],
+      "pos": "",
+      "style": "mgAuxLabel",
+      "text": "$2$"
+    },
+    "r_ae": {
+      "at": [
+        "A",
+        "E",
+        0.5
+      ],
+      "pos": "right=2pt",
+      "style": "mgAuxLabel",
+      "text": "$5$"
+    },
+    "r_ec": {
+      "at": [
+        "E",
+        "C",
+        0.5
+      ],
+      "pos": "right=2pt",
+      "style": "mgAuxLabel",
+      "text": "$4$"
+    },
+    "ans_595": {
+      "at": [
+        "A",
+        "B",
+        "E"
+      ],
+      "pos": "",
+      "style": "mgConclusionLabel",
+      "extra": "fill=white, inner sep=1.5pt",
+      "text": "$595$"
+    }
+  }
+}

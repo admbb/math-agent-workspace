@@ -1,0 +1,155 @@
+{
+  "schema": "mathgeometry-steps/v1",
+  "main_step_index": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "直角△ABC，AB=12，AC=24，等腰直角△BDE",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CA",
+        "seg_BD",
+        "seg_DE"
+      ],
+      "polygons": [
+        "poly_BDE"
+      ],
+      "marks": [
+        "rt_A",
+        "rt_D"
+      ],
+      "annotations": [
+        "len_AB"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：外半弦图全等",
+      "subtitle": "作 EF⊥AC ⇒ △ABD≅△DFE，得 DF=12，EF=x",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CA",
+        "seg_BD",
+        "seg_DE",
+        "seg_EF"
+      ],
+      "polygons": [
+        "poly_ABD",
+        "poly_DFE"
+      ],
+      "marks": [
+        "rt_A",
+        "rt_F",
+        "eq_AD",
+        "eq_EF"
+      ],
+      "annotations": [
+        "len_AB",
+        "len_AD",
+        "len_DF",
+        "len_EF"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：相似求 x",
+      "subtitle": "△CFE∽△CAB ⇒ (12-x)/x = 2/1 ⇒ x=4",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CA",
+        "seg_BD",
+        "seg_DE",
+        "seg_EF"
+      ],
+      "polygons": [
+        "poly_BDE",
+        "poly_CFE"
+      ],
+      "marks": [
+        "rt_A",
+        "rt_F"
+      ],
+      "annotations": [
+        "len_AB",
+        "len_AD",
+        "len_DF",
+        "len_CF",
+        "len_EF"
+      ],
+      "overrides": {
+        "seg_EF": {
+          "style": "focus"
+        }
+      }
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "S△BDE = (AD²+AB²)÷2 = (4²+12²)÷2 = 80",
+      "mode": "Focus",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CA",
+        "seg_BD",
+        "seg_DE"
+      ],
+      "polygons": [
+        "poly_BDE"
+      ],
+      "marks": [
+        "rt_D"
+      ],
+      "annotations": [
+        "ans_BDE"
+      ],
+      "overrides": {
+        "seg_BD": {
+          "style": "focus"
+        },
+        "seg_DE": {
+          "style": "focus"
+        }
+      }
+    }
+  ]
+}

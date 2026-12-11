@@ -1,0 +1,189 @@
+% mathgeometry.sty — GeoGebra + TikZ 数学几何语义样式宏包 (v1.0)
+% 支持四种模式: Color / Print / Minimal / Focus，以及 9 层语义渲染管线
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mathgeometry}[2026/12/10 v1.0 Semantic Math Geometry Style System]
+
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{calc, patterns, arrows.meta, decorations.markings, decorations.pathreplacing, intersections}
+
+% ==================== 1. 语义基础色板（集中定义） ====================
+\definecolor{mgPrimary}{HTML}{1B365D}
+\definecolor{mgGeo}{HTML}{000000}
+\definecolor{mgAuxRed}{HTML}{C0392B}
+\definecolor{mgHlBlue}{HTML}{2980B9}
+\definecolor{mgHlOrange}{HTML}{D97719}
+\definecolor{mgHlGreen}{HTML}{278658}
+\definecolor{mgShadeGray}{HTML}{5A5F69}
+\definecolor{mgGridGray}{HTML}{DDDDDD}
+\definecolor{mgPaper}{HTML}{FFFFFF}
+
+% 兼容简称别名
+\colorlet{primary}{mgPrimary}
+\colorlet{geo}{mgGeo}
+\colorlet{auxred}{mgAuxRed}
+\colorlet{hlblue}{mgHlBlue}
+\colorlet{hlorange}{mgHlOrange}
+\colorlet{hlgreen}{mgHlGreen}
+\colorlet{shadegray}{mgShadeGray}
+\colorlet{gridgray}{mgGridGray}
+\colorlet{paper}{mgPaper}
+
+% ==================== 2. 语义图层系统 (L00 -> L80) ====================
+\pgfdeclarelayer{L00background}
+\pgfdeclarelayer{L10region}
+\pgfdeclarelayer{L20reference}
+\pgfdeclarelayer{L30given}
+\pgfdeclarelayer{L40construction}
+\pgfdeclarelayer{L50emphasis}
+\pgfdeclarelayer{L60relation}
+\pgfdeclarelayer{L70annotation}
+\pgfdeclarelayer{L80conclusion}
+\pgfsetlayers{L00background,L10region,L20reference,L30given,main,L40construction,L50emphasis,L60relation,L70annotation,L80conclusion}
+
+% ==================== 3. 基础线条与通用样式 ====================
+\tikzset{
+  mgBaseLine/.style={line join=round, line cap=round},
+  geo/.style={mgBaseLine, color=mgGeo, line width=0.80pt, solid},
+  aux/.style={mgBaseLine, color=mgAuxRed, line width=0.70pt, dash pattern=on 3.2pt off 2.2pt},
+  auxsolid/.style={mgBaseLine, color=mgAuxRed, line width=0.85pt, solid},
+  auxblack/.style={mgBaseLine, color=black!75, line width=0.60pt, dash pattern=on 3pt off 2pt},
+  gridline/.style={mgBaseLine, color=black!50, line width=0.45pt, dash pattern=on 1.8pt off 1.8pt},
+  axis/.style={mgBaseLine, color=mgGeo, line width=0.70pt, -{Stealth[length=4pt, width=2.8pt]}},
+  dimension/.style={mgBaseLine, color=mgShadeGray, line width=0.55pt, solid},
+  relation/.style={mgBaseLine, color=mgGeo, line width=0.60pt, solid},
+  focus/.style={mgBaseLine, color=mgPrimary, line width=1.05pt, solid},
+  inactive/.style={mgBaseLine, color=black!45, line width=0.55pt, solid},
+  mgPointDot/.style={circle, fill=mgGeo, inner sep=0pt, minimum size=2.4pt},
+  mgAuxDot/.style={circle, fill=mgAuxRed, inner sep=0pt, minimum size=2.4pt},
+  mgLabel/.style={font=\small, text=mgGeo, inner sep=1.5pt},
+  mgAuxLabel/.style={font=\small, text=mgAuxRed, inner sep=1.5pt},
+  mgSubLabel/.style={font=\footnotesize, text=mgShadeGray, inner sep=1.5pt},
+  mgConclusionLabel/.style={font=\small\bfseries, text=mgPrimary, inner sep=1.5pt}
+}
+
+% ==================== 4. 区域填充样式（双编码支持） ====================
+\newcommand{\mgSetColorMode}{%
+  \tikzset{
+    aux/.style={mgBaseLine, color=mgAuxRed, line width=0.70pt, dash pattern=on 3.2pt off 2.2pt},
+    auxsolid/.style={mgBaseLine, color=mgAuxRed, line width=0.85pt, solid},
+    focus/.style={mgBaseLine, color=mgPrimary, line width=1.05pt, solid},
+    fillA/.style={fill=mgHlBlue, fill opacity=0.20, postaction={pattern=north east lines, pattern color=black!55}},
+    fillB/.style={fill=mgHlOrange, fill opacity=0.24},
+    fillC/.style={fill=mgHlGreen, fill opacity=0.18, postaction={pattern=north west lines, pattern color=black!45}},
+    fillNeutral/.style={fill=mgGeo, fill opacity=0.08},
+    fillNone/.style={fill=none},
+    mgAuxLabel/.style={font=\small, text=mgAuxRed, inner sep=1.5pt},
+    mgConclusionLabel/.style={font=\small\bfseries, text=mgPrimary, inner sep=1.5pt}
+  }%
+}
+
+\newcommand{\mgSetPrintMode}{%
+  \tikzset{
+    aux/.style={mgBaseLine, color=black!85, line width=0.70pt, dash pattern=on 3.2pt off 2.2pt},
+    auxsolid/.style={mgBaseLine, color=black!90, line width=0.85pt, solid},
+    focus/.style={mgBaseLine, color=black, line width=1.15pt, solid},
+    fillA/.style={fill=black!10, postaction={pattern=north east lines, pattern color=black!55}},
+    fillB/.style={fill=black!18},
+    fillC/.style={fill=black!12, postaction={pattern=north west lines, pattern color=black!50}},
+    fillNeutral/.style={fill=black!8},
+    fillNone/.style={fill=none},
+    mgAuxLabel/.style={font=\small, text=black!85, inner sep=1.5pt},
+    mgConclusionLabel/.style={font=\small\bfseries, text=black, inner sep=1.5pt}
+  }%
+}
+
+\newcommand{\mgSetMinimalMode}{%
+  \mgSetPrintMode
+  \tikzset{
+    fillA/.style={pattern=north east lines, pattern color=black!55},
+    fillB/.style={fill=none},
+    fillC/.style={fill=none},
+    fillNeutral/.style={fill=none}
+  }%
+}
+
+\newcommand{\mgSetFocusMode}{%
+  \mgSetColorMode
+  \tikzset{
+    geo/.style={mgBaseLine, color=black!45, line width=0.65pt, solid},
+    focus/.style={mgBaseLine, color=mgPrimary, line width=1.20pt, solid}
+  }%
+}
+
+\newcommand{\mathgeomode}[1]{%
+  \def\mg@req{#1}%
+  \def\mg@c{Color}\def\mg@p{Print}\def\mg@m{Minimal}\def\mg@f{Focus}%
+  \ifx\mg@req\mg@c \mgSetColorMode
+  \else\ifx\mg@req\mg@p \mgSetPrintMode
+  \else\ifx\mg@req\mg@m \mgSetMinimalMode
+  \else\ifx\mg@req\mg@f \mgSetFocusMode
+  \else \PackageWarning{mathgeometry}{Unknown mode `#1`, defaulting to Color}\mgSetColorMode
+  \fi\fi\fi\fi
+}
+
+% 默认启用彩色教学模式
+\mgSetColorMode
+
+% ==================== 5. 物理尺寸锁定的数学标记宏 ====================
+% 5.1 直角符号：固定视觉尺寸 4.5pt，线宽 0.6pt，默认黑色
+\newcommand{\mgRightAngle}[4][4.5pt]{%
+  \begin{pgfonlayer}{L60relation}%
+    \draw[relation] ($ (#3)!#1!(#2) $) -- ($ (#3)!#1!(#2) + (#3)!#1!(#4) - (#3) $) -- ($ (#3)!#1!(#4) $);%
+  \end{pgfonlayer}%
+}
+
+% 5.2 等长刻线标记（#1: 1/2/3 道刻线，#2-#3: 线段两端点）
+\newcommand{\mgEqualTick}[3][1]{%
+  \begin{pgfonlayer}{L60relation}%
+    \path (#2) -- (#3) coordinate[pos=0.5] (mg@mid);
+    \pgfmathanglebetweenpoints{\pgfpointanchor{#2}{center}}{\pgfpointanchor{#3}{center}}%
+    \let\mg@ang\pgfmathresult
+    \foreach \mg@k in {1,...,#1}{%
+      \pgfmathsetmacro{\mg@off}{(\mg@k - (#1+1)/2)*2.0}%
+      \draw[relation] ($(mg@mid) + (\mg@ang:\mg@off pt) + (\mg@ang+90:2.6pt)$)
+                   -- ($(mg@mid) + (\mg@ang:\mg@off pt) + (\mg@ang-90:2.6pt)$);%
+    }%
+  \end{pgfonlayer}%
+}
+
+% 5.3 等角弧线标记（#1: 1/2/3 道弧，#2-#3-#4: 顶点在 #3）
+\newcommand{\mgEqualAngle}[4][1]{%
+  \begin{pgfonlayer}{L60relation}%
+    \pgfmathanglebetweenpoints{\pgfpointanchor{#3}{center}}{\pgfpointanchor{#2}{center}}%
+    \let\mg@aOne\pgfmathresult
+    \pgfmathanglebetweenpoints{\pgfpointanchor{#3}{center}}{\pgfpointanchor{#4}{center}}%
+    \let\mg@aTwo\pgfmathresult
+    \pgfmathsetmacro{\mg@diff}{mod(\mg@aTwo - \mg@aOne + 360, 360)}%
+    \pgfmathsetmacro{\mg@start}{\mg@diff <= 180 ? \mg@aOne : \mg@aTwo}%
+    \pgfmathsetmacro{\mg@span}{\mg@diff <= 180 ? \mg@diff : 360 - \mg@diff}%
+    \foreach \mg@k in {1,...,#1}{%
+      \pgfmathsetmacro{\mg@rad}{7.5 + (\mg@k - 1)*2.2}%
+      \draw[relation] ($(#3) + (\mg@start:\mg@rad pt)$) arc[start angle=\mg@start, delta angle=\mg@span, radius=\mg@rad pt];%
+    }%
+  \end{pgfonlayer}%
+}
+
+% 5.4 平行箭头标记（#1: 1/2/3 个箭头，#2-#3: 线段两端点）
+\newcommand{\mgParallelMark}[3][1]{%
+  \begin{pgfonlayer}{L60relation}%
+    \path (#2) -- (#3) coordinate[pos=0.5] (mg@pmid);
+    \pgfmathanglebetweenpoints{\pgfpointanchor{#2}{center}}{\pgfpointanchor{#3}{center}}%
+    \let\mg@pang\pgfmathresult
+    \foreach \mg@k in {1,...,#1}{%
+      \pgfmathsetmacro{\mg@poff}{(\mg@k - (#1+1)/2)*2.6}%
+      \draw[relation] ($(mg@pmid) + (\mg@pang:\mg@poff pt) + (\mg@pang+145:3.2pt)$)
+                   -- ($(mg@pmid) + (\mg@pang:\mg@poff pt)$)
+                   -- ($(mg@pmid) + (\mg@pang:\mg@poff pt) + (\mg@pang-145:3.2pt)$);%
+    }%
+  \end{pgfonlayer}%
+}
+
+% 5.5 语义化点与标签
+\newcommand{\mgPoint}[3][above]{%
+  \begin{pgfonlayer}{L70annotation}%
+    \node[mgLabel, #1] at (#2) {$#3$};%
+  \end{pgfonlayer}%
+}
+
+\endinput

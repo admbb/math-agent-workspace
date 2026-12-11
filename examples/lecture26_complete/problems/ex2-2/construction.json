@@ -1,0 +1,316 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex2-2",
+  "title": "第26讲 例2-2：并排双正方形补角外半弦图",
+  "problem": "正方形 ABCD 与小正方形 CEFG(边长9)水平并排，∠HDE=90°且 S△HDE=100，求正方形 ABCD 面积。",
+  "canvas": {
+    "xmin": -2.5,
+    "xmax": 22.5,
+    "ymin": -2.5,
+    "ymax": 13.5,
+    "scale": 0.23
+  },
+  "objects": [
+    {
+      "name": "B",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "C",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        10.908712114635714,
+        0.0
+      ]
+    },
+    {
+      "name": "A",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C",
+        90,
+        "B"
+      ]
+    },
+    {
+      "name": "D",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "B",
+        -90,
+        "C"
+      ]
+    },
+    {
+      "name": "E",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        19.908712114635712,
+        0.0
+      ]
+    },
+    {
+      "name": "G",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "E",
+        90,
+        "C"
+      ]
+    },
+    {
+      "name": "F",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C",
+        -90,
+        "E"
+      ]
+    },
+    {
+      "name": "H",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "E",
+        -90,
+        "D"
+      ]
+    },
+    {
+      "name": "l_AD",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "A",
+        "D"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_EF",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "E",
+        "F"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "I",
+      "type": "point",
+      "op": "Intersect",
+      "args": [
+        "l_AD",
+        "l_EF"
+      ]
+    },
+    {
+      "name": "seg_AB",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_BC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_CD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_DA",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_CE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_EF",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "name": "seg_FG",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "F",
+        "G"
+      ]
+    },
+    {
+      "name": "seg_HD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "H",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_DE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_HE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "H",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_DI",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "I"
+      ]
+    },
+    {
+      "name": "seg_FI",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "F",
+        "I"
+      ]
+    },
+    {
+      "name": "poly_HDE",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "H",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "poly_AHD",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "H",
+        "D"
+      ]
+    },
+    {
+      "name": "poly_DIE",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "D",
+        "I",
+        "E"
+      ]
+    },
+    {
+      "name": "poly_ABCD",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "HD_perp_DE",
+      "type": "perpendicular",
+      "segments": [
+        [
+          "H",
+          "D"
+        ],
+        [
+          "D",
+          "E"
+        ]
+      ],
+      "status": "given"
+    },
+    {
+      "id": "area_HDE_100",
+      "type": "area_value",
+      "polygon": "poly_HDE",
+      "expected": 100.0,
+      "status": "given"
+    },
+    {
+      "id": "AH_eq_DI",
+      "type": "equal_length",
+      "segments": [
+        [
+          "A",
+          "H"
+        ],
+        [
+          "D",
+          "I"
+        ]
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "area_ABCD_119",
+      "type": "area_value",
+      "polygon": "poly_ABCD",
+      "expected": 119.0,
+      "status": "conclusion"
+    }
+  ]
+}

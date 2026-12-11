@@ -1,0 +1,349 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex3-2",
+  "title": "第26讲 例3-2：正方形三等分点构造内弦图",
+  "problem": "E、F为正方形ABCD对边三等分点(E近D，F近B)，G在BE上，GH⊥DF且GH=2，求正方形面积。",
+  "canvas": {
+    "xmin": -1.2,
+    "xmax": 8.6,
+    "ymin": -1.2,
+    "ymax": 8.6,
+    "scale": 0.56
+  },
+  "objects": [
+    {
+      "name": "B",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "C",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        7.211102550927978,
+        0.0
+      ]
+    },
+    {
+      "name": "A",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C",
+        90,
+        "B"
+      ]
+    },
+    {
+      "name": "D",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "B",
+        -90,
+        "C"
+      ]
+    },
+    {
+      "name": "E",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "D",
+        0.6666666666666666,
+        "A"
+      ]
+    },
+    {
+      "name": "F",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "C",
+        0.3333333333333333,
+        "B"
+      ]
+    },
+    {
+      "name": "l_BE",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "B",
+        "E"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_DF",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "D",
+        "F"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "G",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "E",
+        0.68,
+        "B"
+      ]
+    },
+    {
+      "name": "l_GH",
+      "type": "line",
+      "op": "PerpendicularLine",
+      "args": [
+        "G",
+        "l_DF"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "H",
+      "type": "point",
+      "op": "Intersect",
+      "args": [
+        "l_GH",
+        "l_DF"
+      ]
+    },
+    {
+      "name": "l_AI",
+      "type": "line",
+      "op": "PerpendicularLine",
+      "args": [
+        "A",
+        "l_DF"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "I",
+      "type": "point",
+      "op": "Intersect",
+      "args": [
+        "l_AI",
+        "l_DF"
+      ]
+    },
+    {
+      "name": "l_CJ",
+      "type": "line",
+      "op": "PerpendicularLine",
+      "args": [
+        "C",
+        "l_BE"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "J",
+      "type": "point",
+      "op": "Intersect",
+      "args": [
+        "l_CJ",
+        "l_BE"
+      ]
+    },
+    {
+      "name": "seg_AB",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_BC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_CD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_DA",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_BE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_DF",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "F"
+      ]
+    },
+    {
+      "name": "seg_GH",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "G",
+        "H"
+      ]
+    },
+    {
+      "name": "seg_AI",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "I"
+      ]
+    },
+    {
+      "name": "seg_CJ",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "J"
+      ]
+    },
+    {
+      "name": "poly_BCJ",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "B",
+        "C",
+        "J"
+      ]
+    },
+    {
+      "name": "poly_ADI",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "D",
+        "I"
+      ]
+    },
+    {
+      "name": "poly_ABCD",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "BE_par_DF",
+      "type": "parallel",
+      "segments": [
+        [
+          "B",
+          "E"
+        ],
+        [
+          "D",
+          "F"
+        ]
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "GH_perp_DF",
+      "type": "perpendicular",
+      "segments": [
+        [
+          "G",
+          "H"
+        ],
+        [
+          "D",
+          "F"
+        ]
+      ],
+      "status": "given"
+    },
+    {
+      "id": "CJ_eq_3GH",
+      "type": "length_ratio",
+      "segments": [
+        [
+          "C",
+          "J"
+        ],
+        [
+          "G",
+          "H"
+        ]
+      ],
+      "expected": [
+        3,
+        1
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "BJ_eq_2GH",
+      "type": "length_ratio",
+      "segments": [
+        [
+          "B",
+          "J"
+        ],
+        [
+          "G",
+          "H"
+        ]
+      ],
+      "expected": [
+        2,
+        1
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "area_ABCD_52",
+      "type": "area_value",
+      "polygon": "poly_ABCD",
+      "expected": 52.0,
+      "status": "conclusion"
+    }
+  ]
+}

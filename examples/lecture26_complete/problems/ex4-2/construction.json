@@ -1,0 +1,379 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex4-2",
+  "title": "第26讲 例4-2：长方形四角翻折与倍外半弦图",
+  "problem": "长方形 ABCD 四角向内翻折得新长方形 EFGH，中心长方形 IJ=6、JK=18，AF、BG 为整数且 AF>BF，求 ABCD 最小面积。",
+  "canvas": {
+    "xmin": -3.2,
+    "xmax": 25.0,
+    "ymin": -2.8,
+    "ymax": 17.0,
+    "scale": 0.21
+  },
+  "objects": [
+    {
+      "name": "B",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "C",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        22.0,
+        0.0
+      ]
+    },
+    {
+      "name": "A",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        14.0
+      ]
+    },
+    {
+      "name": "v_BC",
+      "type": "vector",
+      "op": "Vector",
+      "args": [
+        "B",
+        "C"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "D",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "A",
+        "v_BC"
+      ]
+    },
+    {
+      "name": "E",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "D",
+        0.09090909090909091,
+        "A"
+      ]
+    },
+    {
+      "name": "F",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "A",
+        0.2857142857142857,
+        "B"
+      ]
+    },
+    {
+      "name": "G",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "C",
+        0.9090909090909091,
+        "B"
+      ]
+    },
+    {
+      "name": "H",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "D",
+        0.7142857142857143,
+        "C"
+      ]
+    },
+    {
+      "name": "l_EF",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "E",
+        "F"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_FG",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "F",
+        "G"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_GH",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "G",
+        "H"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_HE",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "H",
+        "E"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "I",
+      "type": "point",
+      "op": "Reflect",
+      "args": [
+        "A",
+        "l_EF"
+      ]
+    },
+    {
+      "name": "J",
+      "type": "point",
+      "op": "Reflect",
+      "args": [
+        "B",
+        "l_FG"
+      ]
+    },
+    {
+      "name": "K",
+      "type": "point",
+      "op": "Reflect",
+      "args": [
+        "C",
+        "l_GH"
+      ]
+    },
+    {
+      "name": "L",
+      "type": "point",
+      "op": "Reflect",
+      "args": [
+        "D",
+        "l_HE"
+      ]
+    },
+    {
+      "name": "seg_AB",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_BC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_CD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_DA",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_EF",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "name": "seg_FG",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "F",
+        "G"
+      ]
+    },
+    {
+      "name": "seg_GH",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "G",
+        "H"
+      ]
+    },
+    {
+      "name": "seg_HE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "H",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_FI",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "F",
+        "I"
+      ]
+    },
+    {
+      "name": "seg_GJ",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "G",
+        "J"
+      ]
+    },
+    {
+      "name": "seg_HK",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "H",
+        "K"
+      ]
+    },
+    {
+      "name": "seg_EL",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "L"
+      ]
+    },
+    {
+      "name": "poly_EFGH",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    {
+      "name": "poly_IJKL",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "I",
+        "J",
+        "K",
+        "L"
+      ]
+    },
+    {
+      "name": "poly_AEF",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "E",
+        "F"
+      ]
+    },
+    {
+      "name": "poly_BFG",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "B",
+        "F",
+        "G"
+      ]
+    },
+    {
+      "name": "poly_ABCD",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "EF_perp_FG",
+      "type": "perpendicular",
+      "segments": [
+        [
+          "E",
+          "F"
+        ],
+        [
+          "F",
+          "G"
+        ]
+      ],
+      "status": "given"
+    },
+    {
+      "id": "IJ_collinear_F",
+      "type": "collinear",
+      "points": [
+        "F",
+        "J",
+        "I"
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "mid_area_108",
+      "type": "area_value",
+      "polygon": "poly_IJKL",
+      "expected": 108.0,
+      "status": "given"
+    },
+    {
+      "id": "area_ABCD_308",
+      "type": "area_value",
+      "polygon": "poly_ABCD",
+      "expected": 308.0,
+      "status": "conclusion"
+    }
+  ]
+}

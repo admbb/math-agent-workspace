@@ -1,0 +1,160 @@
+{
+  "schema": "mathgeometry-steps/v1",
+  "main_step_index": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "正方形边长 10，E、G 水平距 4，F、H 竖直距 2",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_EF",
+        "seg_FG",
+        "seg_GH",
+        "seg_HE"
+      ],
+      "polygons": [
+        "poly_EFGH"
+      ],
+      "marks": [],
+      "annotations": [],
+      "overrides": {}
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：构造内弦图",
+      "subtitle": "过 E、F、G、H 作垂线，围出中间 4×2 长方形",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_EF",
+        "seg_FG",
+        "seg_GH",
+        "seg_HE",
+        "seg_EP1",
+        "seg_FP2",
+        "seg_GP3",
+        "seg_HP4"
+      ],
+      "polygons": [
+        "poly_EFGH"
+      ],
+      "marks": [],
+      "annotations": [],
+      "overrides": {}
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：面积作差",
+      "subtitle": "四角阴影与空白两两全等，阴影比空白多 4×2=8",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_EF",
+        "seg_FG",
+        "seg_GH",
+        "seg_HE",
+        "seg_EP1",
+        "seg_FP2",
+        "seg_GP3",
+        "seg_HP4"
+      ],
+      "polygons": [
+        "poly_EFGH",
+        "poly_mid"
+      ],
+      "marks": [],
+      "annotations": [
+        "mid_dim"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "和差求解：S = (100 + 8) ÷ 2 = 54",
+      "mode": "Focus",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_EF",
+        "seg_FG",
+        "seg_GH",
+        "seg_HE"
+      ],
+      "polygons": [
+        "poly_EFGH"
+      ],
+      "marks": [],
+      "annotations": [
+        "ans_54"
+      ],
+      "overrides": {
+        "seg_EF": {
+          "style": "focus"
+        },
+        "seg_FG": {
+          "style": "focus"
+        },
+        "seg_GH": {
+          "style": "focus"
+        },
+        "seg_HE": {
+          "style": "focus"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex4-1",
+  "title": "第26讲 例4-1：正方形内非对称内弦图面积差",
+  "problem": "正方形 ABCD 边长 10，E、G 水平距离 4，F、H 竖直距离 2，求四边形 EFGH 面积。",
+  "canvas": {
+    "xmin": -1.6,
+    "xmax": 11.6,
+    "ymin": -1.6,
+    "ymax": 11.6,
+    "scale": 0.43
+  },
+  "objects": [
+    {
+      "name": "B",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "C",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        10.0,
+        0.0
+      ]
+    },
+    {
+      "name": "A",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C",
+        90,
+        "B"
+      ]
+    },
+    {
+      "name": "D",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "B",
+        -90,
+        "C"
+      ]
+    },
+    {
+      "name": "E",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "D",
+        0.3,
+        "A"
+      ]
+    },
+    {
+      "name": "F",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "A",
+        0.4,
+        "B"
+      ]
+    },
+    {
+      "name": "G",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "C",
+        0.7,
+        "B"
+      ]
+    },
+    {
+      "name": "H",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "D",
+        0.6,
+        "C"
+      ]
+    },
+    {
+      "name": "l_AB",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "A",
+        "B"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_BC",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "B",
+        "C"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_E",
+      "type": "line",
+      "op": "ParallelLine",
+      "args": [
+        "E",
+        "l_AB"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_G",
+      "type": "line",
+      "op": "ParallelLine",
+      "args": [
+        "G",
+        "l_AB"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_F",
+      "type": "line",
+      "op": "ParallelLine",
+      "args": [
+        "F",
+        "l_BC"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_H",
+      "type": "line",
+      "op": "ParallelLine",
+      "args": [
+        "H",
+        "l_BC"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "P1",
+      "type": "point",
+      "op": "Intersect",
+      "args": [
+        "l_E",
+        "l_F"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "P2",
+      "type": "point",
+      "op": "Intersect",
+      "args": [
+        "l_G",
+        "l_F"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "P3",
+      "type": "point",
+      "op": "Intersect",
+      "args": [
+        "l_G",
+        "l_H"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "P4",
+      "type": "point",
+      "op": "Intersect",
+      "args": [
+        "l_E",
+        "l_H"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "seg_AB",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_BC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_CD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_DA",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_EF",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "name": "seg_FG",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "F",
+        "G"
+      ]
+    },
+    {
+      "name": "seg_GH",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "G",
+        "H"
+      ]
+    },
+    {
+      "name": "seg_HE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "H",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_EP1",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "P1"
+      ]
+    },
+    {
+      "name": "seg_FP2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "F",
+        "P2"
+      ]
+    },
+    {
+      "name": "seg_GP3",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "G",
+        "P3"
+      ]
+    },
+    {
+      "name": "seg_HP4",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "H",
+        "P4"
+      ]
+    },
+    {
+      "name": "poly_EFGH",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    {
+      "name": "poly_mid",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "mid_area_8",
+      "type": "area_value",
+      "polygon": "poly_mid",
+      "expected": 8.0,
+      "status": "conclusion"
+    },
+    {
+      "id": "area_EFGH_54",
+      "type": "area_value",
+      "polygon": "poly_EFGH",
+      "expected": 54.0,
+      "status": "conclusion"
+    }
+  ]
+}

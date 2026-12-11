@@ -1,0 +1,48 @@
+\begin{tikzpicture}[scale=0.185]
+  \useasboundingbox (-3.5,-3.0) rectangle (27.5,28.0);
+  \coordinate (B) at (0.0000,0.0000);
+  \coordinate (C) at (15.0000,0.0000);
+  \coordinate (K) at (6.0000,0.0000);
+  \coordinate (M) at (0.0000,6.0000);
+  \coordinate (N) at (6.0000,6.0000);
+  \coordinate (P) at (0.0000,10.0000);
+  \coordinate (E) at (0.0000,19.0000);
+  \coordinate (A) at (0.0000,25.0000);
+  \coordinate (G) at (6.0000,19.0000);
+  \coordinate (F) at (6.0000,25.0000);
+  \coordinate (D) at (10.0000,25.0000);
+  \coordinate (Q) at (25.0000,15.0000);
+  \coordinate (S1) at (25.0000,0.0000);
+  \coordinate (S2) at (25.0000,25.0000);
+  \begin{pgfonlayer}{L10region}
+    \path[fillB] (A) -- (D) -- (P) -- cycle;
+    \path[fillB] (B) -- (P) -- (C) -- cycle;
+    \path[fillA] (D) -- (P) -- (C) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L30given}
+    \draw[geo] (A) -- (B);
+    \draw[geo] (B) -- (C);
+    \draw[geo] (C) -- (D);
+    \draw[geo] (D) -- (A);
+    \draw[geo] (E) -- (G);
+    \draw[geo] (G) -- (F);
+    \draw[geo] (M) -- (N);
+    \draw[geo] (N) -- (K);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L50emphasis}
+    \draw[focus] (D) -- (P);
+    \draw[focus] (P) -- (C);
+  \end{pgfonlayer}
+  \mgRightAngle{D}{P}{C}
+  \mgEqualTick[1]{D}{P}
+  \mgEqualTick[1]{P}{C}
+  \mgPoint[left=2pt]{A}{A}
+  \mgPoint[below left=1pt]{B}{B}
+  \mgPoint[below=2pt]{C}{C}
+  \mgPoint[above=2pt]{D}{D}
+  \mgPoint[left=2pt]{P}{P}
+  \begin{pgfonlayer}{L70annotation}
+    \node[mgAuxLabel, above=1pt] at ($(A)!0.5!(D)$) {$10$};
+    \node[mgAuxLabel, below=1pt] at ($(B)!0.5!(C)$) {$15$};
+  \end{pgfonlayer}
+\end{tikzpicture}

@@ -1,0 +1,192 @@
+{
+  "schema": "mathgeometry-semantics/v1",
+  "labels": {
+    "A": {
+      "pos": "above left=1pt",
+      "text": "A"
+    },
+    "B": {
+      "pos": "below left=1pt",
+      "text": "B"
+    },
+    "C": {
+      "pos": "below=2pt",
+      "text": "C"
+    },
+    "D": {
+      "pos": "above=2pt",
+      "text": "D"
+    },
+    "E": {
+      "pos": "below right=1pt",
+      "text": "E"
+    },
+    "F": {
+      "pos": "right=2pt",
+      "text": "F"
+    },
+    "G": {
+      "pos": "left=1pt",
+      "text": "G"
+    },
+    "H": {
+      "pos": "left=2pt",
+      "text": "H"
+    },
+    "I": {
+      "pos": "above right=1pt",
+      "text": "I"
+    }
+  },
+  "object_styles": {
+    "seg_AB": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_BC": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_CD": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_DA": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_CE": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_EF": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_FG": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_HD": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_DE": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_HE": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_DI": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_FI": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "poly_HDE": {
+      "layer": "L10region",
+      "fill": "fillA"
+    },
+    "poly_AHD": {
+      "layer": "L10region",
+      "fill": "fillB"
+    },
+    "poly_DIE": {
+      "layer": "L10region",
+      "fill": "fillB"
+    },
+    "poly_ABCD": {
+      "layer": "L10region",
+      "fill": "fillA"
+    }
+  },
+  "marks": {
+    "rt_A": {
+      "type": "right_angle",
+      "points": [
+        "H",
+        "A",
+        "D"
+      ]
+    },
+    "rt_D": {
+      "type": "right_angle",
+      "points": [
+        "H",
+        "D",
+        "E"
+      ]
+    },
+    "rt_I": {
+      "type": "right_angle",
+      "points": [
+        "D",
+        "I",
+        "E"
+      ]
+    },
+    "eq_AH": {
+      "type": "equal_tick",
+      "segment": [
+        "A",
+        "H"
+      ],
+      "count": 1
+    },
+    "eq_DI": {
+      "type": "equal_tick",
+      "segment": [
+        "D",
+        "I"
+      ],
+      "count": 1
+    }
+  },
+  "annotations": {
+    "len_CE": {
+      "at": [
+        "C",
+        "E",
+        0.5
+      ],
+      "pos": "below=2pt",
+      "style": "mgLabel",
+      "text": "$9$"
+    },
+    "len_AH": {
+      "at": [
+        "A",
+        "H",
+        0.5
+      ],
+      "pos": "left=2pt",
+      "style": "mgAuxLabel",
+      "text": "$9$"
+    },
+    "len_DI": {
+      "at": [
+        "D",
+        "I",
+        0.5
+      ],
+      "pos": "above=2pt",
+      "style": "mgAuxLabel",
+      "text": "$9$"
+    },
+    "ans_ABCD": {
+      "at": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "pos": "",
+      "style": "mgConclusionLabel",
+      "text": "$S=119$"
+    }
+  }
+}

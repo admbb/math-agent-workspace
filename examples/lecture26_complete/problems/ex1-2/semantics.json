@@ -1,0 +1,189 @@
+{
+  "schema": "mathgeometry-semantics/v1",
+  "labels": {},
+  "object_styles": {
+    "seg_AC": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_CD": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_DH": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_HG": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_GA": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_GB": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_BE": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_ED": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_HE": {
+      "layer": "L30given",
+      "style": "geo"
+    },
+    "seg_HM1": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_EM2": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_BD": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "seg_CE": {
+      "layer": "L40construction",
+      "style": "aux"
+    },
+    "poly_trap": {
+      "layer": "L10region",
+      "fill": "fillB"
+    },
+    "poly_sq": {
+      "layer": "L10region",
+      "fill": "fillA"
+    },
+    "poly_tri": {
+      "layer": "L10region",
+      "fill": "fillNeutral"
+    },
+    "poly_obt": {
+      "layer": "L10region",
+      "fill": "fillC"
+    },
+    "poly_all": {
+      "layer": "L10region",
+      "fill": "fillA"
+    }
+  },
+  "marks": {
+    "rt_A": {
+      "type": "right_angle",
+      "points": [
+        "G",
+        "A",
+        "B"
+      ]
+    },
+    "rt_O": {
+      "type": "right_angle",
+      "points": [
+        "B",
+        "O_sq",
+        "C"
+      ]
+    }
+  },
+  "annotations": {
+    "p_tri": {
+      "at": [
+        0.95,
+        0.9
+      ],
+      "pos": "",
+      "style": "mgLabel",
+      "text": "$4.5$"
+    },
+    "p_t1": {
+      "at": [
+        1.0,
+        2.65
+      ],
+      "pos": "",
+      "style": "mgAuxLabel",
+      "text": "$1$"
+    },
+    "p_t2": {
+      "at": [
+        2.0,
+        2.0
+      ],
+      "pos": "",
+      "style": "mgAuxLabel",
+      "text": "$2$"
+    },
+    "p_t3": {
+      "at": [
+        2.65,
+        1.0
+      ],
+      "pos": "",
+      "style": "mgAuxLabel",
+      "text": "$1$"
+    },
+    "p_obt": {
+      "at": [
+        3.2,
+        2.35
+      ],
+      "pos": "",
+      "style": "mgLabel",
+      "text": "$1$"
+    },
+    "p_s1": {
+      "at": [
+        4.0,
+        1.58
+      ],
+      "pos": "",
+      "style": "mgLabel",
+      "text": "$1$"
+    },
+    "p_s2": {
+      "at": [
+        4.0,
+        0.42
+      ],
+      "pos": "",
+      "style": "mgLabel",
+      "text": "$1$"
+    },
+    "p_s3": {
+      "at": [
+        3.42,
+        1.0
+      ],
+      "pos": "",
+      "style": "mgLabel",
+      "text": "$1$"
+    },
+    "p_s4": {
+      "at": [
+        4.58,
+        1.0
+      ],
+      "pos": "",
+      "style": "mgLabel",
+      "text": "$1$"
+    },
+    "ans_all": {
+      "at": [
+        2.4,
+        1.3
+      ],
+      "pos": "",
+      "style": "mgConclusionLabel",
+      "extra": "fill=white, inner sep=2pt",
+      "text": "$S=135$"
+    }
+  }
+}

@@ -1,0 +1,165 @@
+% mathlayout.sty — 中国数学试卷与专题讲义版式系统 (v1.0)
+% 原则：正式、严谨、简洁、合理留白、黑白印刷友好，禁止过度装饰与无意义彩色背景
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mathlayout}[2026/12/10 v1.0 Formal Math Exam & Lecture Layout]
+
+\RequirePackage{geometry}
+\RequirePackage{fancyhdr}
+\RequirePackage{graphicx}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{xcolor}
+\RequirePackage{etoolbox}
+\AtEndDocument{\label{mathlayout:LastPage}}
+
+% 默认 A4 正式教辅/试卷页边距（兼顾装订边与阅读密度）
+\geometry{
+  a4paper,
+  left=20mm,
+  right=20mm,
+  top=18mm,
+  bottom=18mm,
+  headheight=14pt,
+  headsep=5mm,
+  footskip=8mm
+}
+
+\linespread{1.36}\selectfont
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt plus 1pt minus 0.5pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+% 正式版式色板（与 mathgeometry.sty 语义一致）
+\providecommand{\mgLayoutInitColors}{%
+  \definecolor{mgPrimary}{HTML}{1B365D}%
+  \definecolor{mgShadeGray}{HTML}{5A5F69}%
+  \definecolor{mgRuleGray}{HTML}{CBD5E1}%
+}
+\mgLayoutInitColors
+
+% 轻量防孤立分页宏（不依赖 needspace 外部宏包）
+\newcommand{\mathneedspace}[1]{%
+  \par\penalty-100\begingroup
+  \setlength{\dimen@}{#1}%
+  \dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
+  \ifdim \dimen@ii<\dimen@
+    \ifdim \dimen@ii>\z@ \vfil \fi
+    \break
+  \fi
+  \endgroup
+}
+
+% 文档元信息命令（兼容 BHCexam 风格）
+\gdef\@mathcourse{}
+\gdef\@mathsubtitle{}
+\gdef\@mathnotice{}
+\gdef\@matheditionlabel{}
+\newcommand{\course}[1]{\gdef\@mathcourse{#1}}
+\newcommand{\subtitle}[1]{\gdef\@mathsubtitle{#1}}
+\newcommand{\notice}[1]{\gdef\@mathnotice{#1}}
+\newcommand{\editionlabel}[1]{\gdef\@matheditionlabel{#1}}
+
+% 正式页眉与页脚（清晰区分学生版与教师解析版）
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\sffamily\color{mgShadeGray}\@mathcourse}
+\fancyhead[R]{\footnotesize\sffamily\color{mgShadeGray}\@matheditionlabel}
+\fancyfoot[C]{\footnotesize\color{mgShadeGray}第\ \thepage\ 页\quad 共\ \pageref{mathlayout:LastPage}\ 页}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\footnotesize\color{mgShadeGray}第\ \thepage\ 页\quad 共\ \pageref{mathlayout:LastPage}\ 页}}
+
+% 正式教辅/讲义抬头（简洁严谨，无浮夸彩色横幅）
+\newcommand{\makemathtitle}{%
+  \thispagestyle{plain}%
+  \begin{center}
+    {\LARGE\bfseries\sffamily\color{mgPrimary}\@title\par}
+    \ifdefempty{\@mathsubtitle}{}{%
+      \vspace{4pt}%
+      {\normalsize\sffamily\color{mgShadeGray}\@mathsubtitle\par}%
+    }
+    \vspace{5pt}%
+    {\color{mgPrimary}\rule{\linewidth}{1.0pt}}\par
+    \vspace{1.5pt}%
+    {\color{mgShadeGray}\rule{\linewidth}{0.35pt}}\par
+    \ifdefempty{\@mathnotice}{}{%
+      \vspace{6pt}%
+      \noindent\begin{minipage}{0.94\linewidth}
+        \footnotesize\color{mgShadeGray}\centering\@mathnotice
+      \end{minipage}\par
+    }
+  \end{center}
+  \vspace{6pt}%
+}
+
+% 正式一级栏目 Heading（防孤立于页尾）
+\newcommand{\lecturesection}[1]{%
+  \par\vspace{12pt}%
+  \mathneedspace{5\baselineskip}%
+  \noindent{\large\bfseries\sffamily\color{mgPrimary}#1}\par
+  \nopagebreak\vspace{2pt}%
+  \noindent{\color{mgRuleGray}\rule{\linewidth}{0.55pt}}\par
+  \nopagebreak\vspace{5pt}%
+}
+
+% 图文混排：左文右图（防跨页串题，自动对齐顶部）
+\newcommand{\textwithfig}[4][0.64]{%
+  \par\vspace{6pt}\noindent
+  \begin{minipage}[t]{#1\linewidth}
+    \vspace{0pt}#2
+  \end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr 0.96\linewidth - #1\linewidth\relax}
+    \vspace{0pt}\centering
+    #3\par
+    \if\relax\detokenize{#4}\relax\else
+      \vspace{2pt}{\footnotesize\color{mgShadeGray}#4}%
+    \fi
+  \end{minipage}\par
+  \vspace{4pt}%
+}
+
+% 规范图注与分步图双行图注
+\newcommand{\figcap}[1]{%
+  \par\nopagebreak\vspace{2pt}%
+  {\footnotesize\color{mgShadeGray}#1}\par
+}
+
+\newcommand{\stepcap}[2]{%
+  \begin{tabular}[t]{@{}c@{}}%
+    {\footnotesize\bfseries\sffamily\color{mgPrimary}#1}\\[-1pt]%
+    {\scriptsize\color{mgShadeGray}#2}%
+  \end{tabular}%
+}
+
+% 安全自适应引用外部单源 TikZ 分步图（超宽等比缩小，永不 Overfull；学生版自动切换黑白 Print）
+\newsavebox{\mg@figbox}
+\newcommand{\mgstepfig}[3][0.30\linewidth]{%
+  \sbox{\mg@figbox}{%
+    \begingroup
+    \ifmath@printtheme
+      \mathgeomode{Print}%
+    \else
+      \mathgeomode{#2}%
+    \fi
+    \input{#3}%
+    \endgroup
+  }%
+  \ifdim\wd\mg@figbox>#1
+    \resizebox{#1}{!}{\usebox{\mg@figbox}}%
+  \else
+    \usebox{\mg@figbox}%
+  \fi
+}
+
+% 多图并排展示容器（自动居中、防溢出、与题目紧密绑定）
+\newenvironment{stepgallery}{%
+  \par\nopagebreak\vspace{4pt}%
+  \begingroup\centering%
+  \setlength{\tabcolsep}{4pt}%
+}{%
+  \par\endgroup%
+  \vspace{4pt}%
+}
+
+\endinput

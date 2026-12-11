@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.56]
+  \useasboundingbox (-1.2,-1.2) rectangle (8.6,8.6);
+  \coordinate (B) at (0.0000,0.0000);
+  \coordinate (C) at (7.2111,0.0000);
+  \coordinate (A) at (0.0000,7.2111);
+  \coordinate (D) at (7.2111,7.2111);
+  \coordinate (E) at (4.8074,7.2111);
+  \coordinate (F) at (2.4037,0.0000);
+  \coordinate (G) at (3.2690,4.9035);
+  \coordinate (H) at (4.9331,3.7941);
+  \coordinate (I) at (4.9923,3.8829);
+  \coordinate (J) at (2.2188,3.3282);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (A) -- (B) -- (C) -- (D) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L50emphasis}
+    \draw[focus] (A) -- (B);
+    \draw[focus] (B) -- (C);
+    \draw[focus] (C) -- (D);
+    \draw[focus] (D) -- (A);
+  \end{pgfonlayer}
+  \mgPoint[above left=1pt]{A}{A}
+  \mgPoint[below left=1pt]{B}{B}
+  \mgPoint[below right=1pt]{C}{C}
+  \mgPoint[above right=1pt]{D}{D}
+  \begin{pgfonlayer}{L70annotation}
+    \node[mgConclusionLabel, fill=white, inner sep=2pt] at (3.606,3.606) {$S=52$};
+  \end{pgfonlayer}
+\end{tikzpicture}

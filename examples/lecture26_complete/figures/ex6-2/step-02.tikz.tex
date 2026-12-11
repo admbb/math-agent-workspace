@@ -1,0 +1,41 @@
+\begin{tikzpicture}[scale=0.5]
+  \useasboundingbox (-1.2,-1.2) rectangle (10.2,8.8);
+  \coordinate (B) at (0.0000,0.0000);
+  \coordinate (C) at (9.0000,0.0000);
+  \coordinate (H) at (4.5000,7.7942);
+  \coordinate (M_BC) at (4.5000,0.0000);
+  \coordinate (A) at (4.5000,2.5981);
+  \coordinate (D) at (4.0000,0.0000);
+  \coordinate (E) at (6.5000,0.8660);
+  \coordinate (F) at (7.0000,3.4641);
+  \coordinate (G) at (2.5000,4.3301);
+  \begin{pgfonlayer}{L10region}
+    \path[fillB] (A) -- (B) -- (C) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L20reference}
+    \draw[auxblack] (A) -- (H);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L30given}
+    \draw[geo] (A) -- (B);
+    \draw[geo] (B) -- (C);
+    \draw[geo] (C) -- (A);
+    \draw[geo] (A) -- (D);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L40construction}
+    \draw[auxsolid] (C) -- (H);
+    \draw[auxsolid] (H) -- (B);
+    \draw[aux] (A) -- (F);
+    \draw[aux] (A) -- (G);
+  \end{pgfonlayer}
+  \mgPoint[above right=-1pt]{A}{A}
+  \mgPoint[below left=1pt]{B}{B}
+  \mgPoint[below right=1pt]{C}{C}
+  \mgPoint[below=2pt]{D}{D}
+  \mgPoint[right=2pt]{F}{F}
+  \mgPoint[left=2pt]{G}{G}
+  \mgPoint[above=2pt]{H}{H}
+  \begin{pgfonlayer}{L70annotation}
+    \node[mgLabel, below=1pt] at ($(B)!0.5!(D)$) {$4$};
+    \node[mgLabel, below=1pt] at ($(D)!0.5!(C)$) {$5$};
+  \end{pgfonlayer}
+\end{tikzpicture}

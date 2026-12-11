@@ -1,0 +1,77 @@
+{
+  "schema": "mathgeometry-steps/v1",
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "已知等腰直角△ABC，D 为 AB 中点，AE⊥CD，AE=4",
+      "mode": "Color",
+      "points": ["A", "B", "C", "D", "E"],
+      "segments": ["seg_AB", "seg_BC", "seg_AC", "seg_CE", "seg_AE"],
+      "polygons": [],
+      "marks": ["rt_B", "rt_E"],
+      "annotations": ["len_AE"],
+      "overrides": {}
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：辅助构造",
+      "subtitle": "以 AC 为边、B 为中心补成正方形 ACFG，作 FH⊥CD 构造内弦图",
+      "mode": "Color",
+      "points": ["A", "B", "C", "D", "E", "F", "G", "H"],
+      "segments": ["seg_AB", "seg_BC", "seg_AC", "seg_CE", "seg_AE", "seg_CF", "seg_FG", "seg_GA", "seg_AF", "seg_CG", "seg_FH", "seg_GP", "seg_FQ", "seg_EQ", "seg_HP"],
+      "polygons": [],
+      "marks": ["rt_B", "rt_E", "rt_H"],
+      "annotations": ["len_AE"],
+      "overrides": {}
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：关系发现",
+      "subtitle": "AE∥FH 且 AD:DF=1:3，形成平行沙漏 △ADE∽△FDH ⇒ HF=12",
+      "mode": "Color",
+      "points": ["A", "B", "C", "D", "E", "F", "G", "H"],
+      "segments": ["seg_AC", "seg_CE", "seg_AE", "seg_CF", "seg_FG", "seg_GA", "seg_AF", "seg_FH"],
+      "polygons": ["poly_ADE", "poly_FDH"],
+      "marks": ["rt_E", "rt_H", "par_AE", "par_FH", "ang_ADE", "ang_FDH"],
+      "annotations": ["len_AE", "len_HF", "ratio_1", "ratio_3"],
+      "overrides": {
+        "seg_CF": {"style": "geo"},
+        "seg_AF": {"style": "focus"}
+      }
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：推导转化",
+      "subtitle": "内弦图全等 △ACE≅△CFH ⇒ CH=AE=4，故 FC²=4²+12²=160",
+      "mode": "Color",
+      "points": ["A", "C", "E", "F", "G", "H"],
+      "segments": ["seg_AC", "seg_CE", "seg_AE", "seg_CF", "seg_FG", "seg_GA", "seg_FH", "seg_GP", "seg_FQ", "seg_EQ", "seg_HP"],
+      "polygons": ["poly_ACE", "poly_CFH"],
+      "marks": ["rt_E", "rt_H", "eq_AE", "eq_CH"],
+      "annotations": ["len_AE", "len_HF", "len_CH"],
+      "overrides": {
+        "seg_CF": {"style": "focus"}
+      }
+    },
+    {
+      "id": "step-05",
+      "title": "Step 05：最终结论",
+      "subtitle": "正方形 ACFG 面积为 160，故 S△ABC = 160÷4 = 40",
+      "mode": "Focus",
+      "points": ["A", "B", "C", "F", "G"],
+      "segments": ["seg_AB", "seg_BC", "seg_AC", "seg_CF", "seg_FG", "seg_GA", "seg_AF", "seg_CG"],
+      "polygons": ["poly_ACFG", "poly_ABC"],
+      "marks": ["rt_B"],
+      "annotations": ["ans_ABC"],
+      "overrides": {
+        "seg_AB": {"style": "focus"},
+        "seg_BC": {"style": "focus"},
+        "seg_AC": {"style": "focus"},
+        "seg_CF": {"style": "inactive"},
+        "seg_FG": {"style": "inactive"},
+        "seg_GA": {"style": "inactive"}
+      }
+    }
+  ]
+}

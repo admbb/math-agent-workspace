@@ -1,0 +1,181 @@
+{
+  "schema": "mathgeometry-steps/v1",
+  "main_step_index": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "直角梯形 ABCD，AD=2，BC=3，等腰直角△DCE",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_DE",
+        "seg_CE",
+        "seg_AE"
+      ],
+      "polygons": [
+        "poly_ADE"
+      ],
+      "marks": [
+        "rt_B",
+        "rt_D"
+      ],
+      "annotations": [
+        "len_AD",
+        "len_BC"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：辅助构造",
+      "subtitle": "延长 AD，作 CF⊥AD、EG⊥AD 构造内半弦图",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_DE",
+        "seg_CE",
+        "seg_AE",
+        "seg_DG",
+        "seg_CF",
+        "seg_EG"
+      ],
+      "polygons": [
+        "poly_ADE"
+      ],
+      "marks": [
+        "rt_B",
+        "rt_F",
+        "rt_G"
+      ],
+      "annotations": [
+        "len_AD",
+        "len_BC"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：关系发现",
+      "subtitle": "弦图全等 △DFC≅△EGD ⇒ EG=DF=3-2=1",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_DE",
+        "seg_CE",
+        "seg_AE",
+        "seg_DG",
+        "seg_CF",
+        "seg_EG"
+      ],
+      "polygons": [
+        "poly_ADE",
+        "poly_DFC",
+        "poly_DGE"
+      ],
+      "marks": [
+        "rt_F",
+        "rt_G",
+        "eq_DF",
+        "eq_EG"
+      ],
+      "annotations": [
+        "len_AD",
+        "len_DF",
+        "len_EG"
+      ],
+      "overrides": {
+        "seg_EG": {
+          "style": "focus"
+        }
+      }
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "底 AD=2，高 EG=1 ⇒ S△ADE = 2×1÷2 = 1",
+      "mode": "Focus",
+      "points": [
+        "A",
+        "D",
+        "E",
+        "G"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_DE",
+        "seg_AE",
+        "seg_DG",
+        "seg_EG"
+      ],
+      "polygons": [
+        "poly_ADE"
+      ],
+      "marks": [
+        "rt_G"
+      ],
+      "annotations": [
+        "len_AD",
+        "len_EG",
+        "ans_ADE"
+      ],
+      "overrides": {
+        "seg_DA": {
+          "style": "focus"
+        },
+        "seg_AE": {
+          "style": "focus"
+        },
+        "seg_DE": {
+          "style": "focus"
+        },
+        "seg_AB": {
+          "style": "inactive"
+        },
+        "seg_BC": {
+          "style": "inactive"
+        },
+        "seg_CD": {
+          "style": "inactive"
+        }
+      }
+    }
+  ]
+}

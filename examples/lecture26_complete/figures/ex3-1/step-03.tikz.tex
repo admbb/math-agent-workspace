@@ -1,0 +1,52 @@
+\begin{tikzpicture}[scale=0.45]
+  \useasboundingbox (-1.6,-1.4) rectangle (11.6,11.4);
+  \coordinate (A) at (0.0000,0.0000);
+  \coordinate (C) at (10.0000,0.0000);
+  \coordinate (M_AC) at (5.0000,0.0000);
+  \coordinate (B) at (5.0000,5.0000);
+  \coordinate (D) at (2.5000,2.5000);
+  \coordinate (E) at (1.0000,3.0000);
+  \coordinate (F) at (10.0000,10.0000);
+  \coordinate (G) at (0.0000,10.0000);
+  \coordinate (H) at (7.0000,1.0000);
+  \coordinate (P) at (9.0000,7.0000);
+  \coordinate (Q) at (3.0000,9.0000);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (A) -- (D) -- (E) -- cycle;
+    \path[fillB] (F) -- (D) -- (H) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L30given}
+    \draw[geo] (A) -- (C);
+    \draw[geo] (C) -- (E);
+    \draw[geo] (A) -- (E);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L40construction}
+    \draw[geo] (C) -- (F);
+    \draw[aux] (F) -- (G);
+    \draw[aux] (G) -- (A);
+    \draw[auxsolid] (F) -- (H);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L50emphasis}
+    \draw[focus] (A) -- (F);
+  \end{pgfonlayer}
+  \mgRightAngle{A}{E}{C}
+  \mgRightAngle{C}{H}{F}
+  \mgParallelMark[1]{A}{E}
+  \mgParallelMark[1]{F}{H}
+  \mgEqualAngle[1]{A}{D}{E}
+  \mgEqualAngle[1]{F}{D}{H}
+  \mgPoint[below left=1pt]{A}{A}
+  \mgPoint[right=2pt]{B}{B}
+  \mgPoint[below right=1pt]{C}{C}
+  \mgPoint[below=2pt]{D}{D}
+  \mgPoint[left=2pt]{E}{E}
+  \mgPoint[above right=1pt]{F}{F}
+  \mgPoint[above left=1pt]{G}{G}
+  \mgPoint[below=2pt]{H}{H}
+  \begin{pgfonlayer}{L70annotation}
+    \node[mgLabel, left=2pt] at ($(A)!0.5!(E)$) {$4$};
+    \node[mgAuxLabel, right=2pt] at ($(F)!0.5!(H)$) {$12$};
+    \node[mgConclusionLabel, above left=0pt] at ($(A)!0.5!(D)$) {$1$};
+    \node[mgAuxLabel, above left=0pt] at ($(D)!0.5!(F)$) {$3$};
+  \end{pgfonlayer}
+\end{tikzpicture}

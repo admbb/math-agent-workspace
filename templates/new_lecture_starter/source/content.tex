@@ -1,0 +1,77 @@
+% content.tex — 新讲义单源正文模板（一份源码同时驱动学生讲义版与教师解析版）
+% 注意：抬头保持简洁，仅写 \course 与 \title，不添加冗余副标题或装饰性说明
+\course{第 XX 讲\ 专题名称}
+\title{第 XX 讲\quad 专题名称}
+\makemathtitle
+
+% ==================== 内容综述 ====================
+\lecturesection{内容综述}
+
+\hspace{2em}此处填写本讲核心知识框架与方法综述。
+
+% ==================== 教法指导（仅教师版显示，建议控制篇幅使完整留在第1页） ====================
+\begin{teacherguide}
+\hspace{2em}此处填写教学重难点、课堂节奏与板书建议。
+\end{teacherguide}
+
+% ==================== 例题精讲（双版均从第2页顶部齐平起排） ====================
+\clearpage
+\lecturesection{例题精讲}
+
+\textwithfig[0.64]{%
+\exampletitle{例 1-1}[核心模型名称]
+此处填写例题题干，填空统一使用 \fillin[1.7cm]{正确答案}，单位使用正体如 $12\cm$、$24\cmsq$。
+}{%
+% 引用由 engine/mathgeo_pipeline.py 生成的原题图（自动缩放永不溢出）
+% \mgstepfig[0.95\linewidth]{Color}{../figures/ex1-1/step-01.tikz.tex}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (2.4,0);
+  \coordinate (C) at (0,1.6);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (A) -- (B) -- (C) -- cycle;
+  \end{pgfonlayer}
+  \draw[geo] (A) -- (B) -- (C) -- cycle;
+  \mgRightAngle{B}{A}{C}
+  \node[mgLabel, below left] at (A) {$A$};
+  \node[mgLabel, below right] at (B) {$B$};
+  \node[mgLabel, above left] at (C) {$C$};
+\end{tikzpicture}%
+}{例 1-1 原题图}
+
+\begin{analysis}
+此处写核心解题思路与辅助线构造动机（仅教师版显示）。
+\end{analysis}
+
+\begin{teachersteps}
+\begin{stepgallery}
+\begin{tabular}{ccc}
+% \mgstepfig[0.30\linewidth]{Color}{../figures/ex1-1/step-02.tikz.tex} &
+% \mgstepfig[0.30\linewidth]{Color}{../figures/ex1-1/step-03.tikz.tex} &
+% \mgstepfig[0.30\linewidth]{Color}{../figures/ex1-1/step-04.tikz.tex} \\
+{\footnotesize （步骤 1 图占位）} & {\footnotesize （步骤 2 图占位）} & {\footnotesize （步骤 3 图占位）} \\[2pt]
+\stepcap{步骤 1：辅助构造}{构造关键辅助线} &
+\stepcap{步骤 2：全等/相似转化}{$\triangle_1 \cong \triangle_2$} &
+\stepcap{步骤 3：得出结论}{$S = \dots$}
+\end{tabular}
+\end{stepgallery}
+\end{teachersteps}
+
+\begin{solution}[3.2cm]
+此处写严谨的对齐推导过程（学生版自动隐藏并在题下预留 `3.2cm` 答题空间，换页自动截断不产生页首空白）：
+\begin{align*}
+  S &= \dfrac{1}{2} \times AB \times AC \\
+    &= 12\cmsq.
+\end{align*}
+\end{solution}
+
+\begin{remark}
+此处写一题多解、变式拓展或易错点提醒（仅教师版显示）。
+\end{remark}
+
+% ==================== 习题精选 ====================
+\clearpage
+\lecturesection{习题精选}
+
+\exercisetitle{1}
+此处填写课后练习题干，若原稿无答案可直接留空参数：\fillin[1.7cm]{}。

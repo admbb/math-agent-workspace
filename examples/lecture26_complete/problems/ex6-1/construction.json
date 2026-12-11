@@ -1,0 +1,347 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex6-1",
+  "title": "第26讲 例6-1：旋转等腰直角三角形构造外弦图",
+  "problem": "等腰直角△AOB 中 ∠AOB=90°，C 在 AB 上，AC=3，BC=11，以 OC 为边作正方形 OCDE，求其面积。",
+  "canvas": {
+    "xmin": -2.2,
+    "xmax": 16.2,
+    "ymin": -5.2,
+    "ymax": 15.8,
+    "scale": 0.27
+  },
+  "objects": [
+    {
+      "name": "A",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "B",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        14.0,
+        0.0
+      ]
+    },
+    {
+      "name": "M_AB",
+      "type": "point",
+      "op": "Midpoint",
+      "args": [
+        "A",
+        "B"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "O",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "B",
+        90,
+        "M_AB"
+      ]
+    },
+    {
+      "name": "C",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "B",
+        0.21428571428571427,
+        "A"
+      ]
+    },
+    {
+      "name": "E",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C",
+        90,
+        "O"
+      ]
+    },
+    {
+      "name": "D",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "O",
+        -90,
+        "C"
+      ]
+    },
+    {
+      "name": "F",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "B",
+        90,
+        "O"
+      ]
+    },
+    {
+      "name": "G",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "F",
+        90,
+        "O"
+      ]
+    },
+    {
+      "name": "H",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "E",
+        90,
+        "O"
+      ]
+    },
+    {
+      "name": "I",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "H",
+        90,
+        "O"
+      ]
+    },
+    {
+      "name": "seg_AB",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_AO",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "name": "seg_BO",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "name": "seg_OC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_CD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_DE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_EO",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "O"
+      ]
+    },
+    {
+      "name": "seg_BF",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "F"
+      ]
+    },
+    {
+      "name": "seg_FG",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "F",
+        "G"
+      ]
+    },
+    {
+      "name": "seg_GA",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "G",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_OF",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "O",
+        "F"
+      ]
+    },
+    {
+      "name": "seg_OG",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "O",
+        "G"
+      ]
+    },
+    {
+      "name": "seg_CE",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "name": "seg_EH",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "H"
+      ]
+    },
+    {
+      "name": "seg_HI",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "H",
+        "I"
+      ]
+    },
+    {
+      "name": "seg_IC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "I",
+        "C"
+      ]
+    },
+    {
+      "name": "poly_OCDE",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "O",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "poly_AOB",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "O",
+        "B"
+      ]
+    },
+    {
+      "name": "poly_BCE",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "name": "poly_ACI",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "C",
+        "I"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "AO_perp_BO",
+      "type": "perpendicular",
+      "segments": [
+        [
+          "A",
+          "O"
+        ],
+        [
+          "B",
+          "O"
+        ]
+      ],
+      "status": "given"
+    },
+    {
+      "id": "BE_eq_AC",
+      "type": "equal_length",
+      "segments": [
+        [
+          "B",
+          "E"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "area_OCDE_65",
+      "type": "area_value",
+      "polygon": "poly_OCDE",
+      "expected": 65.0,
+      "status": "conclusion"
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex2-3",
+  "title": "第26讲 例2-3：双等正方形缩倍与标准外弦图",
+  "problem": "直角梯形 ABCD 中两正方形 AEGF 与 BMNK 等大，EP=KC=9，DF=PM=4，求阴影△DPC 面积。",
+  "canvas": {
+    "xmin": -3.5,
+    "xmax": 27.5,
+    "ymin": -3.0,
+    "ymax": 28.0,
+    "scale": 0.185
+  },
+  "objects": [
+    {
+      "name": "B",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "C",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        15.0,
+        0.0
+      ]
+    },
+    {
+      "name": "K",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "C",
+        0.4,
+        "B"
+      ]
+    },
+    {
+      "name": "M",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "K",
+        90,
+        "B"
+      ]
+    },
+    {
+      "name": "N",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "B",
+        -90,
+        "K"
+      ]
+    },
+    {
+      "name": "P",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "M",
+        1.6666666666666667,
+        "B"
+      ]
+    },
+    {
+      "name": "E",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "M",
+        3.1666666666666665,
+        "B"
+      ]
+    },
+    {
+      "name": "A",
+      "type": "point",
+      "op": "Dilate",
+      "args": [
+        "M",
+        4.166666666666667,
+        "B"
+      ]
+    },
+    {
+      "name": "v_BK",
+      "type": "vector",
+      "op": "Vector",
+      "args": [
+        "B",
+        "K"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "G",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "E",
+        "v_BK"
+      ]
+    },
+    {
+      "name": "F",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "A",
+        "v_BK"
+      ]
+    },
+    {
+      "name": "D",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "C",
+        90,
+        "P"
+      ]
+    },
+    {
+      "name": "Q",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "P",
+        -90,
+        "C"
+      ]
+    },
+    {
+      "name": "S1",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        25.0,
+        0.0
+      ],
+      "hidden": true
+    },
+    {
+      "name": "S2",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "B",
+        -90,
+        "S1"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "seg_AB",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_BC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_CD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_DA",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "name": "seg_EG",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "E",
+        "G"
+      ]
+    },
+    {
+      "name": "seg_GF",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "G",
+        "F"
+      ]
+    },
+    {
+      "name": "seg_MN",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "M",
+        "N"
+      ]
+    },
+    {
+      "name": "seg_NK",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "N",
+        "K"
+      ]
+    },
+    {
+      "name": "seg_DP",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "D",
+        "P"
+      ]
+    },
+    {
+      "name": "seg_PC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "P",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_CQ",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "Q"
+      ]
+    },
+    {
+      "name": "seg_QD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "Q",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_CS1",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "S1"
+      ]
+    },
+    {
+      "name": "seg_S1S2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "name": "seg_S2D",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "S2",
+        "D"
+      ]
+    },
+    {
+      "name": "poly_DPC",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "D",
+        "P",
+        "C"
+      ]
+    },
+    {
+      "name": "poly_FDG",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "F",
+        "D",
+        "G"
+      ]
+    },
+    {
+      "name": "poly_EGP",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "E",
+        "G",
+        "P"
+      ]
+    },
+    {
+      "name": "poly_ADP",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "D",
+        "P"
+      ]
+    },
+    {
+      "name": "poly_BPC",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "B",
+        "P",
+        "C"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "G_on_DP",
+      "type": "collinear",
+      "points": [
+        "D",
+        "G",
+        "P"
+      ],
+      "status": "given"
+    },
+    {
+      "id": "N_on_PC",
+      "type": "collinear",
+      "points": [
+        "P",
+        "N",
+        "C"
+      ],
+      "status": "given"
+    },
+    {
+      "id": "DP_perp_PC",
+      "type": "perpendicular",
+      "segments": [
+        [
+          "D",
+          "P"
+        ],
+        [
+          "P",
+          "C"
+        ]
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "DP_eq_PC",
+      "type": "equal_length",
+      "segments": [
+        [
+          "D",
+          "P"
+        ],
+        [
+          "P",
+          "C"
+        ]
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "area_DPC",
+      "type": "area_value",
+      "polygon": "poly_DPC",
+      "expected": 162.5,
+      "status": "conclusion"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+\begin{tikzpicture}[scale=0.92]
+  \useasboundingbox (-0.6,-0.6) rectangle (5.6,3.6);
+  \coordinate (A) at (0.0000,0.0000);
+  \coordinate (B) at (3.0000,0.0000);
+  \coordinate (G) at (0.0000,3.0000);
+  \coordinate (C) at (5.0000,0.0000);
+  \coordinate (D) at (5.0000,2.0000);
+  \coordinate (E) at (3.0000,2.0000);
+  \coordinate (F) at (2.0000,0.0000);
+  \coordinate (H) at (2.0000,3.0000);
+  \coordinate (M1) at (1.0000,2.0000);
+  \coordinate (M2) at (2.0000,1.0000);
+  \coordinate (O_sq) at (4.0000,1.0000);
+  \begin{pgfonlayer}{L10region}
+    \path[fillB] (G) -- (B) -- (E) -- (H) -- cycle;
+    \path[fillA] (B) -- (C) -- (D) -- (E) -- cycle;
+    \path[fillC] (H) -- (E) -- (D) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L30given}
+    \draw[geo] (A) -- (C);
+    \draw[geo] (C) -- (D);
+    \draw[geo] (D) -- (H);
+    \draw[geo] (H) -- (G);
+    \draw[geo] (G) -- (A);
+    \draw[geo] (G) -- (B);
+    \draw[geo] (B) -- (E);
+    \draw[geo] (E) -- (D);
+    \draw[geo] (H) -- (E);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L40construction}
+    \draw[aux] (H) -- (M1);
+    \draw[aux] (E) -- (M2);
+    \draw[aux] (B) -- (D);
+    \draw[aux] (C) -- (E);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L70annotation}
+    \node[mgLabel] at (0.950,0.900) {$4.5$};
+    \node[mgAuxLabel] at (1.000,2.650) {$1$};
+    \node[mgAuxLabel] at (2.000,2.000) {$2$};
+    \node[mgAuxLabel] at (2.650,1.000) {$1$};
+    \node[mgLabel] at (3.200,2.350) {$1$};
+    \node[mgLabel] at (4.000,1.580) {$1$};
+    \node[mgLabel] at (4.000,0.420) {$1$};
+    \node[mgLabel] at (3.420,1.000) {$1$};
+    \node[mgLabel] at (4.580,1.000) {$1$};
+  \end{pgfonlayer}
+\end{tikzpicture}

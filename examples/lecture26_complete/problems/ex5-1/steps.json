@@ -1,0 +1,99 @@
+{
+  "schema": "mathgeometry-steps/v1",
+  "main_step_index": 1,
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "剪去宽 3 厘米长方形，剩下面积 46.75，长-宽=3",
+      "mode": "Color",
+      "points": [],
+      "segments": [
+        "seg_sq1",
+        "seg_sq2",
+        "seg_sq3",
+        "seg_sq4",
+        "seg_cut"
+      ],
+      "polygons": [
+        "poly_rem",
+        "poly_strip"
+      ],
+      "marks": [],
+      "annotations": [
+        "w_3",
+        "a_r1"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：四拼弦图",
+      "subtitle": "四个剩余长方形围出中心 3×3=9，大正方形面积 196=14²",
+      "mode": "Color",
+      "points": [],
+      "segments": [
+        "seg_out1",
+        "seg_out2",
+        "seg_out3",
+        "seg_out4",
+        "seg_in1",
+        "seg_in2",
+        "seg_in3",
+        "seg_in4",
+        "seg_m1",
+        "seg_m2",
+        "seg_m3",
+        "seg_m4"
+      ],
+      "polygons": [
+        "poly_big",
+        "poly_mid"
+      ],
+      "marks": [],
+      "annotations": [
+        "a_r1",
+        "a_r2",
+        "a_r3",
+        "a_r4",
+        "a_mid",
+        "s_sum"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：和差求原正方形",
+      "subtitle": "边长 = (14+3)÷2 = 8.5 ⇒ 原正方形面积 = 72.25",
+      "mode": "Focus",
+      "points": [],
+      "segments": [
+        "seg_sq1",
+        "seg_sq2",
+        "seg_sq3",
+        "seg_sq4"
+      ],
+      "polygons": [
+        "poly_orig"
+      ],
+      "marks": [],
+      "annotations": [
+        "ans_orig"
+      ],
+      "overrides": {
+        "seg_sq1": {
+          "style": "focus"
+        },
+        "seg_sq2": {
+          "style": "focus"
+        },
+        "seg_sq3": {
+          "style": "focus"
+        },
+        "seg_sq4": {
+          "style": "focus"
+        }
+      }
+    }
+  ]
+}

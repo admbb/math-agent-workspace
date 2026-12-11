@@ -1,0 +1,30 @@
+% mathfonts.sty — 统一中文字体与 OpenType 数学字体配置 (v1.0)
+% 遵循中国中小学数学教辅与高考试卷排版规范：显式锁定思源宋体/思源黑体 + Latin Modern Math
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mathfonts}[2026/12/10 v1.0 Unified Chinese & Math Font System]
+
+\RequirePackage{amsmath}
+\RequirePackage{unicode-math}
+\setmathfont{Latin Modern Math}
+
+\RequirePackage{babel}
+\babelprovide[import, main]{chinese}
+\babelfont{rm}{Noto Serif CJK SC}
+\babelfont{sf}{Noto Sans CJK SC}
+\babelfont{tt}{Noto Sans Mono CJK SC}
+
+% 统一国标数学符号与正体算子（在 unicode-math 初始化后生效）
+\AtBeginDocument{%
+  \renewcommand{\geq}{\geqslant}%
+  \renewcommand{\ge}{\geqslant}%
+  \renewcommand{\leq}{\leqslant}%
+  \renewcommand{\le}{\leqslant}%
+  \renewcommand{\parallel}{\mathrel{/\mskip-2.5mu/}}%
+  \providecommand{\abs}[1]{\left|#1\right|}%
+  \providecommand{\degc}{^\circ}%
+  \providecommand{\rtri}{\mathrm{Rt}\triangle}%
+  \providecommand{\cm}{\,\mathrm{cm}}%
+  \providecommand{\cmsq}{\,\mathrm{cm}^2}%
+}
+
+\endinput

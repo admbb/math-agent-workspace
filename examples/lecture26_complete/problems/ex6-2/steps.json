@@ -1,0 +1,160 @@
+{
+  "schema": "mathgeometry-steps/v1",
+  "main_step_index": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "120°等腰△ABC，S△ABD=12，S△ADC=15，正△ADE",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CA",
+        "seg_AD",
+        "seg_DE",
+        "seg_EA"
+      ],
+      "polygons": [
+        "poly_ADE"
+      ],
+      "marks": [],
+      "annotations": [
+        "r_bd",
+        "r_dc"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：绕 A 旋转两次",
+      "subtitle": "得到大正三角形 BCH，面积 = (12+15)×3 = 81",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CA",
+        "seg_CH",
+        "seg_HB",
+        "seg_AH",
+        "seg_AD",
+        "seg_AF",
+        "seg_AG"
+      ],
+      "polygons": [
+        "poly_ABC"
+      ],
+      "marks": [],
+      "annotations": [
+        "r_bd",
+        "r_dc"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：鸟头模型求正△DFG",
+      "subtitle": "三角各 81×(4×5)/(9×9)=20 ⇒ S△DFG = 81-60 = 21",
+      "mode": "Color",
+      "points": [
+        "B",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ],
+      "segments": [
+        "seg_BC",
+        "seg_CH",
+        "seg_HB",
+        "seg_DF",
+        "seg_FG",
+        "seg_GD"
+      ],
+      "polygons": [
+        "poly_BDG",
+        "poly_CFD",
+        "poly_HGF",
+        "poly_DFG"
+      ],
+      "marks": [],
+      "annotations": [
+        "a_bdg",
+        "a_cfd",
+        "a_hgf",
+        "a_dfg"
+      ],
+      "overrides": {
+        "seg_DF": {
+          "style": "focus"
+        },
+        "seg_FG": {
+          "style": "focus"
+        },
+        "seg_GD": {
+          "style": "focus"
+        }
+      }
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：菱形对角线定三倍关系",
+      "subtitle": "S△ADE = S△ADF = 1/3 S△DFG = 7",
+      "mode": "Focus",
+      "points": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "segments": [
+        "seg_DF",
+        "seg_FG",
+        "seg_GD",
+        "seg_AD",
+        "seg_AF",
+        "seg_AG",
+        "seg_DE",
+        "seg_EA",
+        "seg_EF"
+      ],
+      "polygons": [
+        "poly_DFG",
+        "poly_ADE"
+      ],
+      "marks": [],
+      "annotations": [
+        "ans_7"
+      ],
+      "overrides": {
+        "seg_AD": {
+          "style": "focus"
+        },
+        "seg_DE": {
+          "style": "focus"
+        },
+        "seg_EA": {
+          "style": "focus"
+        }
+      }
+    }
+  ]
+}

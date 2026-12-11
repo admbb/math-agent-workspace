@@ -1,0 +1,452 @@
+{
+  "ex1-1": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "直角梯形 ABCD，AD=2，BC=3，等腰直角△DCE",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：辅助构造",
+      "subtitle": "延长 AD，作 CF⊥AD、EG⊥AD 构造内半弦图",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：关系发现",
+      "subtitle": "弦图全等 △DFC≅△EGD ⇒ EG=DF=3-2=1",
+      "mode": "Color",
+      "file": "step-03.tikz.tex"
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "底 AD=2，高 EG=1 ⇒ S△ADE = 2×1÷2 = 1",
+      "mode": "Focus",
+      "file": "step-04.tikz.tex"
+    }
+  ],
+  "ex1-2": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "等腰梯形面积 40，两底之比 1:3",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：分割构造",
+      "subtitle": "正方形作退化内弦图（对角线），梯形按高分割",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：份数统计",
+      "subtitle": "以小等腰直角三角形为 1 份，梯形占 4 份，整体 13.5 份",
+      "mode": "Color",
+      "file": "step-03.tikz.tex"
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "整体五边形面积 = 40 ÷ 4 × 13.5 = 135 平方厘米",
+      "mode": "Focus",
+      "file": "step-04.tikz.tex"
+    }
+  ],
+  "ex2-1": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "直角△ABC，AB=12，AC=24，等腰直角△BDE",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：外半弦图全等",
+      "subtitle": "作 EF⊥AC ⇒ △ABD≅△DFE，得 DF=12，EF=x",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：相似求 x",
+      "subtitle": "△CFE∽△CAB ⇒ (12-x)/x = 2/1 ⇒ x=4",
+      "mode": "Color",
+      "file": "step-03.tikz.tex"
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "S△BDE = (AD²+AB²)÷2 = (4²+12²)÷2 = 80",
+      "mode": "Focus",
+      "file": "step-04.tikz.tex"
+    }
+  ],
+  "ex2-2": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "小正方形边长 9，等腰直角△HDE 面积 100",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：补角外半弦图",
+      "subtitle": "延长 AD、EF 交于 I，形成矩形 ABEI",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：全等转化",
+      "subtitle": "△AHD≅△DIE ⇒ AH=DI=9，且 DH²=200",
+      "mode": "Color",
+      "file": "step-03.tikz.tex"
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：勾股求面积",
+      "subtitle": "正方形 ABCD 面积 = AD² = DH²-AH² = 200-81 = 119",
+      "mode": "Focus",
+      "file": "step-04.tikz.tex"
+    }
+  ],
+  "ex2-3": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "两等大正方形 AEGF 与 BMNK，EP=KC=9，DF=PM=4",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：相似求边长",
+      "subtitle": "△FDG∽△EGP ⇒ a² = 4×9 = 36 ⇒ 边长 a = 6",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：外半弦图定直角",
+      "subtitle": "△ADP≅△BPC(10,15) ⇒ △DPC 为等腰直角三角形",
+      "mode": "Color",
+      "file": "step-03.tikz.tex"
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：补成外弦图求面积",
+      "subtitle": "S△DPC = (10²+15²)÷2 = 162.5",
+      "mode": "Focus",
+      "file": "step-04.tikz.tex"
+    }
+  ],
+  "ex3-1": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "已知等腰直角△ABC，D 为 AB 中点，AE⊥CD，AE=4",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：辅助构造",
+      "subtitle": "以 AC 为边、B 为中心补成正方形 ACFG，作 FH⊥CD 构造内弦图",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：关系发现",
+      "subtitle": "AE∥FH 且 AD:DF=1:3，形成平行沙漏 △ADE∽△FDH ⇒ HF=12",
+      "mode": "Color",
+      "file": "step-03.tikz.tex"
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：推导转化",
+      "subtitle": "内弦图全等 △ACE≅△CFH ⇒ CH=AE=4，故 FC²=4²+12²=160",
+      "mode": "Color",
+      "file": "step-04.tikz.tex"
+    },
+    {
+      "id": "step-05",
+      "title": "Step 05：最终结论",
+      "subtitle": "正方形 ACFG 面积为 160，故 S△ABC = 160÷4 = 40",
+      "mode": "Focus",
+      "file": "step-05.tikz.tex"
+    }
+  ],
+  "ex3-2": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "E、F 为三等分点，GH⊥DF 且 GH=2",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：构造内弦图",
+      "subtitle": "作 AI⊥DF、CJ⊥BE，形成正方形内弦图",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：比例求直角边",
+      "subtitle": "由三等分得 CJ=3GH=6，内弦图中心边长 2 ⇒ BJ=4",
+      "mode": "Color",
+      "file": "step-03.tikz.tex"
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "正方形面积 = BC² = BJ²+CJ² = 4²+6² = 52",
+      "mode": "Focus",
+      "file": "step-04.tikz.tex"
+    }
+  ],
+  "ex4-1": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "正方形边长 10，E、G 水平距 4，F、H 竖直距 2",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：构造内弦图",
+      "subtitle": "过 E、F、G、H 作垂线，围出中间 4×2 长方形",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：面积作差",
+      "subtitle": "四角阴影与空白两两全等，阴影比空白多 4×2=8",
+      "mode": "Color",
+      "file": "step-03.tikz.tex"
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "和差求解：S = (100 + 8) ÷ 2 = 54",
+      "mode": "Focus",
+      "file": "step-04.tikz.tex"
+    }
+  ],
+  "ex4-2": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图（翻折内弦图）",
+      "subtitle": "四角向内翻折形成新长方形 EFGH 与中心 6×18",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：设参定边长",
+      "subtitle": "设 BF=x、AE=y ⇒ AF=x+6，BG=y+18",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：倍外半弦图相似",
+      "subtitle": "△AEF∽△BFG ⇒ y/(x+6)=x/(y+18) ⇒ 最小解 x=4, y=2",
+      "mode": "Color",
+      "file": "step-03.tikz.tex"
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "长方形 ABCD 最小面积 = 14 × 22 = 308",
+      "mode": "Focus",
+      "file": "step-04.tikz.tex"
+    }
+  ],
+  "ex5-1": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "剪去宽 3 厘米长方形，剩下面积 46.75，长-宽=3",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：四拼弦图",
+      "subtitle": "四个剩余长方形围出中心 3×3=9，大正方形面积 196=14²",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：和差求原正方形",
+      "subtitle": "边长 = (14+3)÷2 = 8.5 ⇒ 原正方形面积 = 72.25",
+      "mode": "Focus",
+      "file": "step-03.tikz.tex"
+    }
+  ],
+  "ex5-2": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "81×60 长方形内斜摆六个等大正方形，求 S△ABE",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：改斜归正求边长",
+      "subtitle": "4a=60, 3a+4b=81 ⇒ a=15, b=9，单格面积 306",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：毕克公式算份数",
+      "subtitle": "以小正方形为格点：△ABD=2.5 格，△BCD=2 格",
+      "mode": "Color",
+      "file": "step-03.tikz.tex"
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：风筝模型定比例",
+      "subtitle": "AE:EC = 2.5:2 = 5:4 ⇒ S△ABE = 306×35/18 = 595",
+      "mode": "Focus",
+      "file": "step-04.tikz.tex"
+    }
+  ],
+  "ex6-1": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "等腰直角△AOB，AC=3，BC=11，求正方形 OCDE 面积",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：绕 O 旋转三次",
+      "subtitle": "旋转得外正方形 ABFG 与内斜正方形 CEHI",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：外半弦图求对角线",
+      "subtitle": "△ACI≅△BEC ⇒ BE=AC=3，CE²=11²+3²=130",
+      "mode": "Color",
+      "file": "step-03.tikz.tex"
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "S(OCDE) = CE² ÷ 2 = (11²+3²) ÷ 2 = 65",
+      "mode": "Focus",
+      "file": "step-04.tikz.tex"
+    }
+  ],
+  "ex6-2": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "120°等腰△ABC，S△ABD=12，S△ADC=15，正△ADE",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：绕 A 旋转两次",
+      "subtitle": "得到大正三角形 BCH，面积 = (12+15)×3 = 81",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：鸟头模型求正△DFG",
+      "subtitle": "三角各 81×(4×5)/(9×9)=20 ⇒ S△DFG = 81-60 = 21",
+      "mode": "Color",
+      "file": "step-03.tikz.tex"
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：菱形对角线定三倍关系",
+      "subtitle": "S△ADE = S△ADF = 1/3 S△DFG = 7",
+      "mode": "Focus",
+      "file": "step-04.tikz.tex"
+    }
+  ],
+  "ex6-3": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "凹五边形 ABCDE，AB=20，BC=CD+DE=10",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：连结 CE 判共线",
+      "subtitle": "∠ACB=90° 且 A、E、C 三点共线",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：四拼大正方形双弦图",
+      "subtitle": "外大正方形 20×20，中间正方形边长 CD+DE=10",
+      "mode": "Color",
+      "file": "step-03.tikz.tex"
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "凹五边形面积 = (20² - 10²) ÷ 4 = 75",
+      "mode": "Focus",
+      "file": "step-04.tikz.tex"
+    }
+  ],
+  "ex6-4": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "AB⊥BC，AD⊥CD，AB+BC=8，CD-AD=2",
+      "mode": "Color",
+      "file": "step-01.tikz.tex"
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：共斜边拆分",
+      "subtitle": "解一：连 AC，两直角三角形共斜边列勾股方程",
+      "mode": "Color",
+      "file": "step-02.tikz.tex"
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：四拼构造弦图",
+      "subtitle": "解二：外围首尾相接边长 8，内部围出边长 2 小正方形",
+      "mode": "Color",
+      "file": "step-03.tikz.tex"
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "S(ABCD) = (8² - 2²) ÷ 4 = 15 平方厘米",
+      "mode": "Focus",
+      "file": "step-04.tikz.tex"
+    }
+  ]
+}

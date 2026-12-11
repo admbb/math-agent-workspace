@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=0.27]
+  \useasboundingbox (-2.2,-5.2) rectangle (16.2,15.8);
+  \coordinate (A) at (0.0000,0.0000);
+  \coordinate (B) at (14.0000,0.0000);
+  \coordinate (M_AB) at (7.0000,0.0000);
+  \coordinate (O) at (7.0000,7.0000);
+  \coordinate (C) at (3.0000,0.0000);
+  \coordinate (E) at (14.0000,3.0000);
+  \coordinate (D) at (10.0000,-4.0000);
+  \coordinate (F) at (14.0000,14.0000);
+  \coordinate (G) at (0.0000,14.0000);
+  \coordinate (H) at (11.0000,14.0000);
+  \coordinate (I) at (0.0000,11.0000);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (O) -- (C) -- (D) -- (E) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L30given}
+    \draw[geo] (A) -- (B);
+    \draw[geo] (A) -- (O);
+    \draw[geo] (B) -- (O);
+    \draw[geo] (O) -- (C);
+    \draw[geo] (C) -- (D);
+    \draw[geo] (D) -- (E);
+    \draw[geo] (E) -- (O);
+  \end{pgfonlayer}
+  \mgRightAngle{A}{O}{B}
+  \mgPoint[left=2pt]{A}{A}
+  \mgPoint[right=2pt]{B}{B}
+  \mgPoint[above=2pt]{O}{O}
+  \mgPoint[below left=1pt]{C}{C}
+  \mgPoint[below right=1pt]{D}{D}
+  \mgPoint[right=2pt]{E}{E}
+  \begin{pgfonlayer}{L70annotation}
+    \node[mgAuxLabel, below=1pt] at ($(A)!0.5!(C)$) {$3$};
+    \node[mgLabel, below=1pt] at ($(B)!0.5!(C)$) {$11$};
+  \end{pgfonlayer}
+\end{tikzpicture}

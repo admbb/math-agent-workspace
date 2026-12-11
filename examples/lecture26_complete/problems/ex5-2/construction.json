@@ -1,0 +1,678 @@
+{
+  "schema": "mathgeometry-construction/v1",
+  "id": "lecture26-ex5-2",
+  "title": "第26讲 例5-2：斜摆六正方形弦图、毕克公式与风筝模型",
+  "problem": "81×60 长方形内斜摆六个等大正方形，连 AC、BD 交于 E，求阴影△ABE 面积。",
+  "canvas": {
+    "xmin": -5.0,
+    "xmax": 86.0,
+    "ymin": -6.0,
+    "ymax": 66.0,
+    "scale": 0.064
+  },
+  "objects": [
+    {
+      "name": "R0",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        0.0
+      ],
+      "hidden": true
+    },
+    {
+      "name": "R1",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        81.0,
+        0.0
+      ],
+      "hidden": true
+    },
+    {
+      "name": "R2",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        81.0,
+        60.0
+      ],
+      "hidden": true
+    },
+    {
+      "name": "R3",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        60.0
+      ],
+      "hidden": true
+    },
+    {
+      "name": "B",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        0.0,
+        9.0
+      ]
+    },
+    {
+      "name": "U1",
+      "type": "point",
+      "op": "FreePoint",
+      "args": [
+        15.0,
+        0.0
+      ],
+      "hidden": true
+    },
+    {
+      "name": "V1",
+      "type": "point",
+      "op": "Rotate",
+      "args": [
+        "U1",
+        90,
+        "B"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "vu",
+      "type": "vector",
+      "op": "Vector",
+      "args": [
+        "B",
+        "U1"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "vv",
+      "type": "vector",
+      "op": "Vector",
+      "args": [
+        "B",
+        "V1"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_0_1",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "B",
+        "vv"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_0_2",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_0_1",
+        "vv"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_1_0",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "B",
+        "vu"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_1_1",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_1_0",
+        "vv"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_1_2",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_1_1",
+        "vv"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_1_3",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_1_2",
+        "vv"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_1_4",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_1_3",
+        "vv"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_2_0",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_1_0",
+        "vu"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_2_1",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_2_0",
+        "vv"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_2_2",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_2_1",
+        "vv"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_2_3",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_2_2",
+        "vv"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_2_4",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_2_3",
+        "vv"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_3_0",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_2_0",
+        "vu"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_3_1",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_3_0",
+        "vv"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_3_2",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_3_1",
+        "vv"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_3_3",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_3_2",
+        "vv"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "L_3_4",
+      "type": "point",
+      "op": "Translate",
+      "args": [
+        "L_3_3",
+        "vv"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "A",
+      "type": "point",
+      "op": "Midpoint",
+      "args": [
+        "L_1_4",
+        "L_1_4"
+      ]
+    },
+    {
+      "name": "C",
+      "type": "point",
+      "op": "Midpoint",
+      "args": [
+        "L_2_1",
+        "L_2_1"
+      ]
+    },
+    {
+      "name": "D",
+      "type": "point",
+      "op": "Midpoint",
+      "args": [
+        "L_2_3",
+        "L_2_3"
+      ]
+    },
+    {
+      "name": "l_AC",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "A",
+        "C"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "l_BD",
+      "type": "line",
+      "op": "Line",
+      "args": [
+        "B",
+        "D"
+      ],
+      "hidden": true
+    },
+    {
+      "name": "E",
+      "type": "point",
+      "op": "Intersect",
+      "args": [
+        "l_AC",
+        "l_BD"
+      ]
+    },
+    {
+      "name": "seg_R1",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "R0",
+        "R1"
+      ]
+    },
+    {
+      "name": "seg_R2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "name": "seg_R3",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "R2",
+        "R3"
+      ]
+    },
+    {
+      "name": "seg_R4",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "R3",
+        "R0"
+      ]
+    },
+    {
+      "name": "seg_sq_1",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "L_1_0"
+      ]
+    },
+    {
+      "name": "seg_sq_2",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_1_0",
+        "L_1_1"
+      ]
+    },
+    {
+      "name": "seg_sq_3",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_1_1",
+        "L_0_1"
+      ]
+    },
+    {
+      "name": "seg_sq_4",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_0_1",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_sq_5",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_1_1",
+        "L_1_2"
+      ]
+    },
+    {
+      "name": "seg_sq_6",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_1_2",
+        "L_0_2"
+      ]
+    },
+    {
+      "name": "seg_sq_7",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_0_2",
+        "L_0_1"
+      ]
+    },
+    {
+      "name": "seg_sq_8",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_1_1",
+        "L_2_1"
+      ]
+    },
+    {
+      "name": "seg_sq_9",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_2_1",
+        "L_2_2"
+      ]
+    },
+    {
+      "name": "seg_sq_10",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_2_2",
+        "L_1_2"
+      ]
+    },
+    {
+      "name": "seg_sq_11",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_2_2",
+        "L_2_3"
+      ]
+    },
+    {
+      "name": "seg_sq_12",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_2_3",
+        "L_1_3"
+      ]
+    },
+    {
+      "name": "seg_sq_13",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_1_3",
+        "L_1_2"
+      ]
+    },
+    {
+      "name": "seg_sq_14",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_2_3",
+        "L_2_4"
+      ]
+    },
+    {
+      "name": "seg_sq_15",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_2_4",
+        "L_1_4"
+      ]
+    },
+    {
+      "name": "seg_sq_16",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_1_4",
+        "L_1_3"
+      ]
+    },
+    {
+      "name": "seg_sq_17",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_2_3",
+        "L_3_3"
+      ]
+    },
+    {
+      "name": "seg_sq_18",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_3_3",
+        "L_3_4"
+      ]
+    },
+    {
+      "name": "seg_sq_19",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "L_3_4",
+        "L_2_4"
+      ]
+    },
+    {
+      "name": "seg_AB",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "seg_AC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_BD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_BC",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "seg_AD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "name": "seg_CD",
+      "type": "segment",
+      "op": "Segment",
+      "args": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "poly_ABE",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "B",
+        "E"
+      ]
+    },
+    {
+      "name": "poly_BCE",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "name": "poly_ABD",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    {
+      "name": "poly_BCD",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "poly_sq0",
+      "type": "polygon",
+      "op": "Polygon",
+      "args": [
+        "B",
+        "L_1_0",
+        "L_1_1",
+        "L_0_1"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "sq_area_306",
+      "type": "area_value",
+      "polygon": "poly_sq0",
+      "expected": 306.0,
+      "status": "conclusion"
+    },
+    {
+      "id": "kite_ratio_5_4",
+      "type": "length_ratio",
+      "segments": [
+        [
+          "A",
+          "E"
+        ],
+        [
+          "E",
+          "C"
+        ]
+      ],
+      "expected": [
+        5,
+        4
+      ],
+      "status": "conclusion"
+    },
+    {
+      "id": "area_ABE_595",
+      "type": "area_value",
+      "polygon": "poly_ABE",
+      "expected": 595.0,
+      "status": "conclusion"
+    }
+  ]
+}

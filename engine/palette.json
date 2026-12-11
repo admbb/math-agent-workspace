@@ -1,0 +1,53 @@
+{
+  "schema": "mathgeometry-palette/v1",
+  "colors": {
+    "primary":   {"name": "深学院蓝", "hex": "#1B365D", "rgb": [27, 54, 93],   "role": "主标题、步骤标题、重点结论"},
+    "geo":       {"name": "纯黑",     "hex": "#000000", "rgb": [0, 0, 0],      "role": "原题几何对象、已知轮廓"},
+    "auxred":    {"name": "砖红",     "hex": "#C0392B", "rgb": [192, 57, 43],  "role": "辅助线、延长线、补形线、新增关系"},
+    "hlblue":    {"name": "清澈蓝",   "hex": "#2980B9", "rgb": [41, 128, 185], "role": "待求区域、第一组对照对象"},
+    "hlorange":  {"name": "暖琥珀橙", "hex": "#D97719", "rgb": [217, 119, 25], "role": "第二组对照对象、全等区域、差值区域"},
+    "hlgreen":   {"name": "墨绿",     "hex": "#278658", "rgb": [39, 134, 88],  "role": "第三组对照对象"},
+    "shadegray": {"name": "沉稳灰",   "hex": "#5A5F69", "rgb": [90, 95, 105],  "role": "次要说明、辅助文字"},
+    "gridgray":  {"name": "浅灰",     "hex": "#DDDDDD", "rgb": [221, 221, 221],"role": "网格、背景参考线"},
+    "paper":     {"name": "白色",     "hex": "#FFFFFF", "rgb": [255, 255, 255],"role": "绘图背景"}
+  },
+  "fills": {
+    "fillA":       {"base": "hlblue",   "opacity": 0.20, "print_pattern": "north east lines", "print_gray": 0.10, "role": "待求阴影区、第一组对照区域"},
+    "fillB":       {"base": "hlorange", "opacity": 0.24, "print_pattern": "none",             "print_gray": 0.18, "role": "第二组对照区域、全等或补形区域"},
+    "fillC":       {"base": "hlgreen",  "opacity": 0.18, "print_pattern": "north west lines", "print_gray": 0.12, "role": "第三组对照区域"},
+    "fillNeutral": {"base": "geo",      "opacity": 0.08, "print_pattern": "none",             "print_gray": 0.08, "role": "次要区域、背景区域"},
+    "fillNone":    {"base": "paper",    "opacity": 0.00, "print_pattern": "none",             "print_gray": 0.00, "role": "普通空白区域"}
+  },
+  "lines": {
+    "geo":       {"color": "geo",       "width_pt": 0.80, "dash": "solid",        "role": "原题主轮廓"},
+    "aux":       {"color": "auxred",    "width_pt": 0.70, "dash": "dashed",       "role": "辅助线、延长线"},
+    "auxsolid":  {"color": "auxred",    "width_pt": 0.85, "dash": "solid",        "role": "新构造的重要边"},
+    "auxblack":  {"color": "black!75",  "width_pt": 0.60, "dash": "dashed",       "role": "背景参考线"},
+    "gridline":  {"color": "black!50",  "width_pt": 0.45, "dash": "densely dashed","role": "格点纸、辅助网格"},
+    "axis":      {"color": "geo",       "width_pt": 0.70, "dash": "solid_arrow",  "role": "坐标轴"},
+    "dimension": {"color": "shadegray", "width_pt": 0.55, "dash": "solid",        "role": "长度与距离标注"},
+    "relation":  {"color": "geo",       "width_pt": 0.60, "dash": "solid",        "role": "等长、等角、平行关系标记"},
+    "focus":     {"color": "primary",   "width_pt": 1.05, "dash": "solid",        "role": "当前步骤重点对象"},
+    "inactive":  {"color": "black!45",  "width_pt": 0.55, "dash": "solid",        "role": "已完成或非当前重点对象"}
+  },
+  "marks": {
+    "right_angle_size_pt": 4.5,
+    "right_angle_width_pt": 0.6,
+    "tick_half_len_pt": 2.6,
+    "tick_gap_pt": 2.0,
+    "angle_arc_base_pt": 8.0,
+    "angle_arc_step_pt": 2.2
+  },
+  "layers": [
+    "L00background",
+    "L10region",
+    "L20reference",
+    "L30given",
+    "L40construction",
+    "L50emphasis",
+    "L60relation",
+    "L70annotation",
+    "L80conclusion"
+  ],
+  "modes": ["Color", "Print", "Minimal", "Focus"]
+}

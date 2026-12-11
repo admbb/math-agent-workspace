@@ -1,0 +1,166 @@
+{
+  "schema": "mathgeometry-steps/v1",
+  "main_step_index": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Step 01：原题图",
+      "subtitle": "AB⊥BC，AD⊥CD，AB+BC=8，CD-AD=2",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA"
+      ],
+      "polygons": [
+        "poly_ABCD"
+      ],
+      "marks": [
+        "rt_B",
+        "rt_D"
+      ],
+      "annotations": [],
+      "overrides": {}
+    },
+    {
+      "id": "step-02",
+      "title": "Step 02：共斜边拆分",
+      "subtitle": "解一：连 AC，两直角三角形共斜边列勾股方程",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_AC"
+      ],
+      "polygons": [
+        "poly_ABC",
+        "poly_ACD"
+      ],
+      "marks": [
+        "rt_B",
+        "rt_D"
+      ],
+      "annotations": [],
+      "overrides": {
+        "seg_AC": {
+          "style": "focus"
+        }
+      }
+    },
+    {
+      "id": "step-03",
+      "title": "Step 03：四拼构造弦图",
+      "subtitle": "解二：外围首尾相接边长 8，内部围出边长 2 小正方形",
+      "mode": "Color",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_CP2",
+        "seg_P2P3",
+        "seg_P3P4",
+        "seg_P4A",
+        "seg_CD2",
+        "seg_D2M2",
+        "seg_M2D3",
+        "seg_D3M3",
+        "seg_M3D4",
+        "seg_D4A"
+      ],
+      "polygons": [
+        "poly_ABCD",
+        "poly_mid"
+      ],
+      "marks": [
+        "rt_B",
+        "rt_D"
+      ],
+      "annotations": [
+        "mid_4",
+        "side_8"
+      ],
+      "overrides": {}
+    },
+    {
+      "id": "step-04",
+      "title": "Step 04：最终结论",
+      "subtitle": "S(ABCD) = (8² - 2²) ÷ 4 = 15 平方厘米",
+      "mode": "Focus",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "segments": [
+        "seg_AB",
+        "seg_BC",
+        "seg_CD",
+        "seg_DA",
+        "seg_CP2",
+        "seg_P2P3",
+        "seg_P3P4",
+        "seg_P4A"
+      ],
+      "polygons": [
+        "poly_ABCD",
+        "poly_mid"
+      ],
+      "marks": [
+        "rt_B",
+        "rt_D"
+      ],
+      "annotations": [
+        "ans_15"
+      ],
+      "overrides": {
+        "seg_AB": {
+          "style": "focus"
+        },
+        "seg_BC": {
+          "style": "focus"
+        },
+        "seg_CD": {
+          "style": "focus"
+        },
+        "seg_DA": {
+          "style": "focus"
+        },
+        "seg_CP2": {
+          "style": "inactive"
+        },
+        "seg_P2P3": {
+          "style": "inactive"
+        },
+        "seg_P3P4": {
+          "style": "inactive"
+        },
+        "seg_P4A": {
+          "style": "inactive"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+\begin{tikzpicture}[scale=0.92]
+  \useasboundingbox (-0.8,-0.7) rectangle (5.2,4.0);
+  \coordinate (B) at (0.0000,0.0000);
+  \coordinate (C) at (3.0000,0.0000);
+  \coordinate (A) at (0.0000,2.4000);
+  \coordinate (P_2) at (2.0000,0.0000);
+  \coordinate (D) at (2.0000,2.4000);
+  \coordinate (E) at (4.4000,3.4000);
+  \coordinate (F) at (3.0000,2.4000);
+  \coordinate (G) at (4.4000,2.4000);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (A) -- (D) -- (E) -- cycle;
+    \path[fillB] (D) -- (F) -- (C) -- cycle;
+    \path[fillB] (D) -- (G) -- (E) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L30given}
+    \draw[geo] (A) -- (B);
+    \draw[geo] (B) -- (C);
+    \draw[geo] (C) -- (D);
+    \draw[geo] (D) -- (A);
+    \draw[geo] (D) -- (E);
+    \draw[geo] (C) -- (E);
+    \draw[geo] (A) -- (E);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L40construction}
+    \draw[aux] (D) -- (G);
+    \draw[aux] (C) -- (F);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L50emphasis}
+    \draw[focus] (E) -- (G);
+  \end{pgfonlayer}
+  \mgRightAngle{D}{F}{C}
+  \mgRightAngle{D}{G}{E}
+  \mgEqualTick[1]{D}{F}
+  \mgEqualTick[1]{E}{G}
+  \mgPoint[left=2pt]{A}{A}
+  \mgPoint[below left=1pt]{B}{B}
+  \mgPoint[below right=1pt]{C}{C}
+  \mgPoint[below left=1pt]{D}{D}
+  \mgPoint[above right=1pt]{E}{E}
+  \mgPoint[above=2pt]{F}{F}
+  \mgPoint[right=2pt]{G}{G}
+  \begin{pgfonlayer}{L70annotation}
+    \node[mgLabel, below=1pt] at ($(A)!0.5!(D)$) {$2$};
+    \node[mgAuxLabel, above=1pt] at ($(D)!0.5!(F)$) {$1$};
+    \node[mgAuxLabel, right=2pt] at ($(E)!0.5!(G)$) {$1$};
+  \end{pgfonlayer}
+\end{tikzpicture}

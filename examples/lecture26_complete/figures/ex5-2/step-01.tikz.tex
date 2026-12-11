@@ -1,0 +1,67 @@
+\begin{tikzpicture}[scale=0.064]
+  \useasboundingbox (-5.0,-6.0) rectangle (86.0,66.0);
+  \coordinate (R0) at (0.0000,0.0000);
+  \coordinate (R1) at (81.0000,0.0000);
+  \coordinate (R2) at (81.0000,60.0000);
+  \coordinate (R3) at (0.0000,60.0000);
+  \coordinate (B) at (0.0000,9.0000);
+  \coordinate (U1) at (15.0000,0.0000);
+  \coordinate (V1) at (9.0000,24.0000);
+  \coordinate (L_0_1) at (9.0000,24.0000);
+  \coordinate (L_0_2) at (18.0000,39.0000);
+  \coordinate (L_1_0) at (15.0000,0.0000);
+  \coordinate (L_1_1) at (24.0000,15.0000);
+  \coordinate (L_1_2) at (33.0000,30.0000);
+  \coordinate (L_1_3) at (42.0000,45.0000);
+  \coordinate (L_1_4) at (51.0000,60.0000);
+  \coordinate (L_2_0) at (30.0000,-9.0000);
+  \coordinate (L_2_1) at (39.0000,6.0000);
+  \coordinate (L_2_2) at (48.0000,21.0000);
+  \coordinate (L_2_3) at (57.0000,36.0000);
+  \coordinate (L_2_4) at (66.0000,51.0000);
+  \coordinate (L_3_0) at (45.0000,-18.0000);
+  \coordinate (L_3_1) at (54.0000,-3.0000);
+  \coordinate (L_3_2) at (63.0000,12.0000);
+  \coordinate (L_3_3) at (72.0000,27.0000);
+  \coordinate (L_3_4) at (81.0000,42.0000);
+  \coordinate (A) at (51.0000,60.0000);
+  \coordinate (C) at (39.0000,6.0000);
+  \coordinate (D) at (57.0000,36.0000);
+  \coordinate (E) at (44.3333,30.0000);
+  \begin{pgfonlayer}{L10region}
+    \path[fillA] (A) -- (B) -- (E) -- cycle;
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{L30given}
+    \draw[geo] (R0) -- (R1);
+    \draw[geo] (R1) -- (R2);
+    \draw[geo] (R2) -- (R3);
+    \draw[geo] (R3) -- (R0);
+    \draw[geo] (B) -- (L_1_0);
+    \draw[geo] (L_1_0) -- (L_1_1);
+    \draw[geo] (L_1_1) -- (L_0_1);
+    \draw[geo] (L_0_1) -- (B);
+    \draw[geo] (L_1_1) -- (L_1_2);
+    \draw[geo] (L_1_2) -- (L_0_2);
+    \draw[geo] (L_0_2) -- (L_0_1);
+    \draw[geo] (L_1_1) -- (L_2_1);
+    \draw[geo] (L_2_1) -- (L_2_2);
+    \draw[geo] (L_2_2) -- (L_1_2);
+    \draw[geo] (L_2_2) -- (L_2_3);
+    \draw[geo] (L_2_3) -- (L_1_3);
+    \draw[geo] (L_1_3) -- (L_1_2);
+    \draw[geo] (L_2_3) -- (L_2_4);
+    \draw[geo] (L_2_4) -- (L_1_4);
+    \draw[geo] (L_1_4) -- (L_1_3);
+    \draw[geo] (L_2_3) -- (L_3_3);
+    \draw[geo] (L_3_3) -- (L_3_4);
+    \draw[geo] (L_3_4) -- (L_2_4);
+    \draw[geo] (A) -- (B);
+    \draw[geo] (A) -- (C);
+    \draw[geo] (B) -- (D);
+  \end{pgfonlayer}
+  \mgPoint[above=1pt]{A}{A}
+  \mgPoint[left=2pt]{B}{B}
+  \mgPoint[below=1pt]{C}{C}
+  \mgPoint[right=2pt]{D}{D}
+  \mgPoint[right=2pt]{E}{E}
+\end{tikzpicture}
