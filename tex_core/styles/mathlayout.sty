@@ -1,7 +1,7 @@
-% mathlayout.sty — 中国数学试卷与专题讲义版式系统 (v1.0)
-% 原则：正式、严谨、简洁、合理留白、黑白印刷友好，禁止过度装饰与无意义彩色背景
+% mathlayout.sty — 中国数学试卷与专题讲义版式系统 (v1.1)
+% 原则：正式、严谨、简洁、合理留白、黑白印刷友好，题干与解析视觉分层清晰
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{mathlayout}[2026/12/10 v1.0 Formal Math Exam & Lecture Layout]
+\ProvidesPackage{mathlayout}[2026/12/13 v1.1 Formal Math Exam & Lecture Layout]
 
 \RequirePackage{geometry}
 \RequirePackage{fancyhdr}
@@ -10,6 +10,7 @@
 \RequirePackage{tabularx}
 \RequirePackage{xcolor}
 \RequirePackage{etoolbox}
+\RequirePackage{xparse}
 \AtEndDocument{\label{mathlayout:LastPage}}
 
 % 默认 A4 正式教辅/试卷页边距（兼顾装订边与阅读密度）
@@ -24,7 +25,7 @@
   footskip=8mm
 }
 
-\linespread{1.36}\selectfont
+\linespread{1.32}\selectfont
 \setlength{\parindent}{2em}
 \setlength{\parskip}{3pt plus 1pt minus 0.5pt}
 \widowpenalty=10000
@@ -35,6 +36,10 @@
   \definecolor{mgPrimary}{HTML}{1B365D}%
   \definecolor{mgShadeGray}{HTML}{5A5F69}%
   \definecolor{mgRuleGray}{HTML}{CBD5E1}%
+  \definecolor{mgSolText}{HTML}{243447}%
+  \definecolor{mgAnalysisBg}{HTML}{F2F7FB}%
+  \definecolor{mgRemarkBg}{HTML}{FDF8F1}%
+  \definecolor{mgDivider}{HTML}{D8E1EB}%
 }
 \mgLayoutInitColors
 
@@ -48,6 +53,22 @@
     \break
   \fi
   \endgroup
+}
+
+% 追踪是否为新栏目后的首题（首题前不重复画题间分隔线）
+\newif\ifmg@firstprob
+\mg@firstprobtrue
+
+\newcommand{\mg@probsep}{%
+  \ifmg@firstprob
+    \global\mg@firstprobfalse
+    \par\vspace{4pt}%
+  \else
+    \par\vspace{11pt}%
+    \mathneedspace{6\baselineskip}%
+    \noindent{\color{mgDivider}\rule{\linewidth}{0.5pt}}\par
+    \nopagebreak\vspace{8pt}%
+  \fi
 }
 
 % 文档元信息命令（兼容 BHCexam 风格）
@@ -93,30 +114,36 @@
   \vspace{6pt}%
 }
 
-% 正式一级栏目 Heading（防孤立于页尾）
-\newcommand{\lecturesection}[1]{%
-  \par\vspace{12pt}%
-  \mathneedspace{5\baselineskip}%
+% 正式一级栏目 Heading（防孤立于页尾，并重置首题标记）
+\NewDocumentCommand{\lecturesection}{m}{%
+  \par\vspace{14pt}%
+  \mathneedspace{6\baselineskip}%
   \noindent{\large\bfseries\sffamily\color{mgPrimary}#1}\par
-  \nopagebreak\vspace{2pt}%
-  \noindent{\color{mgRuleGray}\rule{\linewidth}{0.55pt}}\par
-  \nopagebreak\vspace{5pt}%
+  \nopagebreak\vspace{3pt}%
+  \noindent{\color{mgPrimary!45}\rule{\linewidth}{0.75pt}}\par
+  \nopagebreak\vspace{7pt}%
+  \global\mg@firstprobtrue
 }
 
-% 图文混排：左文右图（防跨页串题，自动对齐顶部）
-\newcommand{\textwithfig}[4][0.64]{%
-  \par\vspace{6pt}\noindent
-  \begin{minipage}[t]{#1\linewidth}
-    \vspace{0pt}#2
+% 图文混排：左文右图（自动题间分隔；带星号 \textwithfig* 用于同题第(2)小问，不画分隔线）
+\NewDocumentCommand{\textwithfig}{s O{0.64} m m m}{%
+  \IfBooleanTF{#1}{%
+    \par\vspace{8pt}%
+  }{%
+    \mg@probsep
+  }%
+  \noindent
+  \begin{minipage}[t]{#2\linewidth}
+    \vspace{0pt}#3
   \end{minipage}\hfill
-  \begin{minipage}[t]{\dimexpr 0.96\linewidth - #1\linewidth\relax}
+  \begin{minipage}[t]{\dimexpr 0.96\linewidth - #2\linewidth\relax}
     \vspace{0pt}\centering
-    #3\par
-    \if\relax\detokenize{#4}\relax\else
-      \vspace{2pt}{\footnotesize\color{mgShadeGray}#4}%
+    #4\par
+    \if\relax\detokenize{#5}\relax\else
+      \vspace{2pt}{\footnotesize\color{mgShadeGray}#5}%
     \fi
   \end{minipage}\par
-  \vspace{4pt}%
+  \vspace{5pt}%
 }
 
 % 规范图注与分步图双行图注
@@ -152,14 +179,14 @@
   \fi
 }
 
-% 多图并排展示容器（自动居中、防溢出、与题目紧密绑定）
-\newenvironment{stepgallery}{%
-  \par\nopagebreak\vspace{4pt}%
-  \begingroup\centering%
-  \setlength{\tabcolsep}{4pt}%
-}{%
-  \par\endgroup%
-  \vspace{4pt}%
-}
+% 多图并排展示容器（自动居中、绑定图注防跨页孤立）
+\NewDocumentEnvironment{stepgallery}{+b}{%
+  \par\nopagebreak\vspace{5pt}%
+  \noindent\begin{minipage}{\linewidth}%
+    \centering\setlength{\tabcolsep}{4pt}%
+    #1%
+  \end{minipage}\par
+  \vspace{5pt}%
+}{}
 
 \endinput
